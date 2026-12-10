@@ -1,0 +1,164 @@
+================================================================================
+AI630 — INTELLIGENT AUTONOMOUS ROBOT NAVIGATION PLATFORM
+PROJECT OVERVIEW & ACADEMIC RELEASE SPECIFICATION
+================================================================================
+
+OFFICIAL PROJECT TITLE:
+Intelligent Autonomous Robot Navigation Using Planning and Reinforcement Learning
+
+STUDENT INFORMATION:
+Student Name: Yaser Khalifah Alomari
+Student ID:   2024751005
+University:   Yarmouk University
+Faculty:      Faculty of Information Technology & Computer Sciences
+Department:   Department of Artificial Intelligence
+Course:       AI630 – Robotics and Planning
+Term:         First Semester 2026/2027
+
+--------------------------------------------------------------------------------
+1. EXECUTIVE SUMMARY & MAIN OBJECTIVE
+--------------------------------------------------------------------------------
+The primary objective of this project is to design, implement, benchmark, and
+rigorously evaluate autonomous mobile robot navigation across discrete spatial
+environments under directional actuation uncertainty. Navigating stochastic
+grid-worlds requires a principled decision-theoretic balance: minimizing motion
+cost (-1.0 per step) and avoiding hazardous boundary collisions (-10.0 penalty)
+while seeking absorbing destination goals (+100.0 reward).
+
+This platform delivers an end-to-end, production-grade simulation environment
+featuring exact model-based Dynamic Programming (Value Iteration and Policy
+Iteration) and model-free Temporal Difference Reinforcement Learning (Q-Learning,
+SARSA, and Dyna-Q sample-efficient planning).
+
+--------------------------------------------------------------------------------
+2. SYSTEM ARCHITECTURE & TECHNOLOGY STACK
+--------------------------------------------------------------------------------
+- Backend Engine:
+  * Python 3.10+ / FastAPI REST framework
+  * Pure NumPy mathematical vectorization
+  * SQLAlchemy 2.0 ORM with Alembic schema migrations
+  * Relational database persistence: MySQL 8.0 Server (utf8mb4)
+  * Asynchronous and background task execution model
+
+- Frontend Laboratory:
+  * React 18, TypeScript, Vite build tool
+  * Tailwind CSS for modern responsive interface design
+  * Zustand state stores for high-frequency simulation state
+  * TanStack Query for server state caching and synchronization
+  * Recharts for reactive learning curves and performance plots
+  * Lucide Icons for high-clarity user interface elements
+
+- Containerization & Deployment:
+  * Docker Compose multi-service architecture
+  * Multi-stage build Dockerfiles with automated migration entrypoint
+
+--------------------------------------------------------------------------------
+3. MANDATORY ALGORITHMS IMPLEMENTED
+--------------------------------------------------------------------------------
+1. Value Iteration (Model-Based Dynamic Programming):
+   Solves Bellman Optimality Equations via iterative contraction mapping
+   until uniform convergence (theta = 1e-6), followed by greedy argmax policy
+   extraction.
+
+2. Policy Iteration (Model-Based Dynamic Programming):
+   Decouples exact policy evaluation (iterative state value solving) and
+   greedy policy improvement until deterministic policy stability is reached.
+
+3. Q-Learning (Model-Free Off-Policy TD Control):
+   Learns optimal action-value function Q*(s, a) directly through environment
+   interaction using Bellman optimality bootstrapping with epsilon-greedy
+   exploration schedules (constant and exponential decay).
+
+4. SARSA (Model-Free On-Policy TD Control):
+   Updates action-values using actual behavior-policy transitions Q(s', a'),
+   enforcing safety margins around flanking obstacles in stochastic domains.
+
+5. Dyna-Q (Integrated Planning and Learning - Advanced Extension):
+   Augments online Q-learning with an internal transition/reward model,
+   performing k simulated background planning sweeps after each real step
+   to drastically accelerate sample efficiency.
+
+6. Monte Carlo Control (First-Visit):
+   Episodic return averaging implemented as a baseline to demonstrate the
+   critical value of Temporal Difference bootstrapping in stochastic tasks.
+
+--------------------------------------------------------------------------------
+4. INTERACTIVE MODULES & LAB CAPABILITIES
+--------------------------------------------------------------------------------
+- Interactive Maze Designer:
+  Browser-based grid canvas supporting dynamic dimensions (6x6 to 16x16),
+  wall painting, start/goal placement, procedural maze presets (Corridor,
+  Simple, Complex Serpentine, Dense, Random), and real-time BFS/DFS path
+  reachability validation.
+
+- Simulation Laboratory:
+  Animated step-by-step robot trajectory playback, directional policy vector
+  overlays (arrows), state-value V(s) heatmaps, playback transport controls
+  (Play, Pause, Step Forward/Backward, 0.5x to 4x Speed).
+
+- Synchronized Comparison Dashboard:
+  Side-by-side and 2x2 multi-agent synchronized playback grids, Recharts
+  episode reward and path length curves, comprehensive statistical tables,
+  and automated rule-based academic insights.
+
+- Experiments History & Registry:
+  Structured persistence of all experimental runs in MySQL with one-click
+  presets for University Experiments A, B, C, and D, and RFC 4180 CSV export.
+
+--------------------------------------------------------------------------------
+5. ACADEMIC EXPERIMENTAL BENCHMARKS & KEY RESULTS
+--------------------------------------------------------------------------------
+All experiments were executed with full multi-seed statistical evaluation
+across seeds [42, 123, 999], evaluating policies over 50 test episodes under
+10% lateral actuation slippage (0.8 intended, 0.1 slip left, 0.1 slip right).
+Collision rate is computed strictly as:
+  Collision Rate = (Total Collisions / Total Executed Steps) * 100%
+
+- Experiment A (Planning vs. Learning):
+  Dynamic Programming (VI and PI) converges in < 0.30s to optimal 17-step paths
+  with +74.4 return. Q-Learning and SARSA successfully achieve 100% goal
+  convergence without model access, with SARSA achieving the lowest collision
+  rate (5.34%) due to on-policy conservatism.
+
+- Experiment B (Exploration Schedules):
+  High exploration (epsilon=0.90) guarantees global coverage (+74.9 return) but
+  requires 3.2x more training time (3.37s vs. 1.04s). Decaying exploration
+  (1.0 -> 0.05) achieves robust convergence with minimal computation.
+
+- Experiment C (Environment Complexity):
+  Evaluates Simple Corridor (8x8, 4 obstacles) vs. Complex Serpentine (8x8,
+  18 obstacles). Complex obstacles increase path length from 17.55 to 30.57
+  steps, drop returns from +80.33 to +32.63, and raise collision rates from
+  1.98% to 13.73%.
+
+- Experiment D (Dyna-Q Sample Efficiency):
+  Dyna-Q with k=5 planning sweeps achieves optimal path efficiency (17.97 steps)
+  and higher return (+72.89) via simulated experience replay.
+
+- Parameter Sensitivity Sweeps:
+  * Learning Rate alpha: Optimal empirical return at alpha = 0.20 (+72.55).
+  * Discount Factor gamma: Myopic gamma = 0.70 causes horizon collapse (49 steps);
+    gamma >= 0.85 restores full-horizon credit assignment (17 steps).
+
+--------------------------------------------------------------------------------
+6. ACADEMIC DELIVERABLES INCLUDED
+--------------------------------------------------------------------------------
+- Academic Technical Report:
+  `report/AI630_Final_Technical_Report.pdf` (1.72 MB)
+  Comprehensive academic document containing Yarmouk University title block,
+  formal student attribution, MDP formulation, Bellman equations, multi-seed
+  statistical tables, 10 figures, and full references.
+
+- Academic Presentation Deck:
+  `presentation/AI630_Final_Presentation.pptx` (1.43 MB)
+  17-slide 16:9 widescreen presentation featuring high-contrast cards,
+  16pt+ typography, full student title and closing slides, architecture,
+  algorithms, experimental results, and actual application screenshots.
+
+- Master Empirical Results:
+  `experimental_results/` containing CSVs, JSON exports, and publication-grade
+  plots for Experiments A, B, C, D, and sensitivity analyses.
+
+================================================================================
+Yaser Khalifah Alomari • Student ID: 2024751005 • Yarmouk University
+================================================================================

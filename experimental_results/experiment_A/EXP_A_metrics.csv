@@ -1,0 +1,5 @@
+Algorithm,Paradigm,Success Rate (%),Avg Path Length (steps),Avg Cumulative Return,Collision Rate (%),Duration (s)
+value_iteration,Model-Based DP,100.0,17.09 ± 0.10,74.43 ± 0.15,6.16%,0.0752
+policy_iteration,Model-Based DP,100.0,17.21 ± 0.39,73.47 ± 0.95,6.67%,0.3005
+q_learning,Model-Free TD,100.0,18.83 ± 0.30,71.91 ± 0.22,6.05%,0.9925
+sarsa,Model-Free TD,100.0,18.19 ± 0.35,74.05 ± 1.69,5.34%,0.9747
