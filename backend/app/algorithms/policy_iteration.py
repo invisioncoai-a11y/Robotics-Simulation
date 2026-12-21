@@ -40,6 +40,7 @@ class PolicyIteration(BaseAlgorithm):
         V: Dict[Tuple[int, int], float] = {s: 0.0 for s in self.mdp.states}
 
         iteration_diagnostics: List[Dict[str, Any]] = []
+        convergence_history: List[Dict[str, Any]] = []
         snapshots: List[Dict[str, Any]] = []
 
         policy_stable = False
@@ -48,8 +49,10 @@ class PolicyIteration(BaseAlgorithm):
         # Snapshot initial policy
         snapshots.append({
             "iteration": 0,
+            "delta": None,
+            "policy_changes": None,
             "policy": {f"{r},{c}": int(act) for (r, c), act in policy.items()},
-            "values": {f"{r},{c}": 0.0 for (r, c) in V.items()}
+            "values": {f"{r},{c}": 0.0 for (r, c) in V.items()},
         })
 
         for it in range(1, self.max_policy_iterations + 1):
@@ -57,6 +60,7 @@ class PolicyIteration(BaseAlgorithm):
 
             # --- STEP 1: Policy Evaluation ---
             eval_sweeps = 0
+            delta = 0.0
             for eval_it in range(1, self.max_eval_iterations + 1):
                 eval_sweeps = eval_it
                 delta = 0.0
@@ -112,14 +116,24 @@ class PolicyIteration(BaseAlgorithm):
             iteration_diagnostics.append({
                 "iteration": it,
                 "eval_sweeps": eval_sweeps,
+                "eval_delta": round(float(delta), 6),
                 "policy_changes": policy_changes,
                 "stable": policy_stable,
+            })
+            convergence_history.append({
+                "iteration": it,
+                "delta": round(float(delta), 6),
+                "policy_changes": policy_changes,
             })
 
             snapshots.append({
                 "iteration": it,
+                "delta": round(float(delta), 6),
+                "eval_sweeps": eval_sweeps,
+                "policy_changes": policy_changes,
                 "policy": {f"{r},{c}": int(act) for (r, c), act in policy.items()},
-                "values": {f"{r},{c}": round(v, 4) for (r, c), v in V.items()}
+                "values": {f"{r},{c}": round(v, 4) for (r, c), v in V.items()},
+                "is_final": policy_stable or it == self.max_policy_iterations,
             })
 
             if progress_callback:
@@ -135,10 +149,14 @@ class PolicyIteration(BaseAlgorithm):
         self.diagnostic_summary = {
             "algorithm": "Policy Iteration",
             "policy_stable": policy_stable,
+            "converged": policy_stable,
             "policy_iterations": iteration,
+            "iterations": iteration,
             "gamma": self.gamma,
+            "theta_eval": self.theta_eval,
             "duration_seconds": self.execution_duration,
             "iteration_diagnostics": iteration_diagnostics,
+            "convergence_history": convergence_history,
             "snapshots": snapshots,
         }
 

@@ -13,12 +13,12 @@ import {
   Plus,
 } from "lucide-react";
 import { api } from "../services/api";
-import { Maze, Experiment, AlgorithmMetadata } from "../types";
+import { Maze, ExperimentStats, AlgorithmMetadata } from "../types";
 
 export const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
   const [mazes, setMazes] = React.useState<Maze[]>([]);
-  const [experiments, setExperiments] = React.useState<Experiment[]>([]);
+  const [experimentStats, setExperimentStats] = React.useState<ExperimentStats | null>(null);
   const [algorithms, setAlgorithms] = React.useState<AlgorithmMetadata[]>([]);
   const [loading, setLoading] = React.useState(true);
 
@@ -26,12 +26,12 @@ export const DashboardPage: React.FC = () => {
     let mounted = true;
     Promise.all([
       api.getMazes().catch(() => []),
-      api.getExperiments().catch(() => []),
+      api.getExperimentStats().catch(() => null),
       api.getAlgorithms().catch(() => ({ algorithms: [] })),
-    ]).then(([mList, expList, algoRes]) => {
+    ]).then(([mList, expStats, algoRes]) => {
       if (mounted) {
         setMazes(mList);
-        setExperiments(expList);
+        setExperimentStats(expStats);
         setAlgorithms(algoRes.algorithms);
         setLoading(false);
       }
@@ -107,8 +107,13 @@ export const DashboardPage: React.FC = () => {
               Completed Experiments
             </span>
             <span className="text-2xl font-extrabold text-foreground font-mono">
-              {loading ? "..." : experiments.length}
+              {loading ? "..." : experimentStats?.completed ?? 0}
             </span>
+            {!loading && experimentStats && experimentStats.total !== experimentStats.completed && (
+              <span className="text-[11px] text-muted-foreground font-mono block">
+                {experimentStats.total} total logged
+              </span>
+            )}
           </div>
           <div className="p-3 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
             <BarChart3 className="h-6 w-6" />
@@ -121,7 +126,7 @@ export const DashboardPage: React.FC = () => {
               Core Algorithms
             </span>
             <span className="text-2xl font-extrabold text-cyan-400 font-mono">
-              {loading ? "..." : algorithms.length || 4}
+              {loading ? "..." : algorithms.length}
             </span>
           </div>
           <div className="p-3 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">

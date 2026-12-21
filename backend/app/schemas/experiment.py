@@ -20,6 +20,7 @@ class ExperimentCreate(BaseModel):
 
 class TrainingHistoryPoint(BaseModel):
     episode: int
+    seed: Optional[int] = None
     cumulative_reward: float
     steps: int
     collisions: int
@@ -33,7 +34,7 @@ class EvaluationResultResponse(BaseModel):
     success_rate: float
     average_path_length: float
     average_cumulative_reward: float
-    collision_rate: float
+    collision_rate: float  # Percentage in [0.0, 100.0]: (total_collisions / total_executed_steps) * 100
     evaluation_episodes: int
     sample_trajectory: Optional[List[Dict[str, Any]]] = None
     result_statistics: Optional[Dict[str, Any]] = None
@@ -53,6 +54,7 @@ class AlgorithmRunResponse(BaseModel):
     policy: Optional[Dict[str, int]] = None
     value_table: Optional[Dict[str, float]] = None
     q_table: Optional[Dict[str, Dict[str, float]]] = None
+    seed_artifacts: Optional[Dict[str, Any]] = None
     training_history: Optional[List[TrainingHistoryPoint]] = None
     evaluation_result: Optional[EvaluationResultResponse] = None
     created_at: datetime
@@ -96,7 +98,9 @@ class ComparisonResponse(BaseModel):
     experiment_name: str
     maze_name: str
     status: str
+    random_seeds: List[int] = Field(default_factory=list)
     metrics_table: List[MetricComparisonItem]
     insights: List[str]
     training_curves: Dict[str, List[Dict[str, Any]]]
     convergence_data: Dict[str, List[Dict[str, Any]]]
+    convergence_meta: Dict[str, Dict[str, Any]] = Field(default_factory=dict)

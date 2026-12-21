@@ -1,6 +1,8 @@
 import logging
+from collections import defaultdict
 from datetime import datetime
 from typing import Dict, Any, List, Optional
+from sqlalchemy import update
 from sqlalchemy.orm import Session
 
 from app.persistence.models import (
@@ -18,6 +20,39 @@ logger = logging.getLogger(__name__)
 
 
 class ExperimentService:
+    @staticmethod
+    def claim_experiment(db: Session, experiment_id: int) -> bool:
+        """Atomically transition an experiment from 'queued' to 'running'.
+
+        Returns True only for the single caller that wins the claim, preventing
+        duplicate concurrent execution between FastAPI BackgroundTasks and worker processes.
+        """
+        stmt = (
+            update(ExperimentModel)
+            .where(
+                ExperimentModel.id == experiment_id,
+                ExperimentModel.status == "queued",
+            )
+            .values(status="running", started_at=datetime.utcnow())
+        )
+        result = db.execute(stmt)
+        db.commit()
+        return result.rowcount == 1
+
+    @staticmethod
+    def claim_next_queued_experiment(db: Session) -> Optional[int]:
+        """Atomically claim the oldest queued experiment for execution."""
+        candidates = (
+            db.query(ExperimentModel.id)
+            .filter(ExperimentModel.status == "queued")
+            .order_by(ExperimentModel.created_at.asc())
+            .limit(5)
+            .all()
+        )
+        for (exp_id,) in candidates:
+            if ExperimentService.claim_experiment(db, exp_id):
+                return exp_id
+        return None
     @staticmethod
     def create_experiment(db: Session, exp_data: ExperimentCreate) -> ExperimentModel:
         # Resolve maze snapshot
@@ -73,17 +108,20 @@ class ExperimentService:
         return experiment
 
     @staticmethod
-    def execute_experiment(db: Session, experiment_id: int) -> ExperimentModel:
+    def execute_experiment(
+        db: Session,
+        experiment_id: int,
+        already_claimed: bool = False,
+    ) -> ExperimentModel:
         experiment = db.query(ExperimentModel).filter(ExperimentModel.id == experiment_id).first()
         if not experiment:
             raise ValueError(f"Experiment {experiment_id} not found")
 
-        if experiment.status == "cancelled":
-            return experiment
-
-        experiment.status = "running"
-        experiment.started_at = datetime.utcnow()
-        db.commit()
+        if not already_claimed:
+            if not ExperimentService.claim_experiment(db, experiment_id):
+                db.refresh(experiment)
+                return experiment
+            db.refresh(experiment)
 
         snapshot = experiment.maze_snapshot
         eval_episodes = experiment.configuration.get("evaluation_episodes", 50)
@@ -91,6 +129,7 @@ class ExperimentService:
 
         try:
             for run in experiment.runs:
+                db.refresh(experiment)
                 if experiment.status == "cancelled":
                     run.status = "cancelled"
                     db.commit()
@@ -100,16 +139,17 @@ class ExperimentService:
                 run.progress = 5.0
                 db.commit()
 
-                seed_metrics = []
-                last_diag = None
-                last_policy = None
-                last_v_table = None
-                last_q_table = None
-                sampled_history = []
-                best_trajectory = None
+                seed_metrics: List[Dict[str, Any]] = []
+                per_seed_artifacts: Dict[str, Dict[str, Any]] = {}
+                cancelled_mid_run = False
 
-                # Genuine Multi-Seed Execution Loop
+                # Genuine Multi-Seed Execution Loop: preserve every seed's artifacts independently
                 for s_idx, current_seed in enumerate(seeds):
+                    db.refresh(experiment)
+                    if experiment.status == "cancelled":
+                        cancelled_mid_run = True
+                        break
+
                     dynamics = snapshot.get("movement_dynamics", {})
                     rewards = snapshot.get("rewards", {})
                     env = GridWorldEnv(
@@ -139,14 +179,30 @@ class ExperimentService:
                         db.commit()
 
                     # Execute training or planning for this seed
-                    diag = algorithm.train_or_plan(progress_callback=update_progress)
-                    last_diag = diag
-                    last_policy = algorithm.serialize_policy()
-                    last_v_table = algorithm.serialize_value_table()
-                    last_q_table = algorithm.serialize_q_table()
+                    diag = dict(algorithm.train_or_plan(progress_callback=update_progress))
+                    diag["seed"] = current_seed
+                    policy_ser = algorithm.serialize_policy()
+                    v_table_ser = algorithm.serialize_value_table()
+                    q_table_ser = algorithm.serialize_q_table()
 
-                    if s_idx == 0 and algorithm.training_history:
-                        sampled_history = algorithm.training_history
+                    # Sample training history for this seed (at most 100 points per seed)
+                    sampled_seed_history: List[Dict[str, Any]] = []
+                    if algorithm.training_history:
+                        sample_stride = max(1, len(algorithm.training_history) // 100)
+                        sampled_seed_history = list(algorithm.training_history[::sample_stride])
+                        if algorithm.training_history[-1] not in sampled_seed_history:
+                            sampled_seed_history.append(algorithm.training_history[-1])
+                        for pt in sampled_seed_history:
+                            hist_row = TrainingHistoryModel(
+                                run_id=run.id,
+                                seed=current_seed,
+                                episode=pt["episode"],
+                                cumulative_reward=pt["cumulative_reward"],
+                                steps=pt["steps"],
+                                collisions=pt["collisions"],
+                                success=pt["success"],
+                            )
+                            db.add(hist_row)
 
                     # Evaluate with independent seed
                     eval_metrics = algorithm.evaluate(
@@ -158,8 +214,39 @@ class ExperimentService:
                     eval_metrics["seed"] = current_seed
                     seed_metrics.append(eval_metrics)
 
-                    if best_trajectory is None or (eval_metrics.get("sample_trajectory") and eval_metrics["success_rate"] >= 80.0):
-                        best_trajectory = eval_metrics.get("sample_trajectory")
+                    per_seed_artifacts[str(current_seed)] = {
+                        "seed": current_seed,
+                        "policy": policy_ser,
+                        "value_table": v_table_ser,
+                        "q_table": q_table_ser,
+                        "diagnostic_summary": diag,
+                        "sample_trajectory": eval_metrics.get("sample_trajectory"),
+                        "training_history": sampled_seed_history,
+                        "evaluation_metrics": {
+                            "success_rate": eval_metrics["success_rate"],
+                            "average_path_length": eval_metrics["average_path_length"],
+                            "average_cumulative_reward": eval_metrics["average_cumulative_reward"],
+                            "collision_rate": eval_metrics["collision_rate"],
+                            "duration": eval_metrics["duration"],
+                            "evaluation_duration": eval_metrics.get("evaluation_duration", 0.0),
+                        },
+                    }
+
+                if cancelled_mid_run:
+                    db.rollback()
+                    run.status = "cancelled"
+                    db.commit()
+                    continue
+
+                # Select one consistent representative seed for all top-level artifacts (no mixing across seeds)
+                rep_metric = max(
+                    seed_metrics,
+                    key=lambda m: (m["success_rate"], m["average_cumulative_reward"]),
+                )
+                rep_seed = rep_metric["seed"]
+                rep_art = per_seed_artifacts[str(rep_seed)]
+                rep_diag = dict(rep_art["diagnostic_summary"])
+                rep_diag["representative_seed"] = rep_seed
 
                 # Statistical Aggregation across all random seeds
                 import numpy as np
@@ -173,26 +260,14 @@ class ExperimentService:
                 std_collision = round(float(np.std([m["collision_rate"] for m in seed_metrics])), 2)
                 mean_duration = round(float(np.mean([m["duration"] for m in seed_metrics])), 4)
                 std_duration = round(float(np.std([m["duration"] for m in seed_metrics])), 4)
+                mean_eval_duration = round(float(np.mean([m.get("evaluation_duration", 0.0) for m in seed_metrics])), 4)
 
-                run.diagnostic_summary = last_diag
+                run.diagnostic_summary = rep_diag
                 run.planning_or_training_duration = mean_duration
-                run.policy = last_policy
-                run.value_table = last_v_table
-                run.q_table = last_q_table
-
-                # Save sampled training history (limit to at most 100 points)
-                if sampled_history:
-                    sample_stride = max(1, len(sampled_history) // 100)
-                    for pt in sampled_history[::sample_stride]:
-                        hist_row = TrainingHistoryModel(
-                            run_id=run.id,
-                            episode=pt["episode"],
-                            cumulative_reward=pt["cumulative_reward"],
-                            steps=pt["steps"],
-                            collisions=pt["collisions"],
-                            success=pt["success"],
-                        )
-                        db.add(hist_row)
+                run.policy = rep_art["policy"]
+                run.value_table = rep_art["value_table"]
+                run.q_table = rep_art["q_table"]
+                run.seed_artifacts = per_seed_artifacts
 
                 eval_record = EvaluationResultModel(
                     run_id=run.id,
@@ -201,11 +276,13 @@ class ExperimentService:
                     average_cumulative_reward=mean_reward,
                     collision_rate=mean_collision,
                     evaluation_episodes=eval_episodes,
-                    sample_trajectory=best_trajectory,
+                    sample_trajectory=rep_art["sample_trajectory"],
                     result_statistics={
                         "multi_seed": len(seeds) > 1,
                         "seeds": seeds,
                         "num_seeds": len(seeds),
+                        "representative_seed": rep_seed,
+                        "evaluation_duration": mean_eval_duration,
                         "std_reward": std_reward,
                         "std_path_length": std_path,
                         "std_success_rate": std_success,
@@ -231,15 +308,24 @@ class ExperimentService:
                 run.completed_at = datetime.utcnow()
                 db.commit()
 
-            experiment.status = "completed"
-            experiment.finished_at = datetime.utcnow()
-            db.commit()
+            db.refresh(experiment)
+            if experiment.status != "cancelled":
+                experiment.status = "completed"
+                experiment.finished_at = datetime.utcnow()
+                db.commit()
 
         except Exception as e:
             logger.exception(f"Experiment {experiment_id} execution failed: {e}")
-            experiment.status = "failed"
-            experiment.error_message = str(e)
-            db.commit()
+            db.rollback()
+            exp_fail = db.query(ExperimentModel).filter(ExperimentModel.id == experiment_id).first()
+            if exp_fail:
+                exp_fail.status = "failed"
+                exp_fail.error_message = str(e)
+                exp_fail.finished_at = datetime.utcnow()
+                for r in exp_fail.runs:
+                    if r.status == "running":
+                        r.status = "failed"
+                db.commit()
 
         db.refresh(experiment)
         return experiment
@@ -254,6 +340,7 @@ class ExperimentService:
         metrics_table = []
         training_curves: Dict[str, List[Dict[str, Any]]] = {}
         convergence_data: Dict[str, List[Dict[str, Any]]] = {}
+        convergence_meta: Dict[str, Dict[str, Any]] = {}
 
         algo_counts: Dict[str, int] = {}
         for r in experiment.runs:
@@ -286,6 +373,10 @@ class ExperimentService:
             else:
                 algo_display_name = base_name
 
+            # Guard against rare display-name collisions
+            if algo_display_name in training_curves or algo_display_name in convergence_data:
+                algo_display_name = f"{algo_display_name} #{run.id}"
+
             metrics_table.append({
                 "algorithm_identifier": run.algorithm_identifier,
                 "run_id": run.id,
@@ -299,33 +390,46 @@ class ExperimentService:
                 "evaluation_duration": eval_res.result_statistics.get("evaluation_duration", 0.0) if (eval_res and eval_res.result_statistics) else 0.0,
             })
 
-            # Training curves uniquely keyed so multiple runs don't overwrite each other
+            # Training curves: average across seeds per episode when multiple seeds exist; backward compatible with seed=None
             if run.training_history:
-                training_curves[algo_display_name] = [
-                    {
-                        "episode": h.episode,
-                        "cumulative_reward": h.cumulative_reward,
-                        "steps": h.steps,
-                        "collisions": h.collisions,
-                        "success": h.success,
-                    }
-                    for h in run.training_history
-                ]
+                by_episode: Dict[int, List[TrainingHistoryModel]] = defaultdict(list)
+                for h in run.training_history:
+                    by_episode[h.episode].append(h)
+
+                averaged_curve = []
+                for ep_num in sorted(by_episode.keys()):
+                    pts = by_episode[ep_num]
+                    n_pts = len(pts)
+                    averaged_curve.append({
+                        "episode": ep_num,
+                        "cumulative_reward": round(sum(p.cumulative_reward for p in pts) / n_pts, 2),
+                        "steps": round(sum(p.steps for p in pts) / n_pts, 2),
+                        "collisions": round(sum(p.collisions for p in pts) / n_pts, 2),
+                        "success": (sum(1 for p in pts if p.success) / n_pts) >= 0.5,
+                        "num_seeds": n_pts,
+                    })
+                training_curves[algo_display_name] = averaged_curve
 
             # Convergence delta for planning algorithms
             if run.diagnostic_summary and "convergence_history" in run.diagnostic_summary:
-                convergence_data[algo_display_name] = run.diagnostic_summary["convergence_history"]
+                diag = run.diagnostic_summary
+                convergence_data[algo_display_name] = diag["convergence_history"]
+                convergence_meta[algo_display_name] = {
+                    "algorithm": diag.get("algorithm", algo_display_name),
+                    "converged": diag.get("converged", diag.get("policy_stable", True)),
+                    "threshold": diag.get("theta", diag.get("theta_eval")),
+                    "iterations": diag.get("iterations", diag.get("policy_iterations", len(diag["convergence_history"]))),
+                    "final_delta": diag.get("final_delta", diag["convergence_history"][-1].get("delta") if diag["convergence_history"] else None),
+                }
 
         # Formulate academic rule-based insights
         insights = []
         if metrics_table:
-            # Highest success rate
             best_success = max(metrics_table, key=lambda x: x["success_rate"])
             insights.append(
                 f"Highest Success Rate: {best_success['algorithm_name']} achieved {best_success['success_rate']}% goal completion across evaluation episodes."
             )
 
-            # Shortest average path
             valid_paths = [m for m in metrics_table if m["success_rate"] > 0]
             if valid_paths:
                 best_path = min(valid_paths, key=lambda x: x["average_path_length"])
@@ -333,19 +437,17 @@ class ExperimentService:
                     f"Optimal Path Efficiency: {best_path['algorithm_name']} navigated to the goal with an average of {best_path['average_path_length']} steps."
                 )
 
-            # Highest average cumulative reward
             best_reward = max(metrics_table, key=lambda x: x["average_cumulative_reward"])
             insights.append(
                 f"Maximum Cumulative Return: {best_reward['algorithm_name']} earned the highest average reward of {best_reward['average_cumulative_reward']}."
             )
 
-            # Lowest collision rate
+            # collision_rate is already stored as percentage in [0.0, 100.0]
             best_collision = min(metrics_table, key=lambda x: x["collision_rate"])
             insights.append(
-                f"Safety & Collision Avoidance: {best_collision['algorithm_name']} exhibited the lowest collision rate ({round(best_collision['collision_rate'] * 100, 2)}%)."
+                f"Safety & Collision Avoidance: {best_collision['algorithm_name']} exhibited the lowest collision rate ({round(best_collision['collision_rate'], 2)}%)."
             )
 
-            # Computational distinction insight
             planners = [m for m in metrics_table if "Planning" in m["category"]]
             learners = [m for m in metrics_table if "Reinforcement" in m["category"]]
             if planners and learners:
@@ -360,9 +462,11 @@ class ExperimentService:
             "experiment_name": experiment.name,
             "maze_name": experiment.maze_snapshot.get("name", "Custom Maze"),
             "status": experiment.status,
+            "random_seeds": experiment.random_seeds or [42],
             "metrics_table": metrics_table,
             "insights": insights,
             "training_curves": training_curves,
             "convergence_data": convergence_data,
+            "convergence_meta": convergence_meta,
         }
 

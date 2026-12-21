@@ -17,24 +17,48 @@ router = APIRouter(prefix="/experiments", tags=["Experiments"])
 
 
 def _run_experiment_in_background(experiment_id: int):
-    """Fallback executor in background thread if external worker process isn't running."""
+    """Fallback executor in background thread if external worker process hasn't claimed the job."""
     db = SessionLocal()
     try:
-        exp = db.query(ExperimentModel).filter(ExperimentModel.id == experiment_id).first()
-        if exp and exp.status == "queued":
-            ExperimentService.execute_experiment(db, experiment_id)
+        if ExperimentService.claim_experiment(db, experiment_id):
+            ExperimentService.execute_experiment(db, experiment_id, already_claimed=True)
     finally:
         db.close()
 
 
+@router.get("/stats")
+def get_experiment_stats(db: Session = Depends(get_db)):
+    total = db.query(ExperimentModel).count()
+    completed = db.query(ExperimentModel).filter(ExperimentModel.status == "completed").count()
+    running = db.query(ExperimentModel).filter(ExperimentModel.status == "running").count()
+    queued = db.query(ExperimentModel).filter(ExperimentModel.status == "queued").count()
+    failed = db.query(ExperimentModel).filter(ExperimentModel.status == "failed").count()
+    cancelled = db.query(ExperimentModel).filter(ExperimentModel.status == "cancelled").count()
+    return {
+        "total": total,
+        "completed": completed,
+        "running": running,
+        "queued": queued,
+        "failed": failed,
+        "cancelled": cancelled,
+    }
+
+
 @router.get("", response_model=List[ExperimentResponse])
 def get_all_experiments(
+    response: Response,
     skip: int = Query(0, ge=0),
-    limit: int = Query(30, ge=1, le=100),
+    limit: int = Query(50, ge=1, le=500),
+    status_filter: Optional[str] = Query(None, alias="status"),
     db: Session = Depends(get_db),
 ):
+    query = db.query(ExperimentModel)
+    if status_filter:
+        query = query.filter(ExperimentModel.status == status_filter)
+    total = query.count()
+    response.headers["X-Total-Count"] = str(total)
     experiments = (
-        db.query(ExperimentModel)
+        query
         .order_by(ExperimentModel.created_at.desc())
         .offset(skip)
         .limit(limit)
@@ -112,13 +136,20 @@ def get_experiment_traces(experiment_id: int, db: Session = Depends(get_db)):
     traces = {}
     for run in exp.runs:
         if run.evaluation_result and run.evaluation_result.sample_trajectory:
-            traces[run.algorithm_identifier] = {
+            rep_seed = (
+                run.evaluation_result.result_statistics.get("representative_seed")
+                if run.evaluation_result.result_statistics
+                else None
+            )
+            traces[str(run.id)] = {
                 "algorithm_identifier": run.algorithm_identifier,
                 "run_id": run.id,
+                "representative_seed": rep_seed,
                 "trajectory": run.evaluation_result.sample_trajectory,
                 "policy": run.policy,
                 "value_table": run.value_table,
                 "q_table": run.q_table,
+                "seed_artifacts": run.seed_artifacts,
             }
     return traces
 
@@ -137,7 +168,7 @@ def export_experiment(
     if format == "json":
         return comparison
 
-    # CSV Format
+    # CSV Format (collision_rate is stored in percentage [0..100])
     output = io.StringIO()
     writer = csv.writer(output)
     writer.writerow([
@@ -146,9 +177,11 @@ def export_experiment(
         "Success Rate (%)",
         "Average Path Length",
         "Average Cumulative Reward",
-        "Collision Rate",
+        "Collision Rate (%)",
         "Execution Duration (s)",
+        "Random Seeds",
     ])
+    seeds_str = ",".join(str(s) for s in comparison.get("random_seeds", []))
     for item in comparison["metrics_table"]:
         writer.writerow([
             item["algorithm_name"],
@@ -158,6 +191,7 @@ def export_experiment(
             item["average_cumulative_reward"],
             item["collision_rate"],
             item["execution_duration"],
+            seeds_str,
         ])
 
     csv_data = output.getvalue()

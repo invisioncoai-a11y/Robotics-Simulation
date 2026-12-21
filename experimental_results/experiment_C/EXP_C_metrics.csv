@@ -1,9 +1,13 @@
-Environment,Obstacles,Algorithm,Success Rate (%),Avg Path Length (steps),Avg Cumulative Return,Collision Rate (%),Duration (s)
-Simple Corridor,4,value_iteration,100.0,17.55 ± 0.19,80.33 ± 0.26,1.98%,0.0729
-Simple Corridor,4,policy_iteration,100.0,17.55 ± 0.19,80.33 ± 0.26,1.98%,0.1025
-Simple Corridor,4,q_learning,100.0,19.33 ± 0.64,75.49 ± 1.50,3.54%,1.2248
-Simple Corridor,4,sarsa,100.0,18.11 ± 0.11,77.13 ± 0.72,3.53%,1.1202
-Complex Serpentine,18,value_iteration,100.0,30.57 ± 0.34,32.63 ± 2.60,13.73%,0.1924
-Complex Serpentine,18,policy_iteration,100.0,30.57 ± 0.34,32.63 ± 2.60,13.73%,0.2053
-Complex Serpentine,18,q_learning,100.0,30.63 ± 0.40,32.39 ± 3.46,13.77%,3.5134
-Complex Serpentine,18,sarsa,100.0,30.77 ± 0.31,31.71 ± 2.50,13.90%,2.5865
+Environment,Obstacles,Dynamics,Algorithm,Success Rate (%),Avg Path Length (steps),Avg Cumulative Return,Collision Rate (%),Duration (s)
+Simple Corridor,4,Stochastic (0.8),value_iteration,100.0,17.55 ± 0.19,80.33 ± 0.26,1.98%,0.0682
+Simple Corridor,4,Stochastic (0.8),policy_iteration,100.0,17.55 ± 0.19,80.33 ± 0.26,1.98%,0.0820
+Simple Corridor,4,Stochastic (0.8),q_learning,100.0,19.33 ± 0.64,75.49 ± 1.50,3.54%,0.6459
+Simple Corridor,4,Stochastic (0.8),sarsa,100.0,18.11 ± 0.11,77.13 ± 0.72,3.53%,0.6382
+Complex Serpentine,18,Stochastic (0.8),value_iteration,100.0,30.57 ± 0.34,32.63 ± 2.60,13.73%,0.0754
+Complex Serpentine,18,Stochastic (0.8),policy_iteration,100.0,30.57 ± 0.34,32.63 ± 2.60,13.73%,0.1280
+Complex Serpentine,18,Stochastic (0.8),q_learning,100.0,30.63 ± 0.40,32.39 ± 3.46,13.77%,1.4807
+Complex Serpentine,18,Stochastic (0.8),sarsa,100.0,30.77 ± 0.31,31.71 ± 2.50,13.90%,1.3766
+Complex Serpentine,18,Deterministic (1.0),value_iteration,100.0,24.00 ± 0.00,77.00 ± 0.00,0.00%,0.0367
+Complex Serpentine,18,Deterministic (1.0),policy_iteration,100.0,24.00 ± 0.00,77.00 ± 0.00,0.00%,0.1051
+Complex Serpentine,18,Deterministic (1.0),q_learning,100.0,24.00 ± 0.00,77.00 ± 0.00,0.00%,0.7675
+Complex Serpentine,18,Deterministic (1.0),sarsa,100.0,24.00 ± 0.00,77.00 ± 0.00,0.00%,0.8139

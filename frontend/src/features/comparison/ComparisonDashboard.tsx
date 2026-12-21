@@ -20,9 +20,12 @@ import {
   Play,
   Pause,
   RotateCcw,
+  Activity,
 } from "lucide-react";
-import { Experiment, ComparisonResponse, AlgorithmRun } from "../../types";
+import { Experiment, ComparisonResponse, AlgorithmRun, CellCoordinate } from "../../types";
 import { api } from "../../services/api";
+import { QTableViewer } from "../simulation/QTableViewer";
+import { IterationSnapshotViewer } from "../simulation/IterationSnapshotViewer";
 
 interface ComparisonDashboardProps {
   experiment: Experiment;
@@ -36,6 +39,10 @@ export const ComparisonDashboard: React.FC<ComparisonDashboardProps> = ({
   const [activeStep, setActiveStep] = React.useState(0);
   const [isPlaying, setIsPlaying] = React.useState(false);
   const [playbackSpeed, setPlaybackSpeed] = React.useState(1);
+  const [inspectedRunIdx, setInspectedRunIdx] = React.useState(0);
+  const [inspectedSeedKey, setInspectedSeedKey] = React.useState<string | null>(null);
+  const [selectedSnapshotIdx, setSelectedSnapshotIdx] = React.useState<number | null>(null);
+  const [selectedQCell, setSelectedQCell] = React.useState<CellCoordinate | null>(null);
 
   const snapshot = experiment.maze_snapshot;
   const rows = snapshot.rows;
@@ -110,29 +117,62 @@ export const ComparisonDashboard: React.FC<ComparisonDashboardProps> = ({
     "Time (s)": m.execution_duration,
   }));
 
-  // Learning curves data
+  // Learning curves data keyed by actual recorded episode number
   const learningCurveData = React.useMemo(() => {
     const keys = Object.keys(comparison.training_curves);
     if (keys.length === 0) return [];
 
-    // Find max episodes
-    const maxEp = Math.max(
-      ...keys.map((k) => comparison.training_curves[k].length)
-    );
-
-    const merged = [];
-    for (let i = 0; i < maxEp; i++) {
-      const point: any = { episode: i + 1 };
-      for (const k of keys) {
-        const item = comparison.training_curves[k][i];
-        if (item) {
-          point[k] = item.cumulative_reward;
+    const episodeMap = new Map<number, Record<string, number>>();
+    for (const k of keys) {
+      for (const item of comparison.training_curves[k]) {
+        const ep = item.episode;
+        if (!episodeMap.has(ep)) {
+          episodeMap.set(ep, { episode: ep });
         }
+        episodeMap.get(ep)![k] = item.cumulative_reward;
       }
-      merged.push(point);
     }
-    return merged;
+
+    return Array.from(episodeMap.values()).sort((a, b) => a.episode - b.episode);
   }, [comparison.training_curves]);
+
+  // Planning convergence data keyed by iteration number
+  const convergenceChartData = React.useMemo(() => {
+    const keys = Object.keys(comparison.convergence_data || {});
+    if (keys.length === 0) return [];
+
+    const iterMap = new Map<number, Record<string, number>>();
+    for (const k of keys) {
+      for (const item of comparison.convergence_data[k]) {
+        const it = item.iteration;
+        if (!iterMap.has(it)) {
+          iterMap.set(it, { iteration: it });
+        }
+        iterMap.get(it)![k] = item.delta;
+      }
+    }
+    return Array.from(iterMap.values()).sort((a, b) => a.iteration - b.iteration);
+  }, [comparison.convergence_data]);
+
+  const inspectedRun: AlgorithmRun | undefined = experiment.runs[inspectedRunIdx] || experiment.runs[0];
+  const inspectedSeedKeys = inspectedRun?.seed_artifacts ? Object.keys(inspectedRun.seed_artifacts) : [];
+  const effectiveSeedKey =
+    inspectedSeedKey && inspectedRun?.seed_artifacts?.[inspectedSeedKey]
+      ? inspectedSeedKey
+      : inspectedRun?.evaluation_result?.result_statistics?.representative_seed !== undefined
+      ? String(inspectedRun.evaluation_result.result_statistics.representative_seed)
+      : inspectedSeedKeys[0] || null;
+  const inspectedSeedArt =
+    effectiveSeedKey && inspectedRun?.seed_artifacts
+      ? inspectedRun.seed_artifacts[effectiveSeedKey]
+      : null;
+  const inspectedDiag = inspectedSeedArt?.diagnostic_summary || inspectedRun?.diagnostic_summary;
+  const inspectedSnapshots = inspectedDiag?.snapshots || [];
+  const inspectedQTable = inspectedSeedArt?.q_table || inspectedRun?.q_table;
+  const inspectedSeedNum =
+    inspectedSeedArt?.seed ??
+    inspectedRun?.evaluation_result?.result_statistics?.representative_seed ??
+    (experiment.random_seeds?.length === 1 ? experiment.random_seeds[0] : null);
 
   const runsCount = experiment.runs.length;
   const gridLayoutClass =
@@ -155,7 +195,10 @@ export const ComparisonDashboard: React.FC<ComparisonDashboardProps> = ({
           </div>
           <h1 className="text-xl font-bold text-foreground">{experiment.name}</h1>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Maze: <strong className="text-foreground">{snapshot.name}</strong> ({rows}×{columns}) — {experiment.runs.length} algorithms evaluated
+            Maze: <strong className="text-foreground">{snapshot.name}</strong> ({rows}×{columns}) — {experiment.runs.length} algorithms evaluated • Seeds:{" "}
+            <span className="font-mono text-cyan-400">
+              [{(comparison.random_seeds || experiment.random_seeds || [42]).join(", ")}]
+            </span>
           </p>
         </div>
 
@@ -461,6 +504,7 @@ export const ComparisonDashboard: React.FC<ComparisonDashboardProps> = ({
                       stroke={CURVE_COLORS[idx % CURVE_COLORS.length]}
                       dot={false}
                       strokeWidth={2}
+                      connectNulls
                     />
                   ))}
                 </LineChart>
@@ -469,6 +513,199 @@ export const ComparisonDashboard: React.FC<ComparisonDashboardProps> = ({
           </div>
         )}
       </div>
+
+      {/* Planning Convergence Visualization (Bellman Delta vs Iteration) */}
+      {convergenceChartData.length > 0 && (
+        <div
+          data-testid="convergence-chart-panel"
+          className="p-5 rounded-xl bg-card border border-border space-y-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h4 className="text-xs font-bold text-foreground uppercase font-mono tracking-wider flex items-center gap-2">
+              <Activity className="h-4 w-4 text-indigo-400" />
+              Dynamic Programming Convergence (Bellman Delta vs. Iteration)
+            </h4>
+            <div className="flex flex-wrap items-center gap-2">
+              {Object.entries(comparison.convergence_meta || {}).map(([name, meta]) => (
+                <span
+                  key={name}
+                  className={`text-[11px] font-mono px-2.5 py-0.5 rounded border ${
+                    meta.converged
+                      ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                      : "bg-amber-500/10 text-amber-300 border-amber-500/20"
+                  }`}
+                >
+                  {name}: {meta.iterations ?? "?"} iters •{" "}
+                  {meta.threshold !== null && meta.threshold !== undefined ? `θ=${meta.threshold} • ` : ""}
+                  {meta.converged ? "Converged" : "Max Iters"}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="h-64 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={convergenceChartData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                <XAxis dataKey="iteration" stroke="#94a3b8" fontSize={11} />
+                <YAxis stroke="#94a3b8" fontSize={11} />
+                <Tooltip
+                  contentStyle={{ backgroundColor: "#0f172a", borderColor: "#334155" }}
+                />
+                <Legend wrapperStyle={{ fontSize: "11px" }} />
+                {Object.keys(comparison.convergence_data).map((key, idx) => (
+                  <Line
+                    key={key}
+                    type="monotone"
+                    dataKey={key}
+                    name={key}
+                    stroke={CURVE_COLORS[idx % CURVE_COLORS.length]}
+                    strokeWidth={2}
+                    dot={{ r: 2 }}
+                    connectNulls
+                  />
+                ))}
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      )}
+
+      {/* Per-Run Deep Inspector: Q-Table & Intermediate DP Snapshots */}
+      {experiment.runs.length > 0 && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-card border border-border">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-xs font-mono text-muted-foreground mr-2">
+                Inspect Run Tables:
+              </span>
+              {experiment.runs.map((run, idx) => (
+                <button
+                  key={run.id}
+                  onClick={() => {
+                    setInspectedRunIdx(idx);
+                    setInspectedSeedKey(null);
+                    setSelectedSnapshotIdx(null);
+                  }}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                    inspectedRunIdx === idx
+                      ? "bg-cyan-500 text-slate-950"
+                      : "bg-secondary text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {getRunLabel(run)}
+                </button>
+              ))}
+            </div>
+
+            {inspectedSeedKeys.length > 1 && (
+              <select
+                aria-label="Comparison seed artifact"
+                value={effectiveSeedKey || ""}
+                onChange={(e) => {
+                  setInspectedSeedKey(e.target.value);
+                  setSelectedSnapshotIdx(null);
+                }}
+                className="px-2.5 py-1.5 rounded-lg bg-secondary border border-border text-xs font-mono text-foreground"
+              >
+                {inspectedSeedKeys.map((sk) => (
+                  <option key={sk} value={sk}>
+                    Seed {sk}
+                  </option>
+                ))}
+              </select>
+            )}
+          </div>
+
+          {inspectedSnapshots.length > 0 && inspectedRun && (
+            <div className="space-y-3">
+              <IterationSnapshotViewer
+                snapshots={inspectedSnapshots}
+                algorithmName={getRunLabel(inspectedRun)}
+                selectedSnapshotIndex={selectedSnapshotIdx}
+                onSelectSnapshotIndex={setSelectedSnapshotIdx}
+                threshold={inspectedDiag?.theta ?? inspectedDiag?.theta_eval}
+                converged={inspectedDiag?.converged ?? inspectedDiag?.policy_stable}
+              />
+              {/* Compact snapshot grid preview for the selected iteration */}
+              {(() => {
+                const idx =
+                  selectedSnapshotIdx !== null &&
+                  selectedSnapshotIdx >= 0 &&
+                  selectedSnapshotIdx < inspectedSnapshots.length
+                    ? selectedSnapshotIdx
+                    : inspectedSnapshots.length - 1;
+                const snap = inspectedSnapshots[idx];
+                const arrows: Record<number, string> = { 0: "↑", 1: "→", 2: "↓", 3: "←" };
+                return (
+                  <div className="p-4 rounded-xl bg-card border border-border flex flex-col items-center space-y-2">
+                    <span className="text-xs font-mono text-muted-foreground">
+                      Iteration {snap.iteration} State Values V(s) &amp; Policy Arrows
+                    </span>
+                    <div className="overflow-x-auto max-w-full">
+                      <div
+                        className="grid gap-[2px] bg-slate-800 p-1.5 rounded-lg"
+                        style={{
+                          gridTemplateRows: `repeat(${rows}, 40px)`,
+                          gridTemplateColumns: `repeat(${columns}, 40px)`,
+                        }}
+                      >
+                        {Array.from({ length: rows }).map((_, r) =>
+                          Array.from({ length: columns }).map((_, c) => {
+                            const key = `${r},${c}`;
+                            const isObs = obstacles.has(key);
+                            const isGoal = snapshot.goal_position[0] === r && snapshot.goal_position[1] === c;
+                            const val = snap.values?.[key];
+                            const act = snap.policy?.[key];
+                            return (
+                              <div
+                                key={key}
+                                className={`w-10 h-10 rounded flex flex-col items-center justify-center font-mono text-[9px] leading-tight ${
+                                  isObs
+                                    ? "bg-slate-950 text-slate-700"
+                                    : isGoal
+                                    ? "bg-amber-500/25 border border-amber-400 text-amber-300 font-bold"
+                                    : "bg-slate-900/80 border border-slate-700/60 text-slate-200"
+                                }`}
+                              >
+                                {!isObs && !isGoal && act !== undefined && (
+                                  <span className="text-cyan-400 text-xs font-bold leading-none">
+                                    {arrows[act]}
+                                  </span>
+                                )}
+                                {!isObs && val !== undefined && (
+                                  <span className="text-[8px] text-slate-400">
+                                    {Number(val).toFixed(1)}
+                                  </span>
+                                )}
+                                {isGoal && <span>GOAL</span>}
+                              </div>
+                            );
+                          })
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
+            </div>
+          )}
+
+          {inspectedRun && (
+            <QTableViewer
+              rows={rows}
+              columns={columns}
+              startPosition={snapshot.start_position}
+              goalPosition={snapshot.goal_position}
+              obstacles={snapshot.obstacles}
+              qTable={inspectedQTable}
+              selectedCell={selectedQCell}
+              onSelectCell={setSelectedQCell}
+              seed={inspectedSeedNum}
+              algorithmName={getRunLabel(inspectedRun)}
+            />
+          )}
+        </div>
+      )}
     </div>
   );
 };

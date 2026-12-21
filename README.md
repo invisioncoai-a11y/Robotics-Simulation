@@ -118,6 +118,37 @@ docker compose up --build
 
 ---
 
+## Automated Testing & Experiment Reproducibility
+
+### Backend Tests (Pytest)
+```powershell
+cd backend
+.\venv\Scripts\python.exe -m pytest -v
+```
+
+### Frontend Tests (Vitest + React Testing Library)
+```powershell
+cd frontend
+npm run test
+```
+
+### End-to-End Tests (Playwright)
+With the backend (`127.0.0.1:8000`) and frontend (`127.0.0.1:5173`) running:
+```powershell
+python frontend/tests_e2e/test_e2e_robotics.py
+```
+
+### Reproducing Official Experiments & Figures
+```powershell
+# Fast isolated smoke test
+.\backend\venv\Scripts\python.exe scripts/execute_official_experiments.py --smoke-test
+
+# Full official multi-seed experiments (outputs CSV, JSON, PNG into experimental_results/)
+.\backend\venv\Scripts\python.exe scripts/execute_official_experiments.py
+```
+
+---
+
 ## Documentation
 
 - [Documentation/PROJECT_TECHNICAL_ANALYSIS.md](Documentation/PROJECT_TECHNICAL_ANALYSIS.md)

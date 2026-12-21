@@ -1,2036 +1,3148 @@
 {
-  "id": 30,
+  "id": 42,
   "name": "Official Experiment D \u2014 Dyna-Q vs Q-Learning Sample Efficiency",
+  "seeds": [
+    42,
+    123,
+    999
+  ],
+  "evaluation_episodes": 50,
   "runs": [
     {
-      "name": "Q-Learning (k=0)",
+      "run_id": 142,
+      "algorithm": "q_learning",
+      "label": "Q-Learning (k=0)",
+      "hyperparameters": {
+        "alpha": 0.15,
+        "gamma": 0.95,
+        "epsilon": 0.4,
+        "episodes": 250
+      },
+      "seeds": [
+        42,
+        123,
+        999
+      ],
+      "representative_seed": 123,
+      "success_rate": 100.0,
       "path_length": 19.44,
+      "path_std": 1.73,
       "return": 71.48,
-      "duration": 0.8538,
+      "return_std": 4.12,
+      "collision_rate": 5.69,
+      "collision_std": 0.92,
+      "duration": 0.6695,
+      "duration_std": 0.0457,
       "training_history": [
         {
           "episode": 1,
-          "reward": -61.0
+          "reward": -369.67,
+          "reward_std": 218.38,
+          "num_seeds": 3
         },
         {
           "episode": 3,
-          "reward": -452.0
+          "reward": -423.0,
+          "reward_std": 54.24,
+          "num_seeds": 3
         },
         {
           "episode": 5,
-          "reward": -389.0
+          "reward": -129.0,
+          "reward_std": 184.89,
+          "num_seeds": 3
         },
         {
           "episode": 7,
-          "reward": -165.0
+          "reward": -153.67,
+          "reward_std": 71.49,
+          "num_seeds": 3
         },
         {
           "episode": 9,
-          "reward": -163.0
+          "reward": -199.33,
+          "reward_std": 135.15,
+          "num_seeds": 3
         },
         {
           "episode": 11,
-          "reward": -362.0
+          "reward": -248.33,
+          "reward_std": 148.2,
+          "num_seeds": 3
         },
         {
           "episode": 13,
-          "reward": -153.0
+          "reward": -183.0,
+          "reward_std": 171.96,
+          "num_seeds": 3
         },
         {
           "episode": 15,
-          "reward": -47.0
+          "reward": -242.0,
+          "reward_std": 148.49,
+          "num_seeds": 3
         },
         {
           "episode": 17,
-          "reward": -83.0
+          "reward": -114.33,
+          "reward_std": 22.17,
+          "num_seeds": 3
         },
         {
           "episode": 19,
-          "reward": 27.0
+          "reward": -109.67,
+          "reward_std": 138.2,
+          "num_seeds": 3
         },
         {
           "episode": 21,
-          "reward": -49.0
+          "reward": -14.33,
+          "reward_std": 24.51,
+          "num_seeds": 3
         },
         {
           "episode": 23,
-          "reward": 1.0
+          "reward": -130.67,
+          "reward_std": 176.4,
+          "num_seeds": 3
         },
         {
           "episode": 25,
-          "reward": -407.0
+          "reward": -180.33,
+          "reward_std": 179.88,
+          "num_seeds": 3
         },
         {
           "episode": 27,
-          "reward": -353.0
+          "reward": -223.33,
+          "reward_std": 164.65,
+          "num_seeds": 3
         },
         {
           "episode": 29,
-          "reward": -283.0
+          "reward": -131.67,
+          "reward_std": 110.76,
+          "num_seeds": 3
         },
         {
           "episode": 31,
-          "reward": 69.0
+          "reward": 31.67,
+          "reward_std": 36.01,
+          "num_seeds": 3
         },
         {
           "episode": 33,
-          "reward": -93.0
+          "reward": -39.0,
+          "reward_std": 57.71,
+          "num_seeds": 3
         },
         {
           "episode": 35,
-          "reward": -25.0
+          "reward": -87.0,
+          "reward_std": 127.78,
+          "num_seeds": 3
         },
         {
           "episode": 37,
-          "reward": 63.0
+          "reward": 15.67,
+          "reward_std": 35.11,
+          "num_seeds": 3
         },
         {
           "episode": 39,
-          "reward": 7.0
+          "reward": -15.0,
+          "reward_std": 15.75,
+          "num_seeds": 3
         },
         {
           "episode": 41,
-          "reward": 49.0
+          "reward": 14.33,
+          "reward_std": 42.15,
+          "num_seeds": 3
         },
         {
           "episode": 43,
-          "reward": -39.0
+          "reward": -15.67,
+          "reward_std": 33.0,
+          "num_seeds": 3
         },
         {
           "episode": 45,
-          "reward": -1.0
+          "reward": 15.0,
+          "reward_std": 14.97,
+          "num_seeds": 3
         },
         {
           "episode": 47,
-          "reward": 49.0
+          "reward": 23.0,
+          "reward_std": 41.09,
+          "num_seeds": 3
         },
         {
           "episode": 49,
-          "reward": 35.0
+          "reward": -0.33,
+          "reward_std": 75.3,
+          "num_seeds": 3
         },
         {
           "episode": 51,
-          "reward": 37.0
+          "reward": 32.33,
+          "reward_std": 12.68,
+          "num_seeds": 3
         },
         {
           "episode": 53,
-          "reward": 51.0
+          "reward": 16.33,
+          "reward_std": 25.84,
+          "num_seeds": 3
         },
         {
           "episode": 55,
-          "reward": -45.0
+          "reward": 26.33,
+          "reward_std": 53.27,
+          "num_seeds": 3
         },
         {
           "episode": 57,
-          "reward": 41.0
+          "reward": 30.33,
+          "reward_std": 27.19,
+          "num_seeds": 3
         },
         {
           "episode": 59,
-          "reward": -75.0
+          "reward": 6.33,
+          "reward_std": 57.53,
+          "num_seeds": 3
         },
         {
           "episode": 61,
-          "reward": -31.0
+          "reward": -23.0,
+          "reward_std": 6.53,
+          "num_seeds": 3
         },
         {
           "episode": 63,
-          "reward": 41.0
+          "reward": 27.67,
+          "reward_std": 12.47,
+          "num_seeds": 3
         },
         {
           "episode": 65,
-          "reward": 59.0
+          "reward": -0.33,
+          "reward_std": 43.28,
+          "num_seeds": 3
         },
         {
           "episode": 67,
-          "reward": 51.0
+          "reward": 41.67,
+          "reward_std": 8.22,
+          "num_seeds": 3
         },
         {
           "episode": 69,
-          "reward": 5.0
+          "reward": 30.33,
+          "reward_std": 23.17,
+          "num_seeds": 3
         },
         {
           "episode": 71,
-          "reward": 63.0
+          "reward": 31.0,
+          "reward_std": 28.89,
+          "num_seeds": 3
         },
         {
           "episode": 73,
-          "reward": 29.0
+          "reward": 29.0,
+          "reward_std": 1.63,
+          "num_seeds": 3
         },
         {
           "episode": 75,
-          "reward": 37.0
+          "reward": -11.0,
+          "reward_std": 56.94,
+          "num_seeds": 3
         },
         {
           "episode": 77,
-          "reward": 45.0
+          "reward": 62.33,
+          "reward_std": 12.36,
+          "num_seeds": 3
         },
         {
           "episode": 79,
-          "reward": 25.0
+          "reward": 16.33,
+          "reward_std": 50.18,
+          "num_seeds": 3
         },
         {
           "episode": 81,
-          "reward": 61.0
+          "reward": 62.33,
+          "reward_std": 14.73,
+          "num_seeds": 3
         },
         {
           "episode": 83,
-          "reward": 59.0
+          "reward": 60.33,
+          "reward_std": 6.6,
+          "num_seeds": 3
         },
         {
           "episode": 85,
-          "reward": 59.0
+          "reward": 48.33,
+          "reward_std": 25.63,
+          "num_seeds": 3
         },
         {
           "episode": 87,
-          "reward": 61.0
+          "reward": 35.0,
+          "reward_std": 38.19,
+          "num_seeds": 3
         },
         {
           "episode": 89,
-          "reward": 59.0
+          "reward": 69.67,
+          "reward_std": 12.36,
+          "num_seeds": 3
         },
         {
           "episode": 91,
-          "reward": 83.0
+          "reward": 69.67,
+          "reward_std": 20.29,
+          "num_seeds": 3
         },
         {
           "episode": 93,
-          "reward": 47.0
+          "reward": 19.67,
+          "reward_std": 54.95,
+          "num_seeds": 3
         },
         {
           "episode": 95,
-          "reward": 9.0
+          "reward": 41.0,
+          "reward_std": 22.69,
+          "num_seeds": 3
         },
         {
           "episode": 97,
-          "reward": 35.0
+          "reward": 43.67,
+          "reward_std": 7.36,
+          "num_seeds": 3
         },
         {
           "episode": 99,
-          "reward": 47.0
+          "reward": 50.33,
+          "reward_std": 3.4,
+          "num_seeds": 3
         },
         {
           "episode": 101,
-          "reward": 75.0
+          "reward": 67.67,
+          "reward_std": 10.37,
+          "num_seeds": 3
         },
         {
           "episode": 103,
-          "reward": 75.0
+          "reward": 60.33,
+          "reward_std": 12.26,
+          "num_seeds": 3
         },
         {
           "episode": 105,
-          "reward": 29.0
+          "reward": 52.33,
+          "reward_std": 21.56,
+          "num_seeds": 3
         },
         {
           "episode": 107,
-          "reward": 53.0
+          "reward": 56.33,
+          "reward_std": 3.4,
+          "num_seeds": 3
         },
         {
           "episode": 109,
-          "reward": 59.0
+          "reward": 70.33,
+          "reward_std": 8.06,
+          "num_seeds": 3
         },
         {
           "episode": 111,
-          "reward": 61.0
+          "reward": 45.0,
+          "reward_std": 40.79,
+          "num_seeds": 3
         },
         {
           "episode": 113,
-          "reward": 87.0
+          "reward": 53.0,
+          "reward_std": 24.39,
+          "num_seeds": 3
         },
         {
           "episode": 115,
-          "reward": -5.0
+          "reward": 39.67,
+          "reward_std": 31.68,
+          "num_seeds": 3
         },
         {
           "episode": 117,
-          "reward": 55.0
+          "reward": 59.67,
+          "reward_std": 4.11,
+          "num_seeds": 3
         },
         {
           "episode": 119,
-          "reward": 15.0
+          "reward": 9.67,
+          "reward_std": 37.75,
+          "num_seeds": 3
         },
         {
           "episode": 121,
-          "reward": 79.0
+          "reward": 57.67,
+          "reward_std": 15.17,
+          "num_seeds": 3
         },
         {
           "episode": 123,
-          "reward": 51.0
+          "reward": 52.33,
+          "reward_std": 17.99,
+          "num_seeds": 3
         },
         {
           "episode": 125,
-          "reward": 63.0
+          "reward": 40.33,
+          "reward_std": 30.65,
+          "num_seeds": 3
         },
         {
           "episode": 127,
-          "reward": 77.0
+          "reward": 60.33,
+          "reward_std": 11.81,
+          "num_seeds": 3
         },
         {
           "episode": 129,
-          "reward": 9.0
+          "reward": 43.0,
+          "reward_std": 25.14,
+          "num_seeds": 3
         },
         {
           "episode": 131,
-          "reward": 71.0
+          "reward": 58.33,
+          "reward_std": 19.34,
+          "num_seeds": 3
         },
         {
           "episode": 133,
-          "reward": 69.0
+          "reward": 73.67,
+          "reward_std": 4.11,
+          "num_seeds": 3
         },
         {
           "episode": 135,
-          "reward": 57.0
+          "reward": 65.67,
+          "reward_std": 13.7,
+          "num_seeds": 3
         },
         {
           "episode": 137,
-          "reward": 75.0
+          "reward": 62.33,
+          "reward_std": 10.62,
+          "num_seeds": 3
         },
         {
           "episode": 139,
-          "reward": 57.0
+          "reward": 64.33,
+          "reward_std": 5.25,
+          "num_seeds": 3
         },
         {
           "episode": 141,
-          "reward": 65.0
+          "reward": 53.0,
+          "reward_std": 9.09,
+          "num_seeds": 3
         },
         {
           "episode": 143,
-          "reward": 55.0
+          "reward": 55.0,
+          "reward_std": 17.96,
+          "num_seeds": 3
         },
         {
           "episode": 145,
-          "reward": 73.0
+          "reward": 60.33,
+          "reward_std": 26.85,
+          "num_seeds": 3
         },
         {
           "episode": 147,
-          "reward": 49.0
+          "reward": 59.0,
+          "reward_std": 9.09,
+          "num_seeds": 3
         },
         {
           "episode": 149,
-          "reward": 55.0
+          "reward": 29.67,
+          "reward_std": 26.55,
+          "num_seeds": 3
         },
         {
           "episode": 151,
-          "reward": 53.0
+          "reward": 63.0,
+          "reward_std": 8.16,
+          "num_seeds": 3
         },
         {
           "episode": 153,
-          "reward": 45.0
+          "reward": 64.33,
+          "reward_std": 14.82,
+          "num_seeds": 3
         },
         {
           "episode": 155,
-          "reward": 75.0
+          "reward": 76.33,
+          "reward_std": 1.89,
+          "num_seeds": 3
         },
         {
           "episode": 157,
-          "reward": 71.0
+          "reward": 47.67,
+          "reward_std": 16.52,
+          "num_seeds": 3
         },
         {
           "episode": 159,
-          "reward": 73.0
+          "reward": 77.67,
+          "reward_std": 4.11,
+          "num_seeds": 3
         },
         {
           "episode": 161,
-          "reward": 83.0
+          "reward": 69.67,
+          "reward_std": 11.47,
+          "num_seeds": 3
         },
         {
           "episode": 163,
-          "reward": 83.0
+          "reward": 53.0,
+          "reward_std": 23.72,
+          "num_seeds": 3
         },
         {
           "episode": 165,
-          "reward": 59.0
+          "reward": 55.0,
+          "reward_std": 14.97,
+          "num_seeds": 3
         },
         {
           "episode": 167,
-          "reward": 65.0
+          "reward": 75.67,
+          "reward_std": 8.99,
+          "num_seeds": 3
         },
         {
           "episode": 169,
-          "reward": 81.0
+          "reward": 67.0,
+          "reward_std": 13.37,
+          "num_seeds": 3
         },
         {
           "episode": 171,
-          "reward": 85.0
+          "reward": 82.33,
+          "reward_std": 3.77,
+          "num_seeds": 3
         },
         {
           "episode": 173,
-          "reward": 85.0
+          "reward": 75.0,
+          "reward_std": 7.12,
+          "num_seeds": 3
         },
         {
           "episode": 175,
-          "reward": 7.0
+          "reward": 35.0,
+          "reward_std": 23.72,
+          "num_seeds": 3
         },
         {
           "episode": 177,
-          "reward": 61.0
+          "reward": 53.0,
+          "reward_std": 23.55,
+          "num_seeds": 3
         },
         {
           "episode": 179,
-          "reward": 83.0
+          "reward": 62.33,
+          "reward_std": 15.17,
+          "num_seeds": 3
         },
         {
           "episode": 181,
-          "reward": 55.0
+          "reward": 56.33,
+          "reward_std": 14.73,
+          "num_seeds": 3
         },
         {
           "episode": 183,
-          "reward": 69.0
+          "reward": 48.33,
+          "reward_std": 19.07,
+          "num_seeds": 3
         },
         {
           "episode": 185,
-          "reward": 77.0
+          "reward": 60.33,
+          "reward_std": 18.21,
+          "num_seeds": 3
         },
         {
           "episode": 187,
-          "reward": 85.0
+          "reward": 82.33,
+          "reward_std": 3.77,
+          "num_seeds": 3
         },
         {
           "episode": 189,
-          "reward": 49.0
+          "reward": 63.0,
+          "reward_std": 10.2,
+          "num_seeds": 3
         },
         {
           "episode": 191,
-          "reward": 69.0
+          "reward": 61.67,
+          "reward_std": 11.81,
+          "num_seeds": 3
         },
         {
           "episode": 193,
-          "reward": 41.0
+          "reward": 41.0,
+          "reward_std": 21.23,
+          "num_seeds": 3
         },
         {
           "episode": 195,
-          "reward": 63.0
+          "reward": 61.67,
+          "reward_std": 1.89,
+          "num_seeds": 3
         },
         {
           "episode": 197,
-          "reward": 71.0
+          "reward": 39.0,
+          "reward_std": 35.81,
+          "num_seeds": 3
         },
         {
           "episode": 199,
-          "reward": 73.0
+          "reward": 63.67,
+          "reward_std": 7.36,
+          "num_seeds": 3
         },
         {
           "episode": 201,
-          "reward": 41.0
+          "reward": 46.33,
+          "reward_std": 7.54,
+          "num_seeds": 3
         },
         {
           "episode": 203,
-          "reward": 61.0
+          "reward": 59.67,
+          "reward_std": 1.89,
+          "num_seeds": 3
         },
         {
           "episode": 205,
-          "reward": 61.0
+          "reward": 45.0,
+          "reward_std": 31.5,
+          "num_seeds": 3
         },
         {
           "episode": 207,
-          "reward": 83.0
+          "reward": 59.67,
+          "reward_std": 17.46,
+          "num_seeds": 3
         },
         {
           "episode": 209,
-          "reward": 69.0
+          "reward": 69.67,
+          "reward_std": 8.99,
+          "num_seeds": 3
         },
         {
           "episode": 211,
-          "reward": 77.0
+          "reward": 73.0,
+          "reward_std": 3.27,
+          "num_seeds": 3
         },
         {
           "episode": 213,
-          "reward": 75.0
+          "reward": 76.33,
+          "reward_std": 4.99,
+          "num_seeds": 3
         },
         {
           "episode": 215,
-          "reward": 83.0
+          "reward": 62.33,
+          "reward_std": 14.64,
+          "num_seeds": 3
         },
         {
           "episode": 217,
-          "reward": 79.0
+          "reward": 77.67,
+          "reward_std": 3.4,
+          "num_seeds": 3
         },
         {
           "episode": 219,
-          "reward": 69.0
+          "reward": 59.0,
+          "reward_std": 14.14,
+          "num_seeds": 3
         },
         {
           "episode": 221,
-          "reward": 81.0
+          "reward": 77.0,
+          "reward_std": 5.66,
+          "num_seeds": 3
         },
         {
           "episode": 223,
-          "reward": 63.0
+          "reward": 74.33,
+          "reward_std": 9.84,
+          "num_seeds": 3
         },
         {
           "episode": 225,
-          "reward": 61.0
+          "reward": 56.33,
+          "reward_std": 8.06,
+          "num_seeds": 3
         },
         {
           "episode": 227,
-          "reward": 59.0
+          "reward": 66.33,
+          "reward_std": 6.6,
+          "num_seeds": 3
         },
         {
           "episode": 229,
-          "reward": 77.0
+          "reward": 67.0,
+          "reward_std": 11.43,
+          "num_seeds": 3
         },
         {
           "episode": 231,
-          "reward": 73.0
+          "reward": 67.0,
+          "reward_std": 19.25,
+          "num_seeds": 3
         },
         {
           "episode": 233,
-          "reward": 73.0
+          "reward": 59.67,
+          "reward_std": 12.47,
+          "num_seeds": 3
         },
         {
           "episode": 235,
-          "reward": 61.0
+          "reward": 57.0,
+          "reward_std": 7.12,
+          "num_seeds": 3
         },
         {
           "episode": 237,
-          "reward": 83.0
+          "reward": 71.67,
+          "reward_std": 14.64,
+          "num_seeds": 3
         },
         {
           "episode": 239,
-          "reward": 51.0
+          "reward": 61.67,
+          "reward_std": 8.22,
+          "num_seeds": 3
         },
         {
           "episode": 241,
-          "reward": 57.0
+          "reward": 61.0,
+          "reward_std": 3.27,
+          "num_seeds": 3
         },
         {
           "episode": 243,
-          "reward": 83.0
+          "reward": 52.33,
+          "reward_std": 23.17,
+          "num_seeds": 3
         },
         {
           "episode": 245,
-          "reward": 73.0
+          "reward": 77.0,
+          "reward_std": 5.66,
+          "num_seeds": 3
         },
         {
           "episode": 247,
-          "reward": 71.0
+          "reward": 64.33,
+          "reward_std": 12.36,
+          "num_seeds": 3
         },
         {
           "episode": 249,
-          "reward": 67.0
+          "reward": 71.67,
+          "reward_std": 3.4,
+          "num_seeds": 3
+        },
+        {
+          "episode": 250,
+          "reward": 63.67,
+          "reward_std": 7.36,
+          "num_seeds": 3
         }
       ]
     },
     {
-      "name": "Dyna-Q (k=5 steps)",
+      "run_id": 143,
+      "algorithm": "dyna_q",
+      "label": "Dyna-Q (k=5 steps)",
+      "hyperparameters": {
+        "alpha": 0.15,
+        "gamma": 0.95,
+        "epsilon": 0.4,
+        "episodes": 250,
+        "planning_steps": 5
+      },
+      "seeds": [
+        42,
+        123,
+        999
+      ],
+      "representative_seed": 42,
+      "success_rate": 100.0,
       "path_length": 17.97,
+      "path_std": 0.3,
       "return": 72.89,
-      "duration": 2.1348,
+      "return_std": 1.11,
+      "collision_rate": 6.27,
+      "collision_std": 0.45,
+      "duration": 1.48,
+      "duration_std": 0.0608,
       "training_history": [
         {
           "episode": 1,
-          "reward": -205.0
+          "reward": -313.33,
+          "reward_std": 229.15,
+          "num_seeds": 3
         },
         {
           "episode": 3,
-          "reward": -327.0
+          "reward": -298.0,
+          "reward_std": 67.3,
+          "num_seeds": 3
         },
         {
           "episode": 5,
-          "reward": -31.0
+          "reward": -61.0,
+          "reward_std": 93.08,
+          "num_seeds": 3
         },
         {
           "episode": 7,
-          "reward": 11.0
+          "reward": -33.0,
+          "reward_std": 31.5,
+          "num_seeds": 3
         },
         {
           "episode": 9,
-          "reward": 11.0
+          "reward": -9.67,
+          "reward_std": 21.31,
+          "num_seeds": 3
         },
         {
           "episode": 11,
-          "reward": -69.0
+          "reward": -59.67,
+          "reward_std": 38.13,
+          "num_seeds": 3
         },
         {
           "episode": 13,
-          "reward": -25.0
+          "reward": 4.33,
+          "reward_std": 34.65,
+          "num_seeds": 3
         },
         {
           "episode": 15,
-          "reward": -33.0
+          "reward": 20.33,
+          "reward_std": 38.96,
+          "num_seeds": 3
         },
         {
           "episode": 17,
-          "reward": -75.0
+          "reward": 7.67,
+          "reward_std": 58.55,
+          "num_seeds": 3
         },
         {
           "episode": 19,
-          "reward": 49.0
+          "reward": 46.33,
+          "reward_std": 5.25,
+          "num_seeds": 3
         },
         {
           "episode": 21,
-          "reward": -11.0
+          "reward": 29.0,
+          "reward_std": 28.33,
+          "num_seeds": 3
         },
         {
           "episode": 23,
-          "reward": 41.0
+          "reward": 17.0,
+          "reward_std": 27.18,
+          "num_seeds": 3
         },
         {
           "episode": 25,
-          "reward": 31.0
+          "reward": 25.67,
+          "reward_std": 7.54,
+          "num_seeds": 3
         },
         {
           "episode": 27,
-          "reward": 69.0
+          "reward": 39.67,
+          "reward_std": 33.36,
+          "num_seeds": 3
         },
         {
           "episode": 29,
-          "reward": 43.0
+          "reward": 22.33,
+          "reward_std": 35.04,
+          "num_seeds": 3
         },
         {
           "episode": 31,
-          "reward": 53.0
+          "reward": 34.33,
+          "reward_std": 19.75,
+          "num_seeds": 3
         },
         {
           "episode": 33,
-          "reward": 83.0
+          "reward": 45.67,
+          "reward_std": 41.99,
+          "num_seeds": 3
         },
         {
           "episode": 35,
-          "reward": -45.0
+          "reward": 17.0,
+          "reward_std": 43.91,
+          "num_seeds": 3
         },
         {
           "episode": 37,
-          "reward": 29.0
+          "reward": 16.33,
+          "reward_std": 8.99,
+          "num_seeds": 3
         },
         {
           "episode": 39,
-          "reward": 59.0
+          "reward": 37.0,
+          "reward_std": 21.97,
+          "num_seeds": 3
         },
         {
           "episode": 41,
-          "reward": -17.0
+          "reward": 23.67,
+          "reward_std": 31.26,
+          "num_seeds": 3
         },
         {
           "episode": 43,
-          "reward": 41.0
+          "reward": 22.33,
+          "reward_std": 13.6,
+          "num_seeds": 3
         },
         {
           "episode": 45,
-          "reward": 55.0
+          "reward": 43.0,
+          "reward_std": 9.09,
+          "num_seeds": 3
         },
         {
           "episode": 47,
-          "reward": 59.0
+          "reward": 49.0,
+          "reward_std": 24.71,
+          "num_seeds": 3
         },
         {
           "episode": 49,
-          "reward": 5.0
+          "reward": 18.33,
+          "reward_std": 21.75,
+          "num_seeds": 3
         },
         {
           "episode": 51,
-          "reward": 47.0
+          "reward": 33.67,
+          "reward_std": 17.46,
+          "num_seeds": 3
         },
         {
           "episode": 53,
-          "reward": 27.0
+          "reward": 31.67,
+          "reward_std": 4.11,
+          "num_seeds": 3
         },
         {
           "episode": 55,
-          "reward": 27.0
+          "reward": 55.0,
+          "reward_std": 19.87,
+          "num_seeds": 3
         },
         {
           "episode": 57,
-          "reward": 65.0
+          "reward": 64.33,
+          "reward_std": 4.11,
+          "num_seeds": 3
         },
         {
           "episode": 59,
-          "reward": -11.0
+          "reward": 32.33,
+          "reward_std": 31.51,
+          "num_seeds": 3
         },
         {
           "episode": 61,
-          "reward": 59.0
+          "reward": 49.0,
+          "reward_std": 23.15,
+          "num_seeds": 3
         },
         {
           "episode": 63,
-          "reward": 15.0
+          "reward": 46.33,
+          "reward_std": 22.17,
+          "num_seeds": 3
         },
         {
           "episode": 65,
-          "reward": 57.0
+          "reward": 69.0,
+          "reward_std": 10.71,
+          "num_seeds": 3
         },
         {
           "episode": 67,
-          "reward": 19.0
+          "reward": 49.67,
+          "reward_std": 22.23,
+          "num_seeds": 3
         },
         {
           "episode": 69,
-          "reward": 61.0
+          "reward": 59.0,
+          "reward_std": 9.09,
+          "num_seeds": 3
         },
         {
           "episode": 71,
-          "reward": 39.0
+          "reward": 45.67,
+          "reward_std": 13.89,
+          "num_seeds": 3
         },
         {
           "episode": 73,
-          "reward": 61.0
+          "reward": 36.33,
+          "reward_std": 21.31,
+          "num_seeds": 3
         },
         {
           "episode": 75,
-          "reward": 39.0
+          "reward": 35.0,
+          "reward_std": 21.42,
+          "num_seeds": 3
         },
         {
           "episode": 77,
-          "reward": 63.0
+          "reward": 62.33,
+          "reward_std": 7.36,
+          "num_seeds": 3
         },
         {
           "episode": 79,
-          "reward": 69.0
+          "reward": 29.67,
+          "reward_std": 32.67,
+          "num_seeds": 3
         },
         {
           "episode": 81,
-          "reward": 51.0
+          "reward": 69.0,
+          "reward_std": 13.37,
+          "num_seeds": 3
         },
         {
           "episode": 83,
-          "reward": 83.0
+          "reward": 79.0,
+          "reward_std": 5.66,
+          "num_seeds": 3
         },
         {
           "episode": 85,
-          "reward": 19.0
+          "reward": 43.0,
+          "reward_std": 22.45,
+          "num_seeds": 3
         },
         {
           "episode": 87,
-          "reward": 27.0
+          "reward": 45.0,
+          "reward_std": 22.69,
+          "num_seeds": 3
         },
         {
           "episode": 89,
-          "reward": 65.0
+          "reward": 45.0,
+          "reward_std": 18.18,
+          "num_seeds": 3
         },
         {
           "episode": 91,
-          "reward": 73.0
+          "reward": 63.67,
+          "reward_std": 9.29,
+          "num_seeds": 3
         },
         {
           "episode": 93,
-          "reward": 35.0
+          "reward": 51.67,
+          "reward_std": 14.82,
+          "num_seeds": 3
         },
         {
           "episode": 95,
-          "reward": 5.0
+          "reward": 46.33,
+          "reward_std": 32.01,
+          "num_seeds": 3
         },
         {
           "episode": 97,
-          "reward": 67.0
+          "reward": 59.67,
+          "reward_std": 8.99,
+          "num_seeds": 3
         },
         {
           "episode": 99,
-          "reward": 45.0
+          "reward": 40.33,
+          "reward_std": 3.4,
+          "num_seeds": 3
         },
         {
           "episode": 101,
-          "reward": 55.0
+          "reward": 49.0,
+          "reward_std": 19.25,
+          "num_seeds": 3
         },
         {
           "episode": 103,
-          "reward": 57.0
+          "reward": 50.33,
+          "reward_std": 13.89,
+          "num_seeds": 3
         },
         {
           "episode": 105,
-          "reward": 55.0
+          "reward": 60.33,
+          "reward_std": 10.5,
+          "num_seeds": 3
         },
         {
           "episode": 107,
-          "reward": 73.0
+          "reward": 73.67,
+          "reward_std": 0.94,
+          "num_seeds": 3
         },
         {
           "episode": 109,
-          "reward": 69.0
+          "reward": 42.33,
+          "reward_std": 19.96,
+          "num_seeds": 3
         },
         {
           "episode": 111,
-          "reward": 83.0
+          "reward": 51.0,
+          "reward_std": 31.03,
+          "num_seeds": 3
         },
         {
           "episode": 113,
-          "reward": 49.0
+          "reward": 59.0,
+          "reward_std": 10.2,
+          "num_seeds": 3
         },
         {
           "episode": 115,
-          "reward": 55.0
+          "reward": 55.67,
+          "reward_std": 12.26,
+          "num_seeds": 3
         },
         {
           "episode": 117,
-          "reward": 75.0
+          "reward": 52.33,
+          "reward_std": 26.6,
+          "num_seeds": 3
         },
         {
           "episode": 119,
-          "reward": 37.0
+          "reward": 47.67,
+          "reward_std": 8.22,
+          "num_seeds": 3
         },
         {
           "episode": 121,
-          "reward": 71.0
+          "reward": 37.0,
+          "reward_std": 29.53,
+          "num_seeds": 3
         },
         {
           "episode": 123,
-          "reward": 85.0
+          "reward": 64.33,
+          "reward_std": 20.15,
+          "num_seeds": 3
         },
         {
           "episode": 125,
-          "reward": 51.0
+          "reward": 65.0,
+          "reward_std": 13.37,
+          "num_seeds": 3
         },
         {
           "episode": 127,
-          "reward": 57.0
+          "reward": 57.67,
+          "reward_std": 2.49,
+          "num_seeds": 3
         },
         {
           "episode": 129,
-          "reward": 13.0
+          "reward": 49.0,
+          "reward_std": 26.28,
+          "num_seeds": 3
         },
         {
           "episode": 131,
-          "reward": 27.0
+          "reward": 34.33,
+          "reward_std": 16.36,
+          "num_seeds": 3
         },
         {
           "episode": 133,
-          "reward": 71.0
+          "reward": 57.0,
+          "reward_std": 21.23,
+          "num_seeds": 3
         },
         {
           "episode": 135,
-          "reward": 43.0
+          "reward": 55.67,
+          "reward_std": 12.68,
+          "num_seeds": 3
         },
         {
           "episode": 137,
-          "reward": 75.0
+          "reward": 53.67,
+          "reward_std": 15.17,
+          "num_seeds": 3
         },
         {
           "episode": 139,
-          "reward": 67.0
+          "reward": 55.67,
+          "reward_std": 9.84,
+          "num_seeds": 3
         },
         {
           "episode": 141,
-          "reward": 77.0
+          "reward": 71.0,
+          "reward_std": 12.96,
+          "num_seeds": 3
         },
         {
           "episode": 143,
-          "reward": 63.0
+          "reward": 65.0,
+          "reward_std": 7.48,
+          "num_seeds": 3
         },
         {
           "episode": 145,
-          "reward": 63.0
+          "reward": 63.0,
+          "reward_std": 1.63,
+          "num_seeds": 3
         },
         {
           "episode": 147,
-          "reward": 65.0
+          "reward": 53.0,
+          "reward_std": 10.71,
+          "num_seeds": 3
         },
         {
           "episode": 149,
-          "reward": 41.0
+          "reward": 41.0,
+          "reward_std": 8.16,
+          "num_seeds": 3
         },
         {
           "episode": 151,
-          "reward": 49.0
+          "reward": 33.0,
+          "reward_std": 13.06,
+          "num_seeds": 3
         },
         {
           "episode": 153,
-          "reward": 35.0
+          "reward": 61.0,
+          "reward_std": 20.46,
+          "num_seeds": 3
         },
         {
           "episode": 155,
-          "reward": 67.0
+          "reward": 72.33,
+          "reward_std": 8.99,
+          "num_seeds": 3
         },
         {
           "episode": 157,
-          "reward": 73.0
+          "reward": 47.67,
+          "reward_std": 26.55,
+          "num_seeds": 3
         },
         {
           "episode": 159,
-          "reward": 77.0
+          "reward": 65.0,
+          "reward_std": 16.97,
+          "num_seeds": 3
         },
         {
           "episode": 161,
-          "reward": 81.0
+          "reward": 57.0,
+          "reward_std": 21.42,
+          "num_seeds": 3
         },
         {
           "episode": 163,
-          "reward": 57.0
+          "reward": 61.0,
+          "reward_std": 11.78,
+          "num_seeds": 3
         },
         {
           "episode": 165,
-          "reward": 25.0
+          "reward": 39.67,
+          "reward_std": 10.37,
+          "num_seeds": 3
         },
         {
           "episode": 167,
-          "reward": 85.0
+          "reward": 68.33,
+          "reward_std": 17.0,
+          "num_seeds": 3
         },
         {
           "episode": 169,
-          "reward": 61.0
+          "reward": 49.67,
+          "reward_std": 12.04,
+          "num_seeds": 3
         },
         {
           "episode": 171,
-          "reward": 51.0
+          "reward": 55.67,
+          "reward_std": 11.12,
+          "num_seeds": 3
         },
         {
           "episode": 173,
-          "reward": 77.0
+          "reward": 75.67,
+          "reward_std": 9.84,
+          "num_seeds": 3
         },
         {
           "episode": 175,
-          "reward": 61.0
+          "reward": 73.0,
+          "reward_std": 8.64,
+          "num_seeds": 3
         },
         {
           "episode": 177,
-          "reward": 35.0
+          "reward": 41.0,
+          "reward_std": 19.25,
+          "num_seeds": 3
         },
         {
           "episode": 179,
-          "reward": 59.0
+          "reward": 65.67,
+          "reward_std": 6.8,
+          "num_seeds": 3
         },
         {
           "episode": 181,
-          "reward": 85.0
+          "reward": 69.0,
+          "reward_std": 16.08,
+          "num_seeds": 3
         },
         {
           "episode": 183,
-          "reward": 61.0
+          "reward": 67.67,
+          "reward_std": 4.71,
+          "num_seeds": 3
         },
         {
           "episode": 185,
-          "reward": 53.0
+          "reward": 36.33,
+          "reward_std": 17.0,
+          "num_seeds": 3
         },
         {
           "episode": 187,
-          "reward": 63.0
+          "reward": 55.67,
+          "reward_std": 10.37,
+          "num_seeds": 3
         },
         {
           "episode": 189,
-          "reward": 63.0
+          "reward": 66.33,
+          "reward_std": 6.18,
+          "num_seeds": 3
         },
         {
           "episode": 191,
-          "reward": 79.0
+          "reward": 57.67,
+          "reward_std": 21.06,
+          "num_seeds": 3
         },
         {
           "episode": 193,
-          "reward": 73.0
+          "reward": 61.0,
+          "reward_std": 10.71,
+          "num_seeds": 3
         },
         {
           "episode": 195,
-          "reward": 77.0
+          "reward": 47.67,
+          "reward_std": 21.31,
+          "num_seeds": 3
         },
         {
           "episode": 197,
-          "reward": 65.0
+          "reward": 58.33,
+          "reward_std": 18.57,
+          "num_seeds": 3
         },
         {
           "episode": 199,
-          "reward": 65.0
+          "reward": 61.0,
+          "reward_std": 7.12,
+          "num_seeds": 3
         },
         {
           "episode": 201,
-          "reward": 67.0
+          "reward": 71.0,
+          "reward_std": 3.27,
+          "num_seeds": 3
         },
         {
           "episode": 203,
-          "reward": 51.0
+          "reward": 53.67,
+          "reward_std": 16.44,
+          "num_seeds": 3
         },
         {
           "episode": 205,
-          "reward": 23.0
+          "reward": 65.0,
+          "reward_std": 29.71,
+          "num_seeds": 3
         },
         {
           "episode": 207,
-          "reward": 67.0
+          "reward": 65.67,
+          "reward_std": 8.22,
+          "num_seeds": 3
         },
         {
           "episode": 209,
-          "reward": 61.0
+          "reward": 67.0,
+          "reward_std": 12.96,
+          "num_seeds": 3
         },
         {
           "episode": 211,
-          "reward": 63.0
+          "reward": 67.67,
+          "reward_std": 12.68,
+          "num_seeds": 3
         },
         {
           "episode": 213,
-          "reward": 75.0
+          "reward": 76.33,
+          "reward_std": 8.22,
+          "num_seeds": 3
         },
         {
           "episode": 215,
-          "reward": 81.0
+          "reward": 73.67,
+          "reward_std": 11.81,
+          "num_seeds": 3
         },
         {
           "episode": 217,
-          "reward": 49.0
+          "reward": 63.67,
+          "reward_std": 10.87,
+          "num_seeds": 3
         },
         {
           "episode": 219,
-          "reward": 43.0
+          "reward": 61.67,
+          "reward_std": 18.57,
+          "num_seeds": 3
         },
         {
           "episode": 221,
-          "reward": 41.0
+          "reward": 63.67,
+          "reward_std": 17.31,
+          "num_seeds": 3
         },
         {
           "episode": 223,
-          "reward": 85.0
+          "reward": 61.67,
+          "reward_std": 28.86,
+          "num_seeds": 3
         },
         {
           "episode": 225,
-          "reward": 85.0
+          "reward": 65.0,
+          "reward_std": 14.97,
+          "num_seeds": 3
         },
         {
           "episode": 227,
-          "reward": 63.0
+          "reward": 53.67,
+          "reward_std": 10.5,
+          "num_seeds": 3
         },
         {
           "episode": 229,
-          "reward": 15.0
+          "reward": 39.0,
+          "reward_std": 23.55,
+          "num_seeds": 3
         },
         {
           "episode": 231,
-          "reward": 83.0
+          "reward": 61.67,
+          "reward_std": 17.99,
+          "num_seeds": 3
         },
         {
           "episode": 233,
-          "reward": 33.0
+          "reward": 41.67,
+          "reward_std": 16.68,
+          "num_seeds": 3
         },
         {
           "episode": 235,
-          "reward": 31.0
+          "reward": 57.0,
+          "reward_std": 22.09,
+          "num_seeds": 3
         },
         {
           "episode": 237,
-          "reward": 69.0
+          "reward": 74.33,
+          "reward_std": 8.99,
+          "num_seeds": 3
         },
         {
           "episode": 239,
-          "reward": 75.0
+          "reward": 58.33,
+          "reward_std": 13.1,
+          "num_seeds": 3
         },
         {
           "episode": 241,
-          "reward": 75.0
+          "reward": 39.67,
+          "reward_std": 25.0,
+          "num_seeds": 3
         },
         {
           "episode": 243,
-          "reward": 63.0
+          "reward": 55.0,
+          "reward_std": 6.53,
+          "num_seeds": 3
         },
         {
           "episode": 245,
-          "reward": 69.0
+          "reward": 57.67,
+          "reward_std": 10.87,
+          "num_seeds": 3
         },
         {
           "episode": 247,
-          "reward": 77.0
+          "reward": 74.33,
+          "reward_std": 11.59,
+          "num_seeds": 3
         },
         {
           "episode": 249,
-          "reward": 49.0
+          "reward": 67.0,
+          "reward_std": 13.37,
+          "num_seeds": 3
+        },
+        {
+          "episode": 250,
+          "reward": 70.33,
+          "reward_std": 3.77,
+          "num_seeds": 3
         }
       ]
     },
     {
-      "name": "Dyna-Q (k=10 steps)",
+      "run_id": 144,
+      "algorithm": "dyna_q",
+      "label": "Dyna-Q (k=10 steps)",
+      "hyperparameters": {
+        "alpha": 0.15,
+        "gamma": 0.95,
+        "epsilon": 0.4,
+        "episodes": 250,
+        "planning_steps": 10
+      },
+      "seeds": [
+        42,
+        123,
+        999
+      ],
+      "representative_seed": 999,
+      "success_rate": 100.0,
       "path_length": 19.47,
+      "path_std": 2.05,
       "return": 56.93,
-      "duration": 3.3917,
+      "return_std": 18.8,
+      "collision_rate": 13.25,
+      "collision_std": 7.63,
+      "duration": 2.8373,
+      "duration_std": 0.2927,
       "training_history": [
         {
           "episode": 1,
-          "reward": -569.0
+          "reward": -548.0,
+          "reward_std": 29.7,
+          "num_seeds": 3
         },
         {
           "episode": 3,
-          "reward": -479.0
+          "reward": -324.0,
+          "reward_std": 176.54,
+          "num_seeds": 3
         },
         {
           "episode": 5,
-          "reward": 35.0
+          "reward": -141.0,
+          "reward_std": 180.43,
+          "num_seeds": 3
         },
         {
           "episode": 7,
-          "reward": -23.0
+          "reward": -97.67,
+          "reward_std": 53.42,
+          "num_seeds": 3
         },
         {
           "episode": 9,
-          "reward": -63.0
+          "reward": -1.67,
+          "reward_std": 44.46,
+          "num_seeds": 3
         },
         {
           "episode": 11,
-          "reward": 19.0
+          "reward": 22.33,
+          "reward_std": 12.47,
+          "num_seeds": 3
         },
         {
           "episode": 13,
-          "reward": 31.0
+          "reward": 31.0,
+          "reward_std": 34.29,
+          "num_seeds": 3
         },
         {
           "episode": 15,
-          "reward": 11.0
+          "reward": 3.67,
+          "reward_std": 41.96,
+          "num_seeds": 3
         },
         {
           "episode": 17,
-          "reward": 71.0
+          "reward": -118.67,
+          "reward_std": 248.69,
+          "num_seeds": 3
         },
         {
           "episode": 19,
-          "reward": -21.0
+          "reward": -163.67,
+          "reward_std": 121.08,
+          "num_seeds": 3
         },
         {
           "episode": 21,
-          "reward": 53.0
+          "reward": 39.67,
+          "reward_std": 14.82,
+          "num_seeds": 3
         },
         {
           "episode": 23,
-          "reward": 63.0
+          "reward": 46.33,
+          "reward_std": 14.82,
+          "num_seeds": 3
         },
         {
           "episode": 25,
-          "reward": 43.0
+          "reward": 11.0,
+          "reward_std": 24.66,
+          "num_seeds": 3
         },
         {
           "episode": 27,
-          "reward": 9.0
+          "reward": -27.0,
+          "reward_std": 85.53,
+          "num_seeds": 3
         },
         {
           "episode": 29,
-          "reward": 5.0
+          "reward": 13.67,
+          "reward_std": 24.46,
+          "num_seeds": 3
         },
         {
           "episode": 31,
-          "reward": -17.0
+          "reward": 17.0,
+          "reward_std": 26.28,
+          "num_seeds": 3
         },
         {
           "episode": 33,
-          "reward": 53.0
+          "reward": 40.33,
+          "reward_std": 31.51,
+          "num_seeds": 3
         },
         {
           "episode": 35,
-          "reward": -21.0
+          "reward": 0.33,
+          "reward_std": 17.15,
+          "num_seeds": 3
         },
         {
           "episode": 37,
-          "reward": -93.0
+          "reward": -0.33,
+          "reward_std": 65.57,
+          "num_seeds": 3
         },
         {
           "episode": 39,
-          "reward": 49.0
+          "reward": 37.0,
+          "reward_std": 29.03,
+          "num_seeds": 3
         },
         {
           "episode": 41,
-          "reward": 31.0
+          "reward": 37.0,
+          "reward_std": 16.08,
+          "num_seeds": 3
         },
         {
           "episode": 43,
-          "reward": 45.0
+          "reward": 50.33,
+          "reward_std": 18.35,
+          "num_seeds": 3
         },
         {
           "episode": 45,
-          "reward": 13.0
+          "reward": 45.67,
+          "reward_std": 23.11,
+          "num_seeds": 3
         },
         {
           "episode": 47,
-          "reward": 1.0
+          "reward": 14.33,
+          "reward_std": 9.98,
+          "num_seeds": 3
         },
         {
           "episode": 49,
-          "reward": -13.0
+          "reward": 22.33,
+          "reward_std": 30.3,
+          "num_seeds": 3
         },
         {
           "episode": 51,
-          "reward": 53.0
+          "reward": 58.33,
+          "reward_std": 8.99,
+          "num_seeds": 3
         },
         {
           "episode": 53,
-          "reward": 61.0
+          "reward": 65.67,
+          "reward_std": 12.68,
+          "num_seeds": 3
         },
         {
           "episode": 55,
-          "reward": 17.0
+          "reward": 29.0,
+          "reward_std": 11.78,
+          "num_seeds": 3
         },
         {
           "episode": 57,
-          "reward": 61.0
+          "reward": 43.67,
+          "reward_std": 12.26,
+          "num_seeds": 3
         },
         {
           "episode": 59,
-          "reward": 23.0
+          "reward": 47.0,
+          "reward_std": 17.05,
+          "num_seeds": 3
         },
         {
           "episode": 61,
-          "reward": 29.0
+          "reward": 37.0,
+          "reward_std": 18.83,
+          "num_seeds": 3
         },
         {
           "episode": 63,
-          "reward": -21.0
+          "reward": 17.0,
+          "reward_std": 27.18,
+          "num_seeds": 3
         },
         {
           "episode": 65,
-          "reward": 69.0
+          "reward": 51.0,
+          "reward_std": 20.07,
+          "num_seeds": 3
         },
         {
           "episode": 67,
-          "reward": 51.0
+          "reward": 35.67,
+          "reward_std": 11.59,
+          "num_seeds": 3
         },
         {
           "episode": 69,
-          "reward": 65.0
+          "reward": 53.67,
+          "reward_std": 16.03,
+          "num_seeds": 3
         },
         {
           "episode": 71,
-          "reward": 77.0
+          "reward": 25.0,
+          "reward_std": 41.67,
+          "num_seeds": 3
         },
         {
           "episode": 73,
-          "reward": 53.0
+          "reward": 51.0,
+          "reward_std": 12.33,
+          "num_seeds": 3
         },
         {
           "episode": 75,
-          "reward": 75.0
+          "reward": 45.67,
+          "reward_std": 24.51,
+          "num_seeds": 3
         },
         {
           "episode": 77,
-          "reward": 55.0
+          "reward": 22.33,
+          "reward_std": 29.77,
+          "num_seeds": 3
         },
         {
           "episode": 79,
-          "reward": 63.0
+          "reward": 33.67,
+          "reward_std": 53.2,
+          "num_seeds": 3
         },
         {
           "episode": 81,
-          "reward": 65.0
+          "reward": 66.33,
+          "reward_std": 1.89,
+          "num_seeds": 3
         },
         {
           "episode": 83,
-          "reward": -11.0
+          "reward": 5.0,
+          "reward_std": 11.43,
+          "num_seeds": 3
         },
         {
           "episode": 85,
-          "reward": 65.0
+          "reward": 59.0,
+          "reward_std": 4.32,
+          "num_seeds": 3
         },
         {
           "episode": 87,
-          "reward": 63.0
+          "reward": 50.33,
+          "reward_std": 19.34,
+          "num_seeds": 3
         },
         {
           "episode": 89,
-          "reward": 53.0
+          "reward": 36.33,
+          "reward_std": 15.86,
+          "num_seeds": 3
         },
         {
           "episode": 91,
-          "reward": 47.0
+          "reward": 13.67,
+          "reward_std": 26.2,
+          "num_seeds": 3
         },
         {
           "episode": 93,
-          "reward": 61.0
+          "reward": 3.67,
+          "reward_std": 67.44,
+          "num_seeds": 3
         },
         {
           "episode": 95,
-          "reward": 75.0
+          "reward": 58.33,
+          "reward_std": 12.04,
+          "num_seeds": 3
         },
         {
           "episode": 97,
-          "reward": 47.0
+          "reward": 49.0,
+          "reward_std": 1.63,
+          "num_seeds": 3
         },
         {
           "episode": 99,
-          "reward": 71.0
+          "reward": 66.33,
+          "reward_std": 9.57,
+          "num_seeds": 3
         },
         {
           "episode": 101,
-          "reward": 39.0
+          "reward": 42.33,
+          "reward_std": 3.4,
+          "num_seeds": 3
         },
         {
           "episode": 103,
-          "reward": 25.0
+          "reward": 34.33,
+          "reward_std": 19.14,
+          "num_seeds": 3
         },
         {
           "episode": 105,
-          "reward": 17.0
+          "reward": 39.0,
+          "reward_std": 16.08,
+          "num_seeds": 3
         },
         {
           "episode": 107,
-          "reward": 35.0
+          "reward": 45.67,
+          "reward_std": 8.99,
+          "num_seeds": 3
         },
         {
           "episode": 109,
-          "reward": 71.0
+          "reward": 53.67,
+          "reward_std": 16.76,
+          "num_seeds": 3
         },
         {
           "episode": 111,
-          "reward": 75.0
+          "reward": 39.0,
+          "reward_std": 29.39,
+          "num_seeds": 3
         },
         {
           "episode": 113,
-          "reward": 81.0
+          "reward": 65.0,
+          "reward_std": 18.55,
+          "num_seeds": 3
         },
         {
           "episode": 115,
-          "reward": 31.0
+          "reward": 53.0,
+          "reward_std": 15.58,
+          "num_seeds": 3
         },
         {
           "episode": 117,
-          "reward": 63.0
+          "reward": 48.33,
+          "reward_std": 14.27,
+          "num_seeds": 3
         },
         {
           "episode": 119,
-          "reward": -13.0
+          "reward": 45.0,
+          "reward_std": 41.02,
+          "num_seeds": 3
         },
         {
           "episode": 121,
-          "reward": 73.0
+          "reward": 50.33,
+          "reward_std": 16.36,
+          "num_seeds": 3
         },
         {
           "episode": 123,
-          "reward": 41.0
+          "reward": 64.33,
+          "reward_std": 16.68,
+          "num_seeds": 3
         },
         {
           "episode": 125,
-          "reward": 33.0
+          "reward": 44.33,
+          "reward_std": 28.11,
+          "num_seeds": 3
         },
         {
           "episode": 127,
-          "reward": 83.0
+          "reward": 61.0,
+          "reward_std": 29.71,
+          "num_seeds": 3
         },
         {
           "episode": 129,
-          "reward": 83.0
+          "reward": 72.33,
+          "reward_std": 7.72,
+          "num_seeds": 3
         },
         {
           "episode": 131,
-          "reward": 19.0
+          "reward": 44.33,
+          "reward_std": 21.25,
+          "num_seeds": 3
         },
         {
           "episode": 133,
-          "reward": 73.0
+          "reward": 54.33,
+          "reward_std": 13.6,
+          "num_seeds": 3
         },
         {
           "episode": 135,
-          "reward": 35.0
+          "reward": 62.33,
+          "reward_std": 20.68,
+          "num_seeds": 3
         },
         {
           "episode": 137,
-          "reward": 53.0
+          "reward": 67.0,
+          "reward_std": 14.51,
+          "num_seeds": 3
         },
         {
           "episode": 139,
-          "reward": 63.0
+          "reward": 67.67,
+          "reward_std": 12.68,
+          "num_seeds": 3
         },
         {
           "episode": 141,
-          "reward": 67.0
+          "reward": 75.67,
+          "reward_std": 7.36,
+          "num_seeds": 3
         },
         {
           "episode": 143,
-          "reward": 77.0
+          "reward": 73.0,
+          "reward_std": 4.32,
+          "num_seeds": 3
         },
         {
           "episode": 145,
-          "reward": 5.0
+          "reward": 23.67,
+          "reward_std": 26.4,
+          "num_seeds": 3
         },
         {
           "episode": 147,
-          "reward": -21.0
+          "reward": 37.0,
+          "reward_std": 44.45,
+          "num_seeds": 3
         },
         {
           "episode": 149,
-          "reward": 83.0
+          "reward": 69.67,
+          "reward_std": 11.47,
+          "num_seeds": 3
         },
         {
           "episode": 151,
-          "reward": 77.0
+          "reward": 71.67,
+          "reward_std": 4.11,
+          "num_seeds": 3
         },
         {
           "episode": 153,
-          "reward": 63.0
+          "reward": 69.67,
+          "reward_std": 12.36,
+          "num_seeds": 3
         },
         {
           "episode": 155,
-          "reward": 73.0
+          "reward": 78.33,
+          "reward_std": 4.99,
+          "num_seeds": 3
         },
         {
           "episode": 157,
-          "reward": 65.0
+          "reward": 69.67,
+          "reward_std": 4.11,
+          "num_seeds": 3
         },
         {
           "episode": 159,
-          "reward": 37.0
+          "reward": 47.0,
+          "reward_std": 10.2,
+          "num_seeds": 3
         },
         {
           "episode": 161,
-          "reward": 71.0
+          "reward": 68.33,
+          "reward_std": 2.49,
+          "num_seeds": 3
         },
         {
           "episode": 163,
-          "reward": 77.0
+          "reward": 59.67,
+          "reward_std": 13.89,
+          "num_seeds": 3
         },
         {
           "episode": 165,
-          "reward": 59.0
+          "reward": 61.67,
+          "reward_std": 9.98,
+          "num_seeds": 3
         },
         {
           "episode": 167,
-          "reward": 53.0
+          "reward": 44.33,
+          "reward_std": 15.17,
+          "num_seeds": 3
         },
         {
           "episode": 169,
-          "reward": 53.0
+          "reward": 51.67,
+          "reward_std": 1.89,
+          "num_seeds": 3
         },
         {
           "episode": 171,
-          "reward": 65.0
+          "reward": 73.0,
+          "reward_std": 7.48,
+          "num_seeds": 3
         },
         {
           "episode": 173,
-          "reward": 57.0
+          "reward": 64.33,
+          "reward_std": 6.6,
+          "num_seeds": 3
         },
         {
           "episode": 175,
-          "reward": 81.0
+          "reward": 61.0,
+          "reward_std": 19.25,
+          "num_seeds": 3
         },
         {
           "episode": 177,
-          "reward": 47.0
+          "reward": 59.0,
+          "reward_std": 12.96,
+          "num_seeds": 3
         },
         {
           "episode": 179,
-          "reward": 73.0
+          "reward": 68.33,
+          "reward_std": 6.6,
+          "num_seeds": 3
         },
         {
           "episode": 181,
-          "reward": 57.0
+          "reward": 59.0,
+          "reward_std": 12.33,
+          "num_seeds": 3
         },
         {
           "episode": 183,
-          "reward": 53.0
+          "reward": 65.67,
+          "reward_std": 10.62,
+          "num_seeds": 3
         },
         {
           "episode": 185,
-          "reward": 27.0
+          "reward": 49.0,
+          "reward_std": 18.83,
+          "num_seeds": 3
         },
         {
           "episode": 187,
-          "reward": 45.0
+          "reward": 63.0,
+          "reward_std": 15.58,
+          "num_seeds": 3
         },
         {
           "episode": 189,
-          "reward": 63.0
+          "reward": 61.0,
+          "reward_std": 20.46,
+          "num_seeds": 3
         },
         {
           "episode": 191,
-          "reward": 53.0
+          "reward": 54.33,
+          "reward_std": 1.89,
+          "num_seeds": 3
         },
         {
           "episode": 193,
-          "reward": 43.0
+          "reward": 40.33,
+          "reward_std": 8.38,
+          "num_seeds": 3
         },
         {
           "episode": 195,
-          "reward": 87.0
+          "reward": 69.67,
+          "reward_std": 12.68,
+          "num_seeds": 3
         },
         {
           "episode": 197,
-          "reward": 75.0
+          "reward": 35.67,
+          "reward_std": 31.08,
+          "num_seeds": 3
         },
         {
           "episode": 199,
-          "reward": 75.0
+          "reward": 74.33,
+          "reward_std": 0.94,
+          "num_seeds": 3
         },
         {
           "episode": 201,
-          "reward": 77.0
+          "reward": 67.0,
+          "reward_std": 9.09,
+          "num_seeds": 3
         },
         {
           "episode": 203,
-          "reward": 83.0
+          "reward": 52.33,
+          "reward_std": 35.23,
+          "num_seeds": 3
         },
         {
           "episode": 205,
-          "reward": 77.0
+          "reward": 61.0,
+          "reward_std": 19.87,
+          "num_seeds": 3
         },
         {
           "episode": 207,
-          "reward": 5.0
+          "reward": 33.67,
+          "reward_std": 21.56,
+          "num_seeds": 3
         },
         {
           "episode": 209,
-          "reward": 79.0
+          "reward": 55.0,
+          "reward_std": 21.42,
+          "num_seeds": 3
         },
         {
           "episode": 211,
-          "reward": 63.0
+          "reward": 53.67,
+          "reward_std": 14.64,
+          "num_seeds": 3
         },
         {
           "episode": 213,
-          "reward": 61.0
+          "reward": 57.67,
+          "reward_std": 2.49,
+          "num_seeds": 3
         },
         {
           "episode": 215,
-          "reward": 63.0
+          "reward": 70.33,
+          "reward_std": 5.25,
+          "num_seeds": 3
         },
         {
           "episode": 217,
-          "reward": 67.0
+          "reward": 55.67,
+          "reward_std": 25.0,
+          "num_seeds": 3
         },
         {
           "episode": 219,
-          "reward": 73.0
+          "reward": 67.67,
+          "reward_std": 7.54,
+          "num_seeds": 3
         },
         {
           "episode": 221,
-          "reward": 63.0
+          "reward": 69.67,
+          "reward_std": 10.87,
+          "num_seeds": 3
         },
         {
           "episode": 223,
-          "reward": 73.0
+          "reward": 59.0,
+          "reward_std": 10.71,
+          "num_seeds": 3
         },
         {
           "episode": 225,
-          "reward": 77.0
+          "reward": 61.0,
+          "reward_std": 22.63,
+          "num_seeds": 3
         },
         {
           "episode": 227,
-          "reward": 43.0
+          "reward": 63.0,
+          "reward_std": 16.33,
+          "num_seeds": 3
         },
         {
           "episode": 229,
-          "reward": 63.0
+          "reward": 68.33,
+          "reward_std": 12.04,
+          "num_seeds": 3
         },
         {
           "episode": 231,
-          "reward": 61.0
+          "reward": 70.33,
+          "reward_std": 10.5,
+          "num_seeds": 3
         },
         {
           "episode": 233,
-          "reward": 83.0
+          "reward": 69.67,
+          "reward_std": 11.47,
+          "num_seeds": 3
         },
         {
           "episode": 235,
-          "reward": 21.0
+          "reward": 37.0,
+          "reward_std": 24.06,
+          "num_seeds": 3
         },
         {
           "episode": 237,
-          "reward": 75.0
+          "reward": 67.0,
+          "reward_std": 6.53,
+          "num_seeds": 3
         },
         {
           "episode": 239,
-          "reward": 67.0
+          "reward": 64.33,
+          "reward_std": 11.59,
+          "num_seeds": 3
         },
         {
           "episode": 241,
-          "reward": 73.0
+          "reward": 68.33,
+          "reward_std": 6.6,
+          "num_seeds": 3
         },
         {
           "episode": 243,
-          "reward": 57.0
+          "reward": 57.0,
+          "reward_std": 16.33,
+          "num_seeds": 3
         },
         {
           "episode": 245,
-          "reward": 77.0
+          "reward": 65.0,
+          "reward_std": 15.58,
+          "num_seeds": 3
         },
         {
           "episode": 247,
-          "reward": 69.0
+          "reward": 64.33,
+          "reward_std": 3.4,
+          "num_seeds": 3
         },
         {
           "episode": 249,
-          "reward": 55.0
+          "reward": 59.67,
+          "reward_std": 3.4,
+          "num_seeds": 3
+        },
+        {
+          "episode": 250,
+          "reward": 77.0,
+          "reward_std": 0.0,
+          "num_seeds": 3
         }
       ]
     },
     {
-      "name": "Monte Carlo",
+      "run_id": 145,
+      "algorithm": "monte_carlo",
+      "label": "Monte Carlo",
+      "hyperparameters": {
+        "alpha": 0.08,
+        "gamma": 0.95,
+        "epsilon": 0.4,
+        "episodes": 250
+      },
+      "seeds": [
+        42,
+        123,
+        999
+      ],
+      "representative_seed": 999,
+      "success_rate": 74.0,
       "path_length": 58.66,
+      "path_std": 36.43,
       "return": -82.97,
-      "duration": 1.2473,
+      "return_std": 166.41,
+      "collision_rate": 11.9,
+      "collision_std": 5.84,
+      "duration": 1.0233,
+      "duration_std": 0.2446,
       "training_history": [
         {
           "episode": 1,
-          "reward": -722.0
+          "reward": -698.0,
+          "reward_std": 47.24,
+          "num_seeds": 3
         },
         {
           "episode": 3,
-          "reward": -271.0
+          "reward": -619.67,
+          "reward_std": 253.46,
+          "num_seeds": 3
         },
         {
           "episode": 5,
-          "reward": -191.0
+          "reward": -294.67,
+          "reward_std": 272.55,
+          "num_seeds": 3
         },
         {
           "episode": 7,
-          "reward": -902.0
+          "reward": -583.0,
+          "reward_std": 226.76,
+          "num_seeds": 3
         },
         {
           "episode": 9,
-          "reward": -713.0
+          "reward": -665.0,
+          "reward_std": 165.19,
+          "num_seeds": 3
         },
         {
           "episode": 11,
-          "reward": -569.0
+          "reward": -685.0,
+          "reward_std": 212.43,
+          "num_seeds": 3
         },
         {
           "episode": 13,
-          "reward": -471.0
+          "reward": -732.33,
+          "reward_std": 185.05,
+          "num_seeds": 3
         },
         {
           "episode": 15,
-          "reward": -668.0
+          "reward": -851.0,
+          "reward_std": 265.19,
+          "num_seeds": 3
         },
         {
           "episode": 17,
-          "reward": -974.0
+          "reward": -650.67,
+          "reward_std": 377.56,
+          "num_seeds": 3
         },
         {
           "episode": 19,
-          "reward": -713.0
+          "reward": -405.67,
+          "reward_std": 239.4,
+          "num_seeds": 3
         },
         {
           "episode": 21,
-          "reward": -267.0
+          "reward": -351.0,
+          "reward_std": 117.38,
+          "num_seeds": 3
         },
         {
           "episode": 23,
-          "reward": -547.0
+          "reward": -331.0,
+          "reward_std": 204.2,
+          "num_seeds": 3
         },
         {
           "episode": 25,
-          "reward": -623.0
+          "reward": -722.33,
+          "reward_std": 573.42,
+          "num_seeds": 3
         },
         {
           "episode": 27,
-          "reward": -839.0
+          "reward": -399.0,
+          "reward_std": 316.63,
+          "num_seeds": 3
         },
         {
           "episode": 29,
-          "reward": -587.0
+          "reward": -219.67,
+          "reward_std": 260.03,
+          "num_seeds": 3
         },
         {
           "episode": 31,
-          "reward": -659.0
+          "reward": -623.0,
+          "reward_std": 280.4,
+          "num_seeds": 3
         },
         {
           "episode": 33,
-          "reward": -461.0
+          "reward": -631.0,
+          "reward_std": 301.77,
+          "num_seeds": 3
         },
         {
           "episode": 35,
-          "reward": -389.0
+          "reward": -300.33,
+          "reward_std": 228.41,
+          "num_seeds": 3
         },
         {
           "episode": 37,
-          "reward": -308.0
+          "reward": -386.0,
+          "reward_std": 143.31,
+          "num_seeds": 3
         },
         {
           "episode": 39,
-          "reward": -389.0
+          "reward": -462.33,
+          "reward_std": 54.37,
+          "num_seeds": 3
         },
         {
           "episode": 41,
-          "reward": -398.0
+          "reward": -533.67,
+          "reward_std": 209.79,
+          "num_seeds": 3
         },
         {
           "episode": 43,
-          "reward": -335.0
+          "reward": -265.0,
+          "reward_std": 72.57,
+          "num_seeds": 3
         },
         {
           "episode": 45,
-          "reward": -380.0
+          "reward": -281.0,
+          "reward_std": 104.18,
+          "num_seeds": 3
         },
         {
           "episode": 47,
-          "reward": -326.0
+          "reward": -557.33,
+          "reward_std": 301.37,
+          "num_seeds": 3
         },
         {
           "episode": 49,
-          "reward": -69.0
+          "reward": -100.33,
+          "reward_std": 123.66,
+          "num_seeds": 3
         },
         {
           "episode": 51,
-          "reward": -355.0
+          "reward": -281.0,
+          "reward_std": 89.55,
+          "num_seeds": 3
         },
         {
           "episode": 53,
-          "reward": -398.0
+          "reward": -182.0,
+          "reward_std": 181.02,
+          "num_seeds": 3
         },
         {
           "episode": 55,
-          "reward": -577.0
+          "reward": -300.33,
+          "reward_std": 211.06,
+          "num_seeds": 3
         },
         {
           "episode": 57,
-          "reward": -287.0
+          "reward": -143.0,
+          "reward_std": 124.62,
+          "num_seeds": 3
         },
         {
           "episode": 59,
-          "reward": -389.0
+          "reward": -260.33,
+          "reward_std": 91.16,
+          "num_seeds": 3
         },
         {
           "episode": 61,
-          "reward": -143.0
+          "reward": -118.33,
+          "reward_std": 134.23,
+          "num_seeds": 3
         },
         {
           "episode": 63,
-          "reward": -127.0
+          "reward": -29.67,
+          "reward_std": 74.21,
+          "num_seeds": 3
         },
         {
           "episode": 65,
-          "reward": -407.0
+          "reward": -199.0,
+          "reward_std": 154.02,
+          "num_seeds": 3
         },
         {
           "episode": 67,
-          "reward": -177.0
+          "reward": -137.0,
+          "reward_std": 100.41,
+          "num_seeds": 3
         },
         {
           "episode": 69,
-          "reward": -389.0
+          "reward": -256.33,
+          "reward_std": 124.9,
+          "num_seeds": 3
         },
         {
           "episode": 71,
-          "reward": -344.0
+          "reward": -316.0,
+          "reward_std": 253.07,
+          "num_seeds": 3
         },
         {
           "episode": 73,
-          "reward": -479.0
+          "reward": -239.0,
+          "reward_std": 214.17,
+          "num_seeds": 3
         },
         {
           "episode": 75,
-          "reward": -249.0
+          "reward": -109.67,
+          "reward_std": 109.67,
+          "num_seeds": 3
         },
         {
           "episode": 77,
-          "reward": -389.0
+          "reward": -153.67,
+          "reward_std": 169.74,
+          "num_seeds": 3
         },
         {
           "episode": 79,
-          "reward": -434.0
+          "reward": -151.33,
+          "reward_std": 206.39,
+          "num_seeds": 3
         },
         {
           "episode": 81,
-          "reward": -73.0
+          "reward": -16.33,
+          "reward_std": 61.41,
+          "num_seeds": 3
         },
         {
           "episode": 83,
-          "reward": -213.0
+          "reward": -36.33,
+          "reward_std": 125.37,
+          "num_seeds": 3
         },
         {
           "episode": 85,
-          "reward": -253.0
+          "reward": -166.33,
+          "reward_std": 62.06,
+          "num_seeds": 3
         },
         {
           "episode": 87,
-          "reward": -119.0
+          "reward": -106.33,
+          "reward_std": 9.29,
+          "num_seeds": 3
         },
         {
           "episode": 89,
-          "reward": 19.0
+          "reward": 1.67,
+          "reward_std": 53.67,
+          "num_seeds": 3
         },
         {
           "episode": 91,
-          "reward": -11.0
+          "reward": 1.67,
+          "reward_std": 17.91,
+          "num_seeds": 3
         },
         {
           "episode": 93,
-          "reward": -65.0
+          "reward": -13.67,
+          "reward_std": 37.39,
+          "num_seeds": 3
         },
         {
           "episode": 95,
-          "reward": -609.0
+          "reward": -225.0,
+          "reward_std": 272.63,
+          "num_seeds": 3
         },
         {
           "episode": 97,
-          "reward": -123.0
+          "reward": -7.67,
+          "reward_std": 84.07,
+          "num_seeds": 3
         },
         {
           "episode": 99,
-          "reward": 47.0
+          "reward": -9.67,
+          "reward_std": 41.9,
+          "num_seeds": 3
         },
         {
           "episode": 101,
-          "reward": 15.0
+          "reward": -183.0,
+          "reward_std": 301.48,
+          "num_seeds": 3
         },
         {
           "episode": 103,
-          "reward": -319.0
+          "reward": -146.33,
+          "reward_std": 125.39,
+          "num_seeds": 3
         },
         {
           "episode": 105,
-          "reward": 51.0
+          "reward": 46.33,
+          "reward_std": 5.25,
+          "num_seeds": 3
         },
         {
           "episode": 107,
-          "reward": 23.0
+          "reward": 9.0,
+          "reward_std": 33.35,
+          "num_seeds": 3
         },
         {
           "episode": 109,
-          "reward": -81.0
+          "reward": -11.67,
+          "reward_std": 49.13,
+          "num_seeds": 3
         },
         {
           "episode": 111,
-          "reward": -53.0
+          "reward": -37.67,
+          "reward_std": 23.11,
+          "num_seeds": 3
         },
         {
           "episode": 113,
-          "reward": -1.0
+          "reward": 33.67,
+          "reward_std": 25.0,
+          "num_seeds": 3
         },
         {
           "episode": 115,
-          "reward": -215.0
+          "reward": -92.33,
+          "reward_std": 87.49,
+          "num_seeds": 3
         },
         {
           "episode": 117,
-          "reward": -37.0
+          "reward": -371.33,
+          "reward_std": 402.85,
+          "num_seeds": 3
         },
         {
           "episode": 119,
-          "reward": -137.0
+          "reward": -56.33,
+          "reward_std": 58.7,
+          "num_seeds": 3
         },
         {
           "episode": 121,
-          "reward": -143.0
+          "reward": -75.0,
+          "reward_std": 49.83,
+          "num_seeds": 3
         },
         {
           "episode": 123,
-          "reward": -107.0
+          "reward": -13.0,
+          "reward_std": 75.17,
+          "num_seeds": 3
         },
         {
           "episode": 125,
-          "reward": -145.0
+          "reward": -95.0,
+          "reward_std": 79.35,
+          "num_seeds": 3
         },
         {
           "episode": 127,
-          "reward": -59.0
+          "reward": -11.0,
+          "reward_std": 55.64,
+          "num_seeds": 3
         },
         {
           "episode": 129,
-          "reward": -73.0
+          "reward": -11.0,
+          "reward_std": 45.52,
+          "num_seeds": 3
         },
         {
           "episode": 131,
-          "reward": -85.0
+          "reward": -18.33,
+          "reward_std": 61.3,
+          "num_seeds": 3
         },
         {
           "episode": 133,
-          "reward": 55.0
+          "reward": 61.0,
+          "reward_std": 5.89,
+          "num_seeds": 3
         },
         {
           "episode": 135,
-          "reward": -39.0
+          "reward": 19.0,
+          "reward_std": 41.41,
+          "num_seeds": 3
         },
         {
           "episode": 137,
-          "reward": -43.0
+          "reward": -93.0,
+          "reward_std": 153.54,
+          "num_seeds": 3
         },
         {
           "episode": 139,
-          "reward": -59.0
+          "reward": -12.33,
+          "reward_std": 47.59,
+          "num_seeds": 3
         },
         {
           "episode": 141,
-          "reward": 9.0
+          "reward": 17.0,
+          "reward_std": 14.24,
+          "num_seeds": 3
         },
         {
           "episode": 143,
-          "reward": -73.0
+          "reward": -22.33,
+          "reward_std": 47.39,
+          "num_seeds": 3
         },
         {
           "episode": 145,
-          "reward": -285.0
+          "reward": -91.0,
+          "reward_std": 137.3,
+          "num_seeds": 3
         },
         {
           "episode": 147,
-          "reward": -227.0
+          "reward": -77.0,
+          "reward_std": 107.72,
+          "num_seeds": 3
         },
         {
           "episode": 149,
-          "reward": -263.0
+          "reward": -84.33,
+          "reward_std": 127.61,
+          "num_seeds": 3
         },
         {
           "episode": 151,
-          "reward": -29.0
+          "reward": -53.0,
+          "reward_std": 54.94,
+          "num_seeds": 3
         },
         {
           "episode": 153,
-          "reward": 73.0
+          "reward": 33.0,
+          "reward_std": 28.28,
+          "num_seeds": 3
         },
         {
           "episode": 155,
-          "reward": -171.0
+          "reward": -50.33,
+          "reward_std": 89.98,
+          "num_seeds": 3
         },
         {
           "episode": 157,
-          "reward": -5.0
+          "reward": -9.0,
+          "reward_std": 71.91,
+          "num_seeds": 3
         },
         {
           "episode": 159,
-          "reward": -65.0
+          "reward": -15.0,
+          "reward_std": 42.55,
+          "num_seeds": 3
         },
         {
           "episode": 161,
-          "reward": -113.0
+          "reward": -93.0,
+          "reward_std": 44.75,
+          "num_seeds": 3
         },
         {
           "episode": 163,
-          "reward": -201.0
+          "reward": -81.0,
+          "reward_std": 92.14,
+          "num_seeds": 3
         },
         {
           "episode": 165,
-          "reward": -57.0
+          "reward": -19.0,
+          "reward_std": 59.49,
+          "num_seeds": 3
         },
         {
           "episode": 167,
-          "reward": 47.0
+          "reward": 59.0,
+          "reward_std": 14.24,
+          "num_seeds": 3
         },
         {
           "episode": 169,
-          "reward": -49.0
+          "reward": -17.67,
+          "reward_std": 63.59,
+          "num_seeds": 3
         },
         {
           "episode": 171,
-          "reward": 39.0
+          "reward": -3.0,
+          "reward_std": 66.59,
+          "num_seeds": 3
         },
         {
           "episode": 173,
-          "reward": -289.0
+          "reward": -80.33,
+          "reward_std": 150.29,
+          "num_seeds": 3
         },
         {
           "episode": 175,
-          "reward": 65.0
+          "reward": -3.0,
+          "reward_std": 53.24,
+          "num_seeds": 3
         },
         {
           "episode": 177,
-          "reward": 61.0
+          "reward": 56.33,
+          "reward_std": 6.6,
+          "num_seeds": 3
         },
         {
           "episode": 179,
-          "reward": -231.0
+          "reward": -79.0,
+          "reward_std": 110.61,
+          "num_seeds": 3
         },
         {
           "episode": 181,
-          "reward": -111.0
+          "reward": -19.67,
+          "reward_std": 65.45,
+          "num_seeds": 3
         },
         {
           "episode": 183,
-          "reward": -411.0
+          "reward": -141.67,
+          "reward_std": 192.46,
+          "num_seeds": 3
         },
         {
           "episode": 185,
-          "reward": -217.0
+          "reward": -91.67,
+          "reward_std": 89.16,
+          "num_seeds": 3
         },
         {
           "episode": 187,
-          "reward": -533.0
+          "reward": -265.0,
+          "reward_std": 202.67,
+          "num_seeds": 3
         },
         {
           "episode": 189,
-          "reward": -95.0
+          "reward": -60.33,
+          "reward_std": 28.58,
+          "num_seeds": 3
         },
         {
           "episode": 191,
-          "reward": -217.0
+          "reward": -91.0,
+          "reward_std": 112.94,
+          "num_seeds": 3
         },
         {
           "episode": 193,
-          "reward": -524.0
+          "reward": -156.67,
+          "reward_std": 264.32,
+          "num_seeds": 3
         },
         {
           "episode": 195,
-          "reward": -133.0
+          "reward": -59.67,
+          "reward_std": 56.67,
+          "num_seeds": 3
         },
         {
           "episode": 197,
-          "reward": -219.0
+          "reward": -37.0,
+          "reward_std": 128.72,
+          "num_seeds": 3
         },
         {
           "episode": 199,
-          "reward": -59.0
+          "reward": -21.67,
+          "reward_std": 78.08,
+          "num_seeds": 3
         },
         {
           "episode": 201,
-          "reward": -362.0
+          "reward": -120.67,
+          "reward_std": 183.02,
+          "num_seeds": 3
         },
         {
           "episode": 203,
-          "reward": -263.0
+          "reward": -55.67,
+          "reward_std": 146.66,
+          "num_seeds": 3
         },
         {
           "episode": 205,
-          "reward": -63.0
+          "reward": -21.0,
+          "reward_std": 39.02,
+          "num_seeds": 3
         },
         {
           "episode": 207,
-          "reward": -177.0
+          "reward": -78.33,
+          "reward_std": 79.24,
+          "num_seeds": 3
         },
         {
           "episode": 209,
-          "reward": -61.0
+          "reward": -1.0,
+          "reward_std": 44.9,
+          "num_seeds": 3
         },
         {
           "episode": 211,
-          "reward": -452.0
+          "reward": -110.0,
+          "reward_std": 242.76,
+          "num_seeds": 3
         },
         {
           "episode": 213,
-          "reward": -225.0
+          "reward": -127.67,
+          "reward_std": 100.68,
+          "num_seeds": 3
         },
         {
           "episode": 215,
-          "reward": -362.0
+          "reward": -92.0,
+          "reward_std": 192.28,
+          "num_seeds": 3
         },
         {
           "episode": 217,
-          "reward": 7.0
+          "reward": 29.0,
+          "reward_std": 28.33,
+          "num_seeds": 3
         },
         {
           "episode": 219,
-          "reward": -407.0
+          "reward": -144.33,
+          "reward_std": 189.82,
+          "num_seeds": 3
         },
         {
           "episode": 221,
-          "reward": -343.0
+          "reward": -220.33,
+          "reward_std": 211.32,
+          "num_seeds": 3
         },
         {
           "episode": 223,
-          "reward": -353.0
+          "reward": -79.67,
+          "reward_std": 193.83,
+          "num_seeds": 3
         },
         {
           "episode": 225,
-          "reward": -335.0
+          "reward": -107.67,
+          "reward_std": 167.35,
+          "num_seeds": 3
         },
         {
           "episode": 227,
-          "reward": -127.0
+          "reward": -5.0,
+          "reward_std": 87.38,
+          "num_seeds": 3
         },
         {
           "episode": 229,
-          "reward": -247.0
+          "reward": -42.33,
+          "reward_std": 144.72,
+          "num_seeds": 3
         },
         {
           "episode": 231,
-          "reward": -231.0
+          "reward": -97.67,
+          "reward_std": 94.28,
+          "num_seeds": 3
         },
         {
           "episode": 233,
-          "reward": -35.0
+          "reward": -0.33,
+          "reward_std": 40.84,
+          "num_seeds": 3
         },
         {
           "episode": 235,
-          "reward": -131.0
+          "reward": -117.67,
+          "reward_std": 142.38,
+          "num_seeds": 3
         },
         {
           "episode": 237,
-          "reward": -215.0
+          "reward": -59.67,
+          "reward_std": 113.49,
+          "num_seeds": 3
         },
         {
           "episode": 239,
-          "reward": -49.0
+          "reward": 19.0,
+          "reward_std": 51.33,
+          "num_seeds": 3
         },
         {
           "episode": 241,
-          "reward": -119.0
+          "reward": -17.67,
+          "reward_std": 72.83,
+          "num_seeds": 3
         },
         {
           "episode": 243,
-          "reward": -33.0
+          "reward": 41.0,
+          "reward_std": 52.38,
+          "num_seeds": 3
         },
         {
           "episode": 245,
-          "reward": 13.0
+          "reward": 1.67,
+          "reward_std": 66.62,
+          "num_seeds": 3
         },
         {
           "episode": 247,
-          "reward": -371.0
+          "reward": -122.33,
+          "reward_std": 176.83,
+          "num_seeds": 3
         },
         {
           "episode": 249,
-          "reward": -113.0
+          "reward": 12.33,
+          "reward_std": 88.68,
+          "num_seeds": 3
+        },
+        {
+          "episode": 250,
+          "reward": -12.33,
+          "reward_std": 54.8,
+          "num_seeds": 3
         }
       ]
     }

@@ -160,7 +160,7 @@ export const SimulationStatsPanel: React.FC<SimulationStatsPanelProps> = ({
             <div className="p-2 rounded bg-secondary/40 border border-border/50">
               <span className="text-[10px] text-muted-foreground block">Collision Rate</span>
               <span className="font-mono font-bold text-rose-400">
-                {(evaluationResult.collision_rate * 100).toFixed(1)}%
+                {Number(evaluationResult.collision_rate).toFixed(2)}%
               </span>
             </div>
           </div>

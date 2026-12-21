@@ -1,0 +1,2038 @@
+{
+  "id": 30,
+  "name": "Official Experiment D \u2014 Dyna-Q vs Q-Learning Sample Efficiency",
+  "runs": [
+    {
+      "name": "Q-Learning (k=0)",
+      "path_length": 19.44,
+      "return": 71.48,
+      "duration": 0.8538,
+      "training_history": [
+        {
+          "episode": 1,
+          "reward": -61.0
+        },
+        {
+          "episode": 3,
+          "reward": -452.0
+        },
+        {
+          "episode": 5,
+          "reward": -389.0
+        },
+        {
+          "episode": 7,
+          "reward": -165.0
+        },
+        {
+          "episode": 9,
+          "reward": -163.0
+        },
+        {
+          "episode": 11,
+          "reward": -362.0
+        },
+        {
+          "episode": 13,
+          "reward": -153.0
+        },
+        {
+          "episode": 15,
+          "reward": -47.0
+        },
+        {
+          "episode": 17,
+          "reward": -83.0
+        },
+        {
+          "episode": 19,
+          "reward": 27.0
+        },
+        {
+          "episode": 21,
+          "reward": -49.0
+        },
+        {
+          "episode": 23,
+          "reward": 1.0
+        },
+        {
+          "episode": 25,
+          "reward": -407.0
+        },
+        {
+          "episode": 27,
+          "reward": -353.0
+        },
+        {
+          "episode": 29,
+          "reward": -283.0
+        },
+        {
+          "episode": 31,
+          "reward": 69.0
+        },
+        {
+          "episode": 33,
+          "reward": -93.0
+        },
+        {
+          "episode": 35,
+          "reward": -25.0
+        },
+        {
+          "episode": 37,
+          "reward": 63.0
+        },
+        {
+          "episode": 39,
+          "reward": 7.0
+        },
+        {
+          "episode": 41,
+          "reward": 49.0
+        },
+        {
+          "episode": 43,
+          "reward": -39.0
+        },
+        {
+          "episode": 45,
+          "reward": -1.0
+        },
+        {
+          "episode": 47,
+          "reward": 49.0
+        },
+        {
+          "episode": 49,
+          "reward": 35.0
+        },
+        {
+          "episode": 51,
+          "reward": 37.0
+        },
+        {
+          "episode": 53,
+          "reward": 51.0
+        },
+        {
+          "episode": 55,
+          "reward": -45.0
+        },
+        {
+          "episode": 57,
+          "reward": 41.0
+        },
+        {
+          "episode": 59,
+          "reward": -75.0
+        },
+        {
+          "episode": 61,
+          "reward": -31.0
+        },
+        {
+          "episode": 63,
+          "reward": 41.0
+        },
+        {
+          "episode": 65,
+          "reward": 59.0
+        },
+        {
+          "episode": 67,
+          "reward": 51.0
+        },
+        {
+          "episode": 69,
+          "reward": 5.0
+        },
+        {
+          "episode": 71,
+          "reward": 63.0
+        },
+        {
+          "episode": 73,
+          "reward": 29.0
+        },
+        {
+          "episode": 75,
+          "reward": 37.0
+        },
+        {
+          "episode": 77,
+          "reward": 45.0
+        },
+        {
+          "episode": 79,
+          "reward": 25.0
+        },
+        {
+          "episode": 81,
+          "reward": 61.0
+        },
+        {
+          "episode": 83,
+          "reward": 59.0
+        },
+        {
+          "episode": 85,
+          "reward": 59.0
+        },
+        {
+          "episode": 87,
+          "reward": 61.0
+        },
+        {
+          "episode": 89,
+          "reward": 59.0
+        },
+        {
+          "episode": 91,
+          "reward": 83.0
+        },
+        {
+          "episode": 93,
+          "reward": 47.0
+        },
+        {
+          "episode": 95,
+          "reward": 9.0
+        },
+        {
+          "episode": 97,
+          "reward": 35.0
+        },
+        {
+          "episode": 99,
+          "reward": 47.0
+        },
+        {
+          "episode": 101,
+          "reward": 75.0
+        },
+        {
+          "episode": 103,
+          "reward": 75.0
+        },
+        {
+          "episode": 105,
+          "reward": 29.0
+        },
+        {
+          "episode": 107,
+          "reward": 53.0
+        },
+        {
+          "episode": 109,
+          "reward": 59.0
+        },
+        {
+          "episode": 111,
+          "reward": 61.0
+        },
+        {
+          "episode": 113,
+          "reward": 87.0
+        },
+        {
+          "episode": 115,
+          "reward": -5.0
+        },
+        {
+          "episode": 117,
+          "reward": 55.0
+        },
+        {
+          "episode": 119,
+          "reward": 15.0
+        },
+        {
+          "episode": 121,
+          "reward": 79.0
+        },
+        {
+          "episode": 123,
+          "reward": 51.0
+        },
+        {
+          "episode": 125,
+          "reward": 63.0
+        },
+        {
+          "episode": 127,
+          "reward": 77.0
+        },
+        {
+          "episode": 129,
+          "reward": 9.0
+        },
+        {
+          "episode": 131,
+          "reward": 71.0
+        },
+        {
+          "episode": 133,
+          "reward": 69.0
+        },
+        {
+          "episode": 135,
+          "reward": 57.0
+        },
+        {
+          "episode": 137,
+          "reward": 75.0
+        },
+        {
+          "episode": 139,
+          "reward": 57.0
+        },
+        {
+          "episode": 141,
+          "reward": 65.0
+        },
+        {
+          "episode": 143,
+          "reward": 55.0
+        },
+        {
+          "episode": 145,
+          "reward": 73.0
+        },
+        {
+          "episode": 147,
+          "reward": 49.0
+        },
+        {
+          "episode": 149,
+          "reward": 55.0
+        },
+        {
+          "episode": 151,
+          "reward": 53.0
+        },
+        {
+          "episode": 153,
+          "reward": 45.0
+        },
+        {
+          "episode": 155,
+          "reward": 75.0
+        },
+        {
+          "episode": 157,
+          "reward": 71.0
+        },
+        {
+          "episode": 159,
+          "reward": 73.0
+        },
+        {
+          "episode": 161,
+          "reward": 83.0
+        },
+        {
+          "episode": 163,
+          "reward": 83.0
+        },
+        {
+          "episode": 165,
+          "reward": 59.0
+        },
+        {
+          "episode": 167,
+          "reward": 65.0
+        },
+        {
+          "episode": 169,
+          "reward": 81.0
+        },
+        {
+          "episode": 171,
+          "reward": 85.0
+        },
+        {
+          "episode": 173,
+          "reward": 85.0
+        },
+        {
+          "episode": 175,
+          "reward": 7.0
+        },
+        {
+          "episode": 177,
+          "reward": 61.0
+        },
+        {
+          "episode": 179,
+          "reward": 83.0
+        },
+        {
+          "episode": 181,
+          "reward": 55.0
+        },
+        {
+          "episode": 183,
+          "reward": 69.0
+        },
+        {
+          "episode": 185,
+          "reward": 77.0
+        },
+        {
+          "episode": 187,
+          "reward": 85.0
+        },
+        {
+          "episode": 189,
+          "reward": 49.0
+        },
+        {
+          "episode": 191,
+          "reward": 69.0
+        },
+        {
+          "episode": 193,
+          "reward": 41.0
+        },
+        {
+          "episode": 195,
+          "reward": 63.0
+        },
+        {
+          "episode": 197,
+          "reward": 71.0
+        },
+        {
+          "episode": 199,
+          "reward": 73.0
+        },
+        {
+          "episode": 201,
+          "reward": 41.0
+        },
+        {
+          "episode": 203,
+          "reward": 61.0
+        },
+        {
+          "episode": 205,
+          "reward": 61.0
+        },
+        {
+          "episode": 207,
+          "reward": 83.0
+        },
+        {
+          "episode": 209,
+          "reward": 69.0
+        },
+        {
+          "episode": 211,
+          "reward": 77.0
+        },
+        {
+          "episode": 213,
+          "reward": 75.0
+        },
+        {
+          "episode": 215,
+          "reward": 83.0
+        },
+        {
+          "episode": 217,
+          "reward": 79.0
+        },
+        {
+          "episode": 219,
+          "reward": 69.0
+        },
+        {
+          "episode": 221,
+          "reward": 81.0
+        },
+        {
+          "episode": 223,
+          "reward": 63.0
+        },
+        {
+          "episode": 225,
+          "reward": 61.0
+        },
+        {
+          "episode": 227,
+          "reward": 59.0
+        },
+        {
+          "episode": 229,
+          "reward": 77.0
+        },
+        {
+          "episode": 231,
+          "reward": 73.0
+        },
+        {
+          "episode": 233,
+          "reward": 73.0
+        },
+        {
+          "episode": 235,
+          "reward": 61.0
+        },
+        {
+          "episode": 237,
+          "reward": 83.0
+        },
+        {
+          "episode": 239,
+          "reward": 51.0
+        },
+        {
+          "episode": 241,
+          "reward": 57.0
+        },
+        {
+          "episode": 243,
+          "reward": 83.0
+        },
+        {
+          "episode": 245,
+          "reward": 73.0
+        },
+        {
+          "episode": 247,
+          "reward": 71.0
+        },
+        {
+          "episode": 249,
+          "reward": 67.0
+        }
+      ]
+    },
+    {
+      "name": "Dyna-Q (k=5 steps)",
+      "path_length": 17.97,
+      "return": 72.89,
+      "duration": 2.1348,
+      "training_history": [
+        {
+          "episode": 1,
+          "reward": -205.0
+        },
+        {
+          "episode": 3,
+          "reward": -327.0
+        },
+        {
+          "episode": 5,
+          "reward": -31.0
+        },
+        {
+          "episode": 7,
+          "reward": 11.0
+        },
+        {
+          "episode": 9,
+          "reward": 11.0
+        },
+        {
+          "episode": 11,
+          "reward": -69.0
+        },
+        {
+          "episode": 13,
+          "reward": -25.0
+        },
+        {
+          "episode": 15,
+          "reward": -33.0
+        },
+        {
+          "episode": 17,
+          "reward": -75.0
+        },
+        {
+          "episode": 19,
+          "reward": 49.0
+        },
+        {
+          "episode": 21,
+          "reward": -11.0
+        },
+        {
+          "episode": 23,
+          "reward": 41.0
+        },
+        {
+          "episode": 25,
+          "reward": 31.0
+        },
+        {
+          "episode": 27,
+          "reward": 69.0
+        },
+        {
+          "episode": 29,
+          "reward": 43.0
+        },
+        {
+          "episode": 31,
+          "reward": 53.0
+        },
+        {
+          "episode": 33,
+          "reward": 83.0
+        },
+        {
+          "episode": 35,
+          "reward": -45.0
+        },
+        {
+          "episode": 37,
+          "reward": 29.0
+        },
+        {
+          "episode": 39,
+          "reward": 59.0
+        },
+        {
+          "episode": 41,
+          "reward": -17.0
+        },
+        {
+          "episode": 43,
+          "reward": 41.0
+        },
+        {
+          "episode": 45,
+          "reward": 55.0
+        },
+        {
+          "episode": 47,
+          "reward": 59.0
+        },
+        {
+          "episode": 49,
+          "reward": 5.0
+        },
+        {
+          "episode": 51,
+          "reward": 47.0
+        },
+        {
+          "episode": 53,
+          "reward": 27.0
+        },
+        {
+          "episode": 55,
+          "reward": 27.0
+        },
+        {
+          "episode": 57,
+          "reward": 65.0
+        },
+        {
+          "episode": 59,
+          "reward": -11.0
+        },
+        {
+          "episode": 61,
+          "reward": 59.0
+        },
+        {
+          "episode": 63,
+          "reward": 15.0
+        },
+        {
+          "episode": 65,
+          "reward": 57.0
+        },
+        {
+          "episode": 67,
+          "reward": 19.0
+        },
+        {
+          "episode": 69,
+          "reward": 61.0
+        },
+        {
+          "episode": 71,
+          "reward": 39.0
+        },
+        {
+          "episode": 73,
+          "reward": 61.0
+        },
+        {
+          "episode": 75,
+          "reward": 39.0
+        },
+        {
+          "episode": 77,
+          "reward": 63.0
+        },
+        {
+          "episode": 79,
+          "reward": 69.0
+        },
+        {
+          "episode": 81,
+          "reward": 51.0
+        },
+        {
+          "episode": 83,
+          "reward": 83.0
+        },
+        {
+          "episode": 85,
+          "reward": 19.0
+        },
+        {
+          "episode": 87,
+          "reward": 27.0
+        },
+        {
+          "episode": 89,
+          "reward": 65.0
+        },
+        {
+          "episode": 91,
+          "reward": 73.0
+        },
+        {
+          "episode": 93,
+          "reward": 35.0
+        },
+        {
+          "episode": 95,
+          "reward": 5.0
+        },
+        {
+          "episode": 97,
+          "reward": 67.0
+        },
+        {
+          "episode": 99,
+          "reward": 45.0
+        },
+        {
+          "episode": 101,
+          "reward": 55.0
+        },
+        {
+          "episode": 103,
+          "reward": 57.0
+        },
+        {
+          "episode": 105,
+          "reward": 55.0
+        },
+        {
+          "episode": 107,
+          "reward": 73.0
+        },
+        {
+          "episode": 109,
+          "reward": 69.0
+        },
+        {
+          "episode": 111,
+          "reward": 83.0
+        },
+        {
+          "episode": 113,
+          "reward": 49.0
+        },
+        {
+          "episode": 115,
+          "reward": 55.0
+        },
+        {
+          "episode": 117,
+          "reward": 75.0
+        },
+        {
+          "episode": 119,
+          "reward": 37.0
+        },
+        {
+          "episode": 121,
+          "reward": 71.0
+        },
+        {
+          "episode": 123,
+          "reward": 85.0
+        },
+        {
+          "episode": 125,
+          "reward": 51.0
+        },
+        {
+          "episode": 127,
+          "reward": 57.0
+        },
+        {
+          "episode": 129,
+          "reward": 13.0
+        },
+        {
+          "episode": 131,
+          "reward": 27.0
+        },
+        {
+          "episode": 133,
+          "reward": 71.0
+        },
+        {
+          "episode": 135,
+          "reward": 43.0
+        },
+        {
+          "episode": 137,
+          "reward": 75.0
+        },
+        {
+          "episode": 139,
+          "reward": 67.0
+        },
+        {
+          "episode": 141,
+          "reward": 77.0
+        },
+        {
+          "episode": 143,
+          "reward": 63.0
+        },
+        {
+          "episode": 145,
+          "reward": 63.0
+        },
+        {
+          "episode": 147,
+          "reward": 65.0
+        },
+        {
+          "episode": 149,
+          "reward": 41.0
+        },
+        {
+          "episode": 151,
+          "reward": 49.0
+        },
+        {
+          "episode": 153,
+          "reward": 35.0
+        },
+        {
+          "episode": 155,
+          "reward": 67.0
+        },
+        {
+          "episode": 157,
+          "reward": 73.0
+        },
+        {
+          "episode": 159,
+          "reward": 77.0
+        },
+        {
+          "episode": 161,
+          "reward": 81.0
+        },
+        {
+          "episode": 163,
+          "reward": 57.0
+        },
+        {
+          "episode": 165,
+          "reward": 25.0
+        },
+        {
+          "episode": 167,
+          "reward": 85.0
+        },
+        {
+          "episode": 169,
+          "reward": 61.0
+        },
+        {
+          "episode": 171,
+          "reward": 51.0
+        },
+        {
+          "episode": 173,
+          "reward": 77.0
+        },
+        {
+          "episode": 175,
+          "reward": 61.0
+        },
+        {
+          "episode": 177,
+          "reward": 35.0
+        },
+        {
+          "episode": 179,
+          "reward": 59.0
+        },
+        {
+          "episode": 181,
+          "reward": 85.0
+        },
+        {
+          "episode": 183,
+          "reward": 61.0
+        },
+        {
+          "episode": 185,
+          "reward": 53.0
+        },
+        {
+          "episode": 187,
+          "reward": 63.0
+        },
+        {
+          "episode": 189,
+          "reward": 63.0
+        },
+        {
+          "episode": 191,
+          "reward": 79.0
+        },
+        {
+          "episode": 193,
+          "reward": 73.0
+        },
+        {
+          "episode": 195,
+          "reward": 77.0
+        },
+        {
+          "episode": 197,
+          "reward": 65.0
+        },
+        {
+          "episode": 199,
+          "reward": 65.0
+        },
+        {
+          "episode": 201,
+          "reward": 67.0
+        },
+        {
+          "episode": 203,
+          "reward": 51.0
+        },
+        {
+          "episode": 205,
+          "reward": 23.0
+        },
+        {
+          "episode": 207,
+          "reward": 67.0
+        },
+        {
+          "episode": 209,
+          "reward": 61.0
+        },
+        {
+          "episode": 211,
+          "reward": 63.0
+        },
+        {
+          "episode": 213,
+          "reward": 75.0
+        },
+        {
+          "episode": 215,
+          "reward": 81.0
+        },
+        {
+          "episode": 217,
+          "reward": 49.0
+        },
+        {
+          "episode": 219,
+          "reward": 43.0
+        },
+        {
+          "episode": 221,
+          "reward": 41.0
+        },
+        {
+          "episode": 223,
+          "reward": 85.0
+        },
+        {
+          "episode": 225,
+          "reward": 85.0
+        },
+        {
+          "episode": 227,
+          "reward": 63.0
+        },
+        {
+          "episode": 229,
+          "reward": 15.0
+        },
+        {
+          "episode": 231,
+          "reward": 83.0
+        },
+        {
+          "episode": 233,
+          "reward": 33.0
+        },
+        {
+          "episode": 235,
+          "reward": 31.0
+        },
+        {
+          "episode": 237,
+          "reward": 69.0
+        },
+        {
+          "episode": 239,
+          "reward": 75.0
+        },
+        {
+          "episode": 241,
+          "reward": 75.0
+        },
+        {
+          "episode": 243,
+          "reward": 63.0
+        },
+        {
+          "episode": 245,
+          "reward": 69.0
+        },
+        {
+          "episode": 247,
+          "reward": 77.0
+        },
+        {
+          "episode": 249,
+          "reward": 49.0
+        }
+      ]
+    },
+    {
+      "name": "Dyna-Q (k=10 steps)",
+      "path_length": 19.47,
+      "return": 56.93,
+      "duration": 3.3917,
+      "training_history": [
+        {
+          "episode": 1,
+          "reward": -569.0
+        },
+        {
+          "episode": 3,
+          "reward": -479.0
+        },
+        {
+          "episode": 5,
+          "reward": 35.0
+        },
+        {
+          "episode": 7,
+          "reward": -23.0
+        },
+        {
+          "episode": 9,
+          "reward": -63.0
+        },
+        {
+          "episode": 11,
+          "reward": 19.0
+        },
+        {
+          "episode": 13,
+          "reward": 31.0
+        },
+        {
+          "episode": 15,
+          "reward": 11.0
+        },
+        {
+          "episode": 17,
+          "reward": 71.0
+        },
+        {
+          "episode": 19,
+          "reward": -21.0
+        },
+        {
+          "episode": 21,
+          "reward": 53.0
+        },
+        {
+          "episode": 23,
+          "reward": 63.0
+        },
+        {
+          "episode": 25,
+          "reward": 43.0
+        },
+        {
+          "episode": 27,
+          "reward": 9.0
+        },
+        {
+          "episode": 29,
+          "reward": 5.0
+        },
+        {
+          "episode": 31,
+          "reward": -17.0
+        },
+        {
+          "episode": 33,
+          "reward": 53.0
+        },
+        {
+          "episode": 35,
+          "reward": -21.0
+        },
+        {
+          "episode": 37,
+          "reward": -93.0
+        },
+        {
+          "episode": 39,
+          "reward": 49.0
+        },
+        {
+          "episode": 41,
+          "reward": 31.0
+        },
+        {
+          "episode": 43,
+          "reward": 45.0
+        },
+        {
+          "episode": 45,
+          "reward": 13.0
+        },
+        {
+          "episode": 47,
+          "reward": 1.0
+        },
+        {
+          "episode": 49,
+          "reward": -13.0
+        },
+        {
+          "episode": 51,
+          "reward": 53.0
+        },
+        {
+          "episode": 53,
+          "reward": 61.0
+        },
+        {
+          "episode": 55,
+          "reward": 17.0
+        },
+        {
+          "episode": 57,
+          "reward": 61.0
+        },
+        {
+          "episode": 59,
+          "reward": 23.0
+        },
+        {
+          "episode": 61,
+          "reward": 29.0
+        },
+        {
+          "episode": 63,
+          "reward": -21.0
+        },
+        {
+          "episode": 65,
+          "reward": 69.0
+        },
+        {
+          "episode": 67,
+          "reward": 51.0
+        },
+        {
+          "episode": 69,
+          "reward": 65.0
+        },
+        {
+          "episode": 71,
+          "reward": 77.0
+        },
+        {
+          "episode": 73,
+          "reward": 53.0
+        },
+        {
+          "episode": 75,
+          "reward": 75.0
+        },
+        {
+          "episode": 77,
+          "reward": 55.0
+        },
+        {
+          "episode": 79,
+          "reward": 63.0
+        },
+        {
+          "episode": 81,
+          "reward": 65.0
+        },
+        {
+          "episode": 83,
+          "reward": -11.0
+        },
+        {
+          "episode": 85,
+          "reward": 65.0
+        },
+        {
+          "episode": 87,
+          "reward": 63.0
+        },
+        {
+          "episode": 89,
+          "reward": 53.0
+        },
+        {
+          "episode": 91,
+          "reward": 47.0
+        },
+        {
+          "episode": 93,
+          "reward": 61.0
+        },
+        {
+          "episode": 95,
+          "reward": 75.0
+        },
+        {
+          "episode": 97,
+          "reward": 47.0
+        },
+        {
+          "episode": 99,
+          "reward": 71.0
+        },
+        {
+          "episode": 101,
+          "reward": 39.0
+        },
+        {
+          "episode": 103,
+          "reward": 25.0
+        },
+        {
+          "episode": 105,
+          "reward": 17.0
+        },
+        {
+          "episode": 107,
+          "reward": 35.0
+        },
+        {
+          "episode": 109,
+          "reward": 71.0
+        },
+        {
+          "episode": 111,
+          "reward": 75.0
+        },
+        {
+          "episode": 113,
+          "reward": 81.0
+        },
+        {
+          "episode": 115,
+          "reward": 31.0
+        },
+        {
+          "episode": 117,
+          "reward": 63.0
+        },
+        {
+          "episode": 119,
+          "reward": -13.0
+        },
+        {
+          "episode": 121,
+          "reward": 73.0
+        },
+        {
+          "episode": 123,
+          "reward": 41.0
+        },
+        {
+          "episode": 125,
+          "reward": 33.0
+        },
+        {
+          "episode": 127,
+          "reward": 83.0
+        },
+        {
+          "episode": 129,
+          "reward": 83.0
+        },
+        {
+          "episode": 131,
+          "reward": 19.0
+        },
+        {
+          "episode": 133,
+          "reward": 73.0
+        },
+        {
+          "episode": 135,
+          "reward": 35.0
+        },
+        {
+          "episode": 137,
+          "reward": 53.0
+        },
+        {
+          "episode": 139,
+          "reward": 63.0
+        },
+        {
+          "episode": 141,
+          "reward": 67.0
+        },
+        {
+          "episode": 143,
+          "reward": 77.0
+        },
+        {
+          "episode": 145,
+          "reward": 5.0
+        },
+        {
+          "episode": 147,
+          "reward": -21.0
+        },
+        {
+          "episode": 149,
+          "reward": 83.0
+        },
+        {
+          "episode": 151,
+          "reward": 77.0
+        },
+        {
+          "episode": 153,
+          "reward": 63.0
+        },
+        {
+          "episode": 155,
+          "reward": 73.0
+        },
+        {
+          "episode": 157,
+          "reward": 65.0
+        },
+        {
+          "episode": 159,
+          "reward": 37.0
+        },
+        {
+          "episode": 161,
+          "reward": 71.0
+        },
+        {
+          "episode": 163,
+          "reward": 77.0
+        },
+        {
+          "episode": 165,
+          "reward": 59.0
+        },
+        {
+          "episode": 167,
+          "reward": 53.0
+        },
+        {
+          "episode": 169,
+          "reward": 53.0
+        },
+        {
+          "episode": 171,
+          "reward": 65.0
+        },
+        {
+          "episode": 173,
+          "reward": 57.0
+        },
+        {
+          "episode": 175,
+          "reward": 81.0
+        },
+        {
+          "episode": 177,
+          "reward": 47.0
+        },
+        {
+          "episode": 179,
+          "reward": 73.0
+        },
+        {
+          "episode": 181,
+          "reward": 57.0
+        },
+        {
+          "episode": 183,
+          "reward": 53.0
+        },
+        {
+          "episode": 185,
+          "reward": 27.0
+        },
+        {
+          "episode": 187,
+          "reward": 45.0
+        },
+        {
+          "episode": 189,
+          "reward": 63.0
+        },
+        {
+          "episode": 191,
+          "reward": 53.0
+        },
+        {
+          "episode": 193,
+          "reward": 43.0
+        },
+        {
+          "episode": 195,
+          "reward": 87.0
+        },
+        {
+          "episode": 197,
+          "reward": 75.0
+        },
+        {
+          "episode": 199,
+          "reward": 75.0
+        },
+        {
+          "episode": 201,
+          "reward": 77.0
+        },
+        {
+          "episode": 203,
+          "reward": 83.0
+        },
+        {
+          "episode": 205,
+          "reward": 77.0
+        },
+        {
+          "episode": 207,
+          "reward": 5.0
+        },
+        {
+          "episode": 209,
+          "reward": 79.0
+        },
+        {
+          "episode": 211,
+          "reward": 63.0
+        },
+        {
+          "episode": 213,
+          "reward": 61.0
+        },
+        {
+          "episode": 215,
+          "reward": 63.0
+        },
+        {
+          "episode": 217,
+          "reward": 67.0
+        },
+        {
+          "episode": 219,
+          "reward": 73.0
+        },
+        {
+          "episode": 221,
+          "reward": 63.0
+        },
+        {
+          "episode": 223,
+          "reward": 73.0
+        },
+        {
+          "episode": 225,
+          "reward": 77.0
+        },
+        {
+          "episode": 227,
+          "reward": 43.0
+        },
+        {
+          "episode": 229,
+          "reward": 63.0
+        },
+        {
+          "episode": 231,
+          "reward": 61.0
+        },
+        {
+          "episode": 233,
+          "reward": 83.0
+        },
+        {
+          "episode": 235,
+          "reward": 21.0
+        },
+        {
+          "episode": 237,
+          "reward": 75.0
+        },
+        {
+          "episode": 239,
+          "reward": 67.0
+        },
+        {
+          "episode": 241,
+          "reward": 73.0
+        },
+        {
+          "episode": 243,
+          "reward": 57.0
+        },
+        {
+          "episode": 245,
+          "reward": 77.0
+        },
+        {
+          "episode": 247,
+          "reward": 69.0
+        },
+        {
+          "episode": 249,
+          "reward": 55.0
+        }
+      ]
+    },
+    {
+      "name": "Monte Carlo",
+      "path_length": 58.66,
+      "return": -82.97,
+      "duration": 1.2473,
+      "training_history": [
+        {
+          "episode": 1,
+          "reward": -722.0
+        },
+        {
+          "episode": 3,
+          "reward": -271.0
+        },
+        {
+          "episode": 5,
+          "reward": -191.0
+        },
+        {
+          "episode": 7,
+          "reward": -902.0
+        },
+        {
+          "episode": 9,
+          "reward": -713.0
+        },
+        {
+          "episode": 11,
+          "reward": -569.0
+        },
+        {
+          "episode": 13,
+          "reward": -471.0
+        },
+        {
+          "episode": 15,
+          "reward": -668.0
+        },
+        {
+          "episode": 17,
+          "reward": -974.0
+        },
+        {
+          "episode": 19,
+          "reward": -713.0
+        },
+        {
+          "episode": 21,
+          "reward": -267.0
+        },
+        {
+          "episode": 23,
+          "reward": -547.0
+        },
+        {
+          "episode": 25,
+          "reward": -623.0
+        },
+        {
+          "episode": 27,
+          "reward": -839.0
+        },
+        {
+          "episode": 29,
+          "reward": -587.0
+        },
+        {
+          "episode": 31,
+          "reward": -659.0
+        },
+        {
+          "episode": 33,
+          "reward": -461.0
+        },
+        {
+          "episode": 35,
+          "reward": -389.0
+        },
+        {
+          "episode": 37,
+          "reward": -308.0
+        },
+        {
+          "episode": 39,
+          "reward": -389.0
+        },
+        {
+          "episode": 41,
+          "reward": -398.0
+        },
+        {
+          "episode": 43,
+          "reward": -335.0
+        },
+        {
+          "episode": 45,
+          "reward": -380.0
+        },
+        {
+          "episode": 47,
+          "reward": -326.0
+        },
+        {
+          "episode": 49,
+          "reward": -69.0
+        },
+        {
+          "episode": 51,
+          "reward": -355.0
+        },
+        {
+          "episode": 53,
+          "reward": -398.0
+        },
+        {
+          "episode": 55,
+          "reward": -577.0
+        },
+        {
+          "episode": 57,
+          "reward": -287.0
+        },
+        {
+          "episode": 59,
+          "reward": -389.0
+        },
+        {
+          "episode": 61,
+          "reward": -143.0
+        },
+        {
+          "episode": 63,
+          "reward": -127.0
+        },
+        {
+          "episode": 65,
+          "reward": -407.0
+        },
+        {
+          "episode": 67,
+          "reward": -177.0
+        },
+        {
+          "episode": 69,
+          "reward": -389.0
+        },
+        {
+          "episode": 71,
+          "reward": -344.0
+        },
+        {
+          "episode": 73,
+          "reward": -479.0
+        },
+        {
+          "episode": 75,
+          "reward": -249.0
+        },
+        {
+          "episode": 77,
+          "reward": -389.0
+        },
+        {
+          "episode": 79,
+          "reward": -434.0
+        },
+        {
+          "episode": 81,
+          "reward": -73.0
+        },
+        {
+          "episode": 83,
+          "reward": -213.0
+        },
+        {
+          "episode": 85,
+          "reward": -253.0
+        },
+        {
+          "episode": 87,
+          "reward": -119.0
+        },
+        {
+          "episode": 89,
+          "reward": 19.0
+        },
+        {
+          "episode": 91,
+          "reward": -11.0
+        },
+        {
+          "episode": 93,
+          "reward": -65.0
+        },
+        {
+          "episode": 95,
+          "reward": -609.0
+        },
+        {
+          "episode": 97,
+          "reward": -123.0
+        },
+        {
+          "episode": 99,
+          "reward": 47.0
+        },
+        {
+          "episode": 101,
+          "reward": 15.0
+        },
+        {
+          "episode": 103,
+          "reward": -319.0
+        },
+        {
+          "episode": 105,
+          "reward": 51.0
+        },
+        {
+          "episode": 107,
+          "reward": 23.0
+        },
+        {
+          "episode": 109,
+          "reward": -81.0
+        },
+        {
+          "episode": 111,
+          "reward": -53.0
+        },
+        {
+          "episode": 113,
+          "reward": -1.0
+        },
+        {
+          "episode": 115,
+          "reward": -215.0
+        },
+        {
+          "episode": 117,
+          "reward": -37.0
+        },
+        {
+          "episode": 119,
+          "reward": -137.0
+        },
+        {
+          "episode": 121,
+          "reward": -143.0
+        },
+        {
+          "episode": 123,
+          "reward": -107.0
+        },
+        {
+          "episode": 125,
+          "reward": -145.0
+        },
+        {
+          "episode": 127,
+          "reward": -59.0
+        },
+        {
+          "episode": 129,
+          "reward": -73.0
+        },
+        {
+          "episode": 131,
+          "reward": -85.0
+        },
+        {
+          "episode": 133,
+          "reward": 55.0
+        },
+        {
+          "episode": 135,
+          "reward": -39.0
+        },
+        {
+          "episode": 137,
+          "reward": -43.0
+        },
+        {
+          "episode": 139,
+          "reward": -59.0
+        },
+        {
+          "episode": 141,
+          "reward": 9.0
+        },
+        {
+          "episode": 143,
+          "reward": -73.0
+        },
+        {
+          "episode": 145,
+          "reward": -285.0
+        },
+        {
+          "episode": 147,
+          "reward": -227.0
+        },
+        {
+          "episode": 149,
+          "reward": -263.0
+        },
+        {
+          "episode": 151,
+          "reward": -29.0
+        },
+        {
+          "episode": 153,
+          "reward": 73.0
+        },
+        {
+          "episode": 155,
+          "reward": -171.0
+        },
+        {
+          "episode": 157,
+          "reward": -5.0
+        },
+        {
+          "episode": 159,
+          "reward": -65.0
+        },
+        {
+          "episode": 161,
+          "reward": -113.0
+        },
+        {
+          "episode": 163,
+          "reward": -201.0
+        },
+        {
+          "episode": 165,
+          "reward": -57.0
+        },
+        {
+          "episode": 167,
+          "reward": 47.0
+        },
+        {
+          "episode": 169,
+          "reward": -49.0
+        },
+        {
+          "episode": 171,
+          "reward": 39.0
+        },
+        {
+          "episode": 173,
+          "reward": -289.0
+        },
+        {
+          "episode": 175,
+          "reward": 65.0
+        },
+        {
+          "episode": 177,
+          "reward": 61.0
+        },
+        {
+          "episode": 179,
+          "reward": -231.0
+        },
+        {
+          "episode": 181,
+          "reward": -111.0
+        },
+        {
+          "episode": 183,
+          "reward": -411.0
+        },
+        {
+          "episode": 185,
+          "reward": -217.0
+        },
+        {
+          "episode": 187,
+          "reward": -533.0
+        },
+        {
+          "episode": 189,
+          "reward": -95.0
+        },
+        {
+          "episode": 191,
+          "reward": -217.0
+        },
+        {
+          "episode": 193,
+          "reward": -524.0
+        },
+        {
+          "episode": 195,
+          "reward": -133.0
+        },
+        {
+          "episode": 197,
+          "reward": -219.0
+        },
+        {
+          "episode": 199,
+          "reward": -59.0
+        },
+        {
+          "episode": 201,
+          "reward": -362.0
+        },
+        {
+          "episode": 203,
+          "reward": -263.0
+        },
+        {
+          "episode": 205,
+          "reward": -63.0
+        },
+        {
+          "episode": 207,
+          "reward": -177.0
+        },
+        {
+          "episode": 209,
+          "reward": -61.0
+        },
+        {
+          "episode": 211,
+          "reward": -452.0
+        },
+        {
+          "episode": 213,
+          "reward": -225.0
+        },
+        {
+          "episode": 215,
+          "reward": -362.0
+        },
+        {
+          "episode": 217,
+          "reward": 7.0
+        },
+        {
+          "episode": 219,
+          "reward": -407.0
+        },
+        {
+          "episode": 221,
+          "reward": -343.0
+        },
+        {
+          "episode": 223,
+          "reward": -353.0
+        },
+        {
+          "episode": 225,
+          "reward": -335.0
+        },
+        {
+          "episode": 227,
+          "reward": -127.0
+        },
+        {
+          "episode": 229,
+          "reward": -247.0
+        },
+        {
+          "episode": 231,
+          "reward": -231.0
+        },
+        {
+          "episode": 233,
+          "reward": -35.0
+        },
+        {
+          "episode": 235,
+          "reward": -131.0
+        },
+        {
+          "episode": 237,
+          "reward": -215.0
+        },
+        {
+          "episode": 239,
+          "reward": -49.0
+        },
+        {
+          "episode": 241,
+          "reward": -119.0
+        },
+        {
+          "episode": 243,
+          "reward": -33.0
+        },
+        {
+          "episode": 245,
+          "reward": 13.0
+        },
+        {
+          "episode": 247,
+          "reward": -371.0
+        },
+        {
+          "episode": 249,
+          "reward": -113.0
+        }
+      ]
+    }
+  ]
+}

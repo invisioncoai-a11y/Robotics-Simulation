@@ -26,6 +26,30 @@ class ValueIteration(BaseAlgorithm):
         self.max_iterations = max_iterations
         self.mdp = MarkovDecisionProcess(env, gamma=gamma)
 
+    def _extract_greedy_policy(self, V: Dict[Tuple[int, int], float]) -> Dict[Tuple[int, int], int]:
+        """Extracts greedy deterministic policy from a state-value table V."""
+        policy: Dict[Tuple[int, int], int] = {}
+        for s in self.mdp.states:
+            if self.mdp.is_terminal(s):
+                policy[s] = int(Action.UP)
+                continue
+
+            best_action = Action.UP
+            best_q = -float("inf")
+
+            for a in self.mdp.actions:
+                q_sa = 0.0
+                for prob, next_s, reward, is_term, _ in self.mdp.transitions[s][a]:
+                    v_next = 0.0 if is_term else V[next_s]
+                    q_sa += prob * (reward + self.gamma * v_next)
+
+                if q_sa > best_q:
+                    best_q = q_sa
+                    best_action = a
+
+            policy[s] = int(best_action)
+        return policy
+
     def train_or_plan(self, progress_callback: Optional[Callable[[float], None]] = None) -> Dict[str, Any]:
         start_time = time.perf_counter()
 
@@ -34,14 +58,17 @@ class ValueIteration(BaseAlgorithm):
         convergence_history: List[Dict[str, Any]] = []
         snapshots: List[Dict[str, Any]] = []
 
-        # Record initial snapshot
+        # Record initial snapshot (iteration 0)
         snapshots.append({
             "iteration": 0,
-            "values": {f"{r},{c}": 0.0 for (r, c) in V.keys()}
+            "delta": None,
+            "values": {f"{r},{c}": 0.0 for (r, c) in V.keys()},
+            "policy": {f"{r},{c}": act for (r, c), act in self._extract_greedy_policy(V).items()},
         })
 
         iteration = 0
         delta = 0.0
+        recorded_iterations = {0}
 
         for it in range(1, self.max_iterations + 1):
             iteration = it
@@ -68,11 +95,15 @@ class ValueIteration(BaseAlgorithm):
             V = V_new
             convergence_history.append({"iteration": it, "delta": round(float(delta), 6)})
 
-            # Keep snapshots at milestone iterations
-            if it in [1, 2, 5, 10, 25, 50, 100, 200]:
+            # Keep snapshots for early sweeps (<=10) and milestone iterations
+            if it <= 10 or it in [15, 20, 25, 50, 100, 200, 500]:
+                recorded_iterations.add(it)
+                snap_policy = self._extract_greedy_policy(V)
                 snapshots.append({
                     "iteration": it,
-                    "values": {f"{r},{c}": round(v, 4) for (r, c), v in V.items()}
+                    "delta": round(float(delta), 6),
+                    "values": {f"{r},{c}": round(v, 4) for (r, c), v in V.items()},
+                    "policy": {f"{r},{c}": act for (r, c), act in snap_policy.items()},
                 })
 
             if progress_callback and it % 5 == 0:
@@ -81,37 +112,24 @@ class ValueIteration(BaseAlgorithm):
             if delta < self.theta:
                 break
 
-        # Extract optimal policy pi*(s) = argmax_a sum_{s'} P(s'|s,a)[R + gamma * V(s')]
-        policy: Dict[Tuple[int, int], int] = {}
-        for s in self.mdp.states:
-            if self.mdp.is_terminal(s):
-                policy[s] = int(Action.UP)
-                continue
-
-            best_action = Action.UP
-            best_q = -float("inf")
-
-            for a in self.mdp.actions:
-                q_sa = 0.0
-                for prob, next_s, reward, is_term, _ in self.mdp.transitions[s][a]:
-                    v_next = 0.0 if is_term else V[next_s]
-                    q_sa += prob * (reward + self.gamma * v_next)
-
-                if q_sa > best_q:
-                    best_q = q_sa
-                    best_action = a
-
-            policy[s] = int(best_action)
+        # Extract final optimal policy pi*(s) = argmax_a sum_{s'} P(s'|s,a)[R + gamma * V(s')]
+        policy = self._extract_greedy_policy(V)
 
         self.execution_duration = round(time.perf_counter() - start_time, 4)
         self.value_table = V
         self.policy = policy
 
-        # Record final snapshot
-        snapshots.append({
-            "iteration": iteration,
-            "values": {f"{r},{c}": round(v, 4) for (r, c), v in V.items()}
-        })
+        # Record final snapshot if not already recorded at this exact iteration
+        if iteration not in recorded_iterations:
+            snapshots.append({
+                "iteration": iteration,
+                "delta": round(float(delta), 6),
+                "values": {f"{r},{c}": round(v, 4) for (r, c), v in V.items()},
+                "policy": {f"{r},{c}": act for (r, c), act in policy.items()},
+                "is_final": True,
+            })
+        elif snapshots:
+            snapshots[-1]["is_final"] = True
 
         self.diagnostic_summary = {
             "algorithm": "Value Iteration",

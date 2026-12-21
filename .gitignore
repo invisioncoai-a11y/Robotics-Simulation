@@ -49,6 +49,7 @@ logs/
 *.bak
 *.swp
 *~
+e2e_screenshots/
 
 # Local Databases
 *.sqlite

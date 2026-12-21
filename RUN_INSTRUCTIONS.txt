@@ -124,8 +124,9 @@ Step 5.2: In the project root directory, run:
   docker-compose up --build
 
 This automatically builds and boots:
-- MySQL 8.0 on port 3306 with automatic schema initialization
+- MySQL 8.0 on host port 3307 (mapped to container port 3306) with healthcheck
 - FastAPI backend on port 8000 with Alembic migration entrypoint
+- Dedicated experiment worker process
 - React frontend (Nginx) on port 5173
 
 Access the platform at: http://localhost:5173

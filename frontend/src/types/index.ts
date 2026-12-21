@@ -50,24 +50,59 @@ export interface EvaluationResult {
   success_rate: number;
   average_path_length: number;
   average_cumulative_reward: number;
-  collision_rate: number;
+  collision_rate: number; // Percentage in [0, 100]
   evaluation_episodes: number;
   sample_trajectory?: TrajectoryStep[];
   result_statistics?: {
+    multi_seed?: boolean;
+    seeds?: number[];
+    num_seeds?: number;
+    representative_seed?: number;
     std_reward?: number;
     min_reward?: number;
     max_reward?: number;
     evaluation_duration?: number;
+    seed_runs?: Array<{
+      seed: number;
+      success_rate: number;
+      average_path_length: number;
+      average_cumulative_reward: number;
+      collision_rate: number;
+      duration: number;
+    }>;
   };
 }
 
 export interface TrainingHistoryPoint {
   episode: number;
+  seed?: number | null;
   cumulative_reward: number;
   steps: number;
   collisions: number;
   success: boolean;
   epsilon?: number;
+  num_seeds?: number;
+}
+
+export interface DiagnosticSnapshot {
+  iteration: number;
+  delta?: number | null;
+  values?: Record<string, number>;
+  policy?: Record<string, number>;
+  eval_sweeps?: number;
+  policy_changes?: number | null;
+  is_final?: boolean;
+}
+
+export interface SeedArtifact {
+  seed: number;
+  policy?: Record<string, number>;
+  value_table?: Record<string, number>;
+  q_table?: Record<string, Record<string, number>>;
+  diagnostic_summary?: Record<string, any>;
+  sample_trajectory?: TrajectoryStep[];
+  training_history?: TrainingHistoryPoint[];
+  evaluation_metrics?: Record<string, any>;
 }
 
 export interface AlgorithmRun {
@@ -82,6 +117,7 @@ export interface AlgorithmRun {
   policy?: Record<string, number>;
   value_table?: Record<string, number>;
   q_table?: Record<string, Record<string, number>>;
+  seed_artifacts?: Record<string, SeedArtifact>;
   training_history?: TrainingHistoryPoint[];
   evaluation_result?: EvaluationResult;
   created_at: string;
@@ -103,6 +139,15 @@ export interface Experiment {
   runs: AlgorithmRun[];
 }
 
+export interface ExperimentStats {
+  total: number;
+  completed: number;
+  running: number;
+  queued: number;
+  failed: number;
+  cancelled: number;
+}
+
 export interface MetricComparisonItem {
   algorithm_identifier: string;
   run_id: number;
@@ -116,14 +161,24 @@ export interface MetricComparisonItem {
   evaluation_duration: number;
 }
 
+export interface ConvergenceMeta {
+  algorithm: string;
+  converged: boolean;
+  threshold?: number | null;
+  iterations?: number;
+  final_delta?: number | null;
+}
+
 export interface ComparisonResponse {
   experiment_id: number;
   experiment_name: string;
   maze_name: string;
   status: string;
+  random_seeds?: number[];
   metrics_table: MetricComparisonItem[];
   insights: string[];
   training_curves: Record<string, TrainingHistoryPoint[]>;
-  convergence_data: Record<string, Array<{ iteration: number; delta: number }>>;
+  convergence_data: Record<string, Array<{ iteration: number; delta: number; policy_changes?: number }>>;
+  convergence_meta?: Record<string, ConvergenceMeta>;
 }
 

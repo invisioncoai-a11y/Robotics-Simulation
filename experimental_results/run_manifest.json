@@ -1,0 +1,20 @@
+{
+  "executed_at_utc": "2026-12-21T00:37:38.329057+00:00",
+  "smoke_test": false,
+  "seeds": [
+    42,
+    123,
+    999
+  ],
+  "evaluation_episodes": 50,
+  "experiments": {
+    "EXP_A": 37,
+    "EXP_B": 38,
+    "EXP_C1": 39,
+    "EXP_C2": 40,
+    "EXP_C3_DET": 41,
+    "EXP_D": 42,
+    "ALPHA_SENSITIVITY": 43,
+    "GAMMA_SENSITIVITY": 44
+  }
+}

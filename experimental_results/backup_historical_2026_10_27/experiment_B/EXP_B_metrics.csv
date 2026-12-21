@@ -1,0 +1,5 @@
+Exploration Strategy,Success Rate (%),Avg Path Length (steps),Avg Cumulative Return,Collision Rate (%),Training Duration (s)
+eps=0.90 (High),100.0,17.57 ± 0.21,74.91 ± 1.14,5.38%,3.3733
+eps=0.30 (Balanced),100.0,18.35 ± 0.02,73.29 ± 1.85,5.67%,1.0420
+eps=0.05 (Low),100.0,18.31 ± 0.29,73.45 ± 0.79,5.61%,1.2060
+Decaying (1.0 -> 0.05),100.0,18.65 ± 0.52,72.87 ± 0.70,5.66%,1.0557

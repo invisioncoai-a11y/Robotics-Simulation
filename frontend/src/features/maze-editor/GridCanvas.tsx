@@ -12,6 +12,7 @@ interface GridCanvasProps {
   showPolicyArrows?: boolean;
   showValues?: boolean;
   highlightedCell?: [number, number] | null;
+  onCellClick?: (r: number, c: number) => void;
 }
 
 const ACTION_ARROWS: Record<number, string> = {
@@ -31,6 +32,7 @@ export const GridCanvas: React.FC<GridCanvasProps> = ({
   showPolicyArrows = false,
   showValues = false,
   highlightedCell = null,
+  onCellClick,
 }) => {
   const {
     rows,
@@ -133,6 +135,11 @@ export const GridCanvas: React.FC<GridCanvasProps> = ({
                 key={cellKey}
                 onMouseDown={() => handleMouseDown(r, c)}
                 onMouseEnter={() => handleMouseEnter(r, c)}
+                onClick={() => {
+                  if (!interactive && onCellClick) {
+                    onCellClick(r, c);
+                  }
+                }}
                 style={{
                   width: `${cellSize}px`,
                   height: `${cellSize}px`,
@@ -153,7 +160,7 @@ export const GridCanvas: React.FC<GridCanvasProps> = ({
                     ? "bg-cyan-950/40 border border-cyan-900/30"
                     : "bg-slate-900/50 border border-slate-800 hover:border-cyan-500/40 hover:bg-slate-800/60"
                 } ${isHighlighted ? "ring-2 ring-cyan-400 ring-offset-2 ring-offset-slate-950" : ""} ${
-                  interactive ? "cursor-pointer" : "cursor-default"
+                  interactive || onCellClick ? "cursor-pointer" : "cursor-default"
                 }`}
               >
                 {/* Robot animation avatar */}

@@ -33,18 +33,11 @@ def run_worker_loop():
     while running:
         db = SessionLocal()
         try:
-            # Find next queued experiment
-            experiment = (
-                db.query(ExperimentModel)
-                .filter(ExperimentModel.status == "queued")
-                .order_by(ExperimentModel.created_at.asc())
-                .first()
-            )
+            exp_id = ExperimentService.claim_next_queued_experiment(db)
 
-            if experiment:
-                exp_id = experiment.id
-                logger.info(f"Claimed experiment #{exp_id} ('{experiment.name}')")
-                ExperimentService.execute_experiment(db, exp_id)
+            if exp_id is not None:
+                logger.info(f"Claimed experiment #{exp_id}")
+                ExperimentService.execute_experiment(db, exp_id, already_claimed=True)
                 logger.info(f"Finished experiment #{exp_id}")
             else:
                 time.sleep(settings.worker_poll_interval)

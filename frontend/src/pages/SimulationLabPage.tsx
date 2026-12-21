@@ -13,11 +13,13 @@ import {
 import { GridCanvas } from "../features/maze-editor/GridCanvas";
 import { PlaybackControls } from "../features/simulation/PlaybackControls";
 import { SimulationStatsPanel } from "../features/simulation/SimulationStatsPanel";
+import { QTableViewer } from "../features/simulation/QTableViewer";
+import { IterationSnapshotViewer } from "../features/simulation/IterationSnapshotViewer";
 import { AlgorithmSelectorCard } from "../features/algorithms/AlgorithmSelectorCard";
 import { useMazeEditorStore } from "../stores/mazeEditorStore";
 import { useSimulationPlaybackStore } from "../stores/simulationPlaybackStore";
 import { api } from "../services/api";
-import { Maze, AlgorithmMetadata, Experiment, AlgorithmRun } from "../types";
+import { Maze, AlgorithmMetadata, Experiment, AlgorithmRun, CellCoordinate } from "../types";
 
 const formatAlgorithmName = (id: string): string => {
   const map: Record<string, string> = {
@@ -29,6 +31,13 @@ const formatAlgorithmName = (id: string): string => {
     monte_carlo: "Monte Carlo",
   };
   return map[id] || id.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+};
+
+const formatAlgorithmCategory = (id?: string): string => {
+  if (!id) return "Interactive Simulation";
+  if (id === "value_iteration" || id === "policy_iteration") return "Dynamic Programming (Planning)";
+  if (id === "dyna_q") return "Integrated Planning & Learning";
+  return "Model-Free Reinforcement Learning";
 };
 
 export const SimulationLabPage: React.FC = () => {
@@ -65,8 +74,20 @@ export const SimulationLabPage: React.FC = () => {
   const [isExecuting, setIsExecuting] = React.useState(false);
   const [activeExperiment, setActiveExperiment] = React.useState<Experiment | null>(null);
   const [activeRunIndex, setActiveRunIndex] = React.useState<number>(0);
+  const [selectedSeedKey, setSelectedSeedKey] = React.useState<string | null>(null);
+  const [selectedSnapshotIndex, setSelectedSnapshotIndex] = React.useState<number | null>(null);
+  const [selectedQCell, setSelectedQCell] = React.useState<CellCoordinate | null>(null);
+  const [seedInput, setSeedInput] = React.useState<string>("42");
+  const [seedError, setSeedError] = React.useState<string | null>(null);
   const [progress, setProgress] = React.useState<number>(0);
   const [executionError, setExecutionError] = React.useState<string | null>(null);
+  const pollRef = React.useRef<ReturnType<typeof setInterval> | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (pollRef.current) clearInterval(pollRef.current);
+    };
+  }, []);
 
   // Load available mazes & algorithms
   React.useEffect(() => {
@@ -106,11 +127,36 @@ export const SimulationLabPage: React.FC = () => {
     }
   };
 
+  const parseSeeds = (raw: string): number[] | null => {
+    const parts = raw
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (parts.length === 0) return null;
+    const nums: number[] = [];
+    for (const p of parts) {
+      if (!/^-?\d+$/.test(p)) return null;
+      const n = parseInt(p, 10);
+      if (n < 0 || n > 1000000) return null;
+      if (!nums.includes(n)) nums.push(n);
+    }
+    return nums.slice(0, 10);
+  };
+
   const handleRunSimulation = async () => {
     if (selectedAlgoIds.length === 0) return;
+    const parsedSeeds = parseSeeds(seedInput);
+    if (!parsedSeeds) {
+      setSeedError("Enter valid non-negative integer seeds (comma-separated, e.g. 42 or 42, 123, 999).");
+      return;
+    }
+    setSeedError(null);
     setIsExecuting(true);
     setProgress(10);
     setExecutionError(null);
+    setSelectedSnapshotIndex(null);
+    setSelectedSeedKey(null);
+    if (pollRef.current) clearInterval(pollRef.current);
 
     try {
       const payload = {
@@ -129,7 +175,7 @@ export const SimulationLabPage: React.FC = () => {
           algorithm_id: id,
           parameters: algoConfigs[id] || {},
         })),
-        random_seeds: [42],
+        random_seeds: parsedSeeds,
         evaluation_episodes: 50,
       };
 
@@ -137,7 +183,7 @@ export const SimulationLabPage: React.FC = () => {
       setActiveExperiment(exp);
 
       // Poll experiment progress
-      const pollInterval = setInterval(async () => {
+      pollRef.current = setInterval(async () => {
         try {
           const updated = await api.getExperiment(exp.id);
           setActiveExperiment(updated);
@@ -147,7 +193,7 @@ export const SimulationLabPage: React.FC = () => {
           setProgress(prog);
 
           if (updated.status === "completed") {
-            clearInterval(pollInterval);
+            if (pollRef.current) clearInterval(pollRef.current);
             setIsExecuting(false);
             setProgress(100);
 
@@ -156,11 +202,14 @@ export const SimulationLabPage: React.FC = () => {
             if (firstCompleted?.evaluation_result?.sample_trajectory) {
               setTrajectory(firstCompleted.evaluation_result.sample_trajectory);
               setActiveRunIndex(updated.runs.indexOf(firstCompleted));
+              const repSeed = firstCompleted.evaluation_result?.result_statistics?.representative_seed;
+              setSelectedSeedKey(repSeed !== undefined ? String(repSeed) : null);
+              setSelectedSnapshotIndex(null);
             }
-          } else if (updated.status === "failed") {
-            clearInterval(pollInterval);
+          } else if (updated.status === "failed" || updated.status === "cancelled") {
+            if (pollRef.current) clearInterval(pollRef.current);
             setIsExecuting(false);
-            setExecutionError(updated.error_message || "Experiment execution failed.");
+            setExecutionError(updated.error_message || `Experiment ${updated.status}.`);
           }
         } catch (err) {
           console.error("Polling error:", err);
@@ -172,8 +221,41 @@ export const SimulationLabPage: React.FC = () => {
     }
   };
 
-  // Determine current active run
+  // Determine current active run & active seed artifact
   const activeRun: AlgorithmRun | undefined = activeExperiment?.runs?.[activeRunIndex];
+  const availableSeedKeys = activeRun?.seed_artifacts ? Object.keys(activeRun.seed_artifacts) : [];
+  const effectiveSeedKey =
+    selectedSeedKey && activeRun?.seed_artifacts?.[selectedSeedKey]
+      ? selectedSeedKey
+      : activeRun?.evaluation_result?.result_statistics?.representative_seed !== undefined
+      ? String(activeRun.evaluation_result.result_statistics.representative_seed)
+      : availableSeedKeys[0] || null;
+
+  const activeSeedArtifact =
+    effectiveSeedKey && activeRun?.seed_artifacts
+      ? activeRun.seed_artifacts[effectiveSeedKey]
+      : null;
+
+  const activeDiag = activeSeedArtifact?.diagnostic_summary || activeRun?.diagnostic_summary;
+  const activeSnapshots = activeDiag?.snapshots || [];
+  const activeSnapshot =
+    selectedSnapshotIndex !== null &&
+    selectedSnapshotIndex >= 0 &&
+    selectedSnapshotIndex < activeSnapshots.length
+      ? activeSnapshots[selectedSnapshotIndex]
+      : null;
+
+  const displayedPolicy = activeSnapshot
+    ? activeSnapshot.policy
+    : activeSeedArtifact?.policy || activeRun?.policy;
+  const displayedValueTable = activeSnapshot
+    ? activeSnapshot.values
+    : activeSeedArtifact?.value_table || activeRun?.value_table;
+  const displayedQTable = activeSeedArtifact?.q_table || activeRun?.q_table;
+  const displayedSeedNumber =
+    activeSeedArtifact?.seed ??
+    activeRun?.evaluation_result?.result_statistics?.representative_seed ??
+    (activeExperiment?.random_seeds?.length === 1 ? activeExperiment.random_seeds[0] : null);
 
   // Derive path coordinates from trajectory
   const pathCells = React.useMemo(() => {
@@ -275,11 +357,25 @@ export const SimulationLabPage: React.FC = () => {
           ))}
         </div>
 
-        {/* Launch Execution Bar */}
-        <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="text-xs text-muted-foreground">
-            {selectedAlgoIds.length} algorithm{selectedAlgoIds.length === 1 ? "" : "s"} selected.
-            Immutable maze definition will be evaluated fairly.
+        {/* Launch Execution Bar & Seed Selector */}
+        <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-t border-border/50">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div className="text-xs text-muted-foreground">
+              {selectedAlgoIds.length} algorithm{selectedAlgoIds.length === 1 ? "" : "s"} selected.
+            </div>
+            <div className="flex items-center gap-2">
+              <label htmlFor="sim-seeds-input" className="text-xs font-mono text-muted-foreground shrink-0">
+                Seeds:
+              </label>
+              <input
+                id="sim-seeds-input"
+                type="text"
+                value={seedInput}
+                onChange={(e) => setSeedInput(e.target.value)}
+                placeholder="42 or 42, 123, 999"
+                className="w-40 px-2.5 py-1 rounded bg-secondary border border-border text-foreground font-mono text-xs focus:outline-none focus:ring-1 focus:ring-cyan-500"
+              />
+            </div>
           </div>
 
           <button
@@ -301,6 +397,12 @@ export const SimulationLabPage: React.FC = () => {
           </button>
         </div>
 
+        {seedError && (
+          <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs">
+            {seedError}
+          </div>
+        )}
+
         {/* Execution Error Banner */}
         {executionError && (
           <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs">
@@ -313,18 +415,23 @@ export const SimulationLabPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         {/* Left Column: Grid Simulation + Playback Controls */}
         <div className="lg:col-span-2 space-y-4">
-          {/* Algorithm Run Switcher Tabs (if multi-algorithm) */}
-          {activeExperiment && activeExperiment.runs.length > 1 && (
-            <div className="flex items-center justify-between p-2 rounded-xl bg-card border border-border">
+          {/* Algorithm Run Switcher Tabs & Seed Switcher */}
+          {activeExperiment && (activeExperiment.runs.length > 0) && (
+            <div className="flex flex-wrap items-center justify-between gap-2 p-2 rounded-xl bg-card border border-border">
               <div className="flex items-center gap-1 overflow-x-auto">
                 {activeExperiment.runs.map((run, idx) => (
                   <button
                     key={run.id}
                     onClick={() => {
                       setActiveRunIndex(idx);
-                      if (run.evaluation_result?.sample_trajectory) {
-                        setTrajectory(run.evaluation_result.sample_trajectory);
-                      }
+                      setSelectedSnapshotIndex(null);
+                      const repSeed = run.evaluation_result?.result_statistics?.representative_seed;
+                      const nextSeedKey = repSeed !== undefined ? String(repSeed) : null;
+                      setSelectedSeedKey(nextSeedKey);
+                      const traj =
+                        (nextSeedKey && run.seed_artifacts?.[nextSeedKey]?.sample_trajectory) ||
+                        run.evaluation_result?.sample_trajectory;
+                      if (traj) setTrajectory(traj);
                     }}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                       activeRunIndex === idx
@@ -337,14 +444,51 @@ export const SimulationLabPage: React.FC = () => {
                 ))}
               </div>
 
-              <button
-                onClick={() => navigate(`/compare/${activeExperiment.id}`)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-semibold transition-colors shrink-0"
-              >
-                <BarChart2 className="h-3.5 w-3.5" />
-                <span>Compare All Side-by-Side</span>
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                {availableSeedKeys.length > 1 && (
+                  <select
+                    aria-label="Inspect seed artifact"
+                    value={effectiveSeedKey || ""}
+                    onChange={(e) => {
+                      const sk = e.target.value;
+                      setSelectedSeedKey(sk);
+                      setSelectedSnapshotIndex(null);
+                      const traj = activeRun?.seed_artifacts?.[sk]?.sample_trajectory;
+                      if (traj) setTrajectory(traj);
+                    }}
+                    className="px-2.5 py-1.5 rounded-lg bg-secondary border border-border text-xs font-mono text-foreground"
+                  >
+                    {availableSeedKeys.map((sk) => (
+                      <option key={sk} value={sk}>
+                        Seed {sk}
+                      </option>
+                    ))}
+                  </select>
+                )}
+
+                {activeExperiment.runs.length > 1 && (
+                  <button
+                    onClick={() => navigate(`/compare/${activeExperiment.id}`)}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-semibold transition-colors"
+                  >
+                    <BarChart2 className="h-3.5 w-3.5" />
+                    <span>Compare All Side-by-Side</span>
+                  </button>
+                )}
+              </div>
             </div>
+          )}
+
+          {/* Intermediate Iteration Snapshot Scrubber for VI / PI */}
+          {activeSnapshots.length > 0 && (
+            <IterationSnapshotViewer
+              snapshots={activeSnapshots}
+              algorithmName={activeDiag?.algorithm || formatAlgorithmName(activeRun?.algorithm_identifier || "")}
+              selectedSnapshotIndex={selectedSnapshotIndex}
+              onSelectSnapshotIndex={setSelectedSnapshotIndex}
+              threshold={activeDiag?.theta ?? activeDiag?.theta_eval}
+              converged={activeDiag?.converged ?? activeDiag?.policy_stable}
+            />
           )}
 
           <GridCanvas
@@ -352,10 +496,12 @@ export const SimulationLabPage: React.FC = () => {
             robotPosition={currentRobotPos}
             visitedCells={visitedCells}
             pathCells={pathCells}
-            policy={activeRun?.policy}
-            valueTable={activeRun?.value_table}
+            policy={displayedPolicy}
+            valueTable={displayedValueTable}
             showPolicyArrows={showPolicy}
             showValues={showValues}
+            highlightedCell={selectedQCell}
+            onCellClick={(r, c) => setSelectedQCell([r, c])}
           />
 
           <PlaybackControls />
@@ -365,18 +511,30 @@ export const SimulationLabPage: React.FC = () => {
         <div className="lg:col-span-1">
           <SimulationStatsPanel
             algorithmName={
-              activeRun?.diagnostic_summary?.algorithm ||
-              (activeRun?.algorithm_identifier ? activeRun.algorithm_identifier.replace("_", " ") : "Interactive Simulation")
+              activeDiag?.algorithm ||
+              (activeRun?.algorithm_identifier ? formatAlgorithmName(activeRun.algorithm_identifier) : "Interactive Simulation")
             }
-            category={
-              activeRun?.algorithm_identifier?.includes("iteration")
-                ? "Dynamic Programming (Planning)"
-                : "Model-Free Reinforcement Learning"
-            }
+            category={formatAlgorithmCategory(activeRun?.algorithm_identifier)}
             evaluationResult={activeRun?.evaluation_result}
           />
         </div>
       </div>
+
+      {/* Action-Value Q-Table Inspector */}
+      {activeRun && (
+        <QTableViewer
+          rows={rows}
+          columns={columns}
+          startPosition={start_position}
+          goalPosition={goal_position}
+          obstacles={obstacles}
+          qTable={displayedQTable}
+          selectedCell={selectedQCell}
+          onSelectCell={setSelectedQCell}
+          seed={displayedSeedNumber}
+          algorithmName={activeDiag?.algorithm || formatAlgorithmName(activeRun.algorithm_identifier)}
+        />
+      )}
     </div>
   );
 };

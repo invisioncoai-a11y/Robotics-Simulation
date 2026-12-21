@@ -17,21 +17,31 @@ import { Experiment } from "../types";
 export const ExperimentsHistoryPage: React.FC = () => {
   const navigate = useNavigate();
   const [experiments, setExperiments] = React.useState<Experiment[]>([]);
+  const [totalExperiments, setTotalExperiments] = React.useState<number>(0);
+  const [page, setPage] = React.useState<number>(0);
+  const [statusFilter, setStatusFilter] = React.useState<string>("all");
+  const pageSize = 15;
   const [loading, setLoading] = React.useState(true);
   const [launchingPreset, setLaunchingPreset] = React.useState<string | null>(null);
 
   const fetchExperiments = React.useCallback(() => {
     setLoading(true);
-    api.getExperiments()
-      .then((data: Experiment[]) => {
-        setExperiments(data);
+    api
+      .getExperimentsPaginated({
+        skip: page * pageSize,
+        limit: pageSize,
+        status: statusFilter,
+      })
+      .then(({ items, total }) => {
+        setExperiments(items);
+        setTotalExperiments(total);
         setLoading(false);
       })
       .catch((err: any) => {
         console.error("Failed to fetch experiments:", err);
         setLoading(false);
       });
-  }, []);
+  }, [page, statusFilter]);
 
   React.useEffect(() => {
     fetchExperiments();
@@ -124,7 +134,7 @@ export const ExperimentsHistoryPage: React.FC = () => {
           random_seeds: [42, 123, 999],
           evaluation_episodes: 50,
         };
-        await api.createExperiment(payloadSimple);
+        const c1Created = await api.createExperiment(payloadSimple);
 
         // 2. Submit Complex Serpentine benchmark
         payload = {
@@ -156,6 +166,9 @@ export const ExperimentsHistoryPage: React.FC = () => {
           random_seeds: [42, 123, 999],
           evaluation_episodes: 50,
         };
+        const c2Created = await api.createExperiment(payload);
+        navigate(`/compare/${c2Created.id}?paired_id=${c1Created.id}`);
+        return;
       } else {
         // Experiment D: Dyna-Q Sample Efficiency vs Q-Learning
         payload = {
@@ -329,9 +342,30 @@ export const ExperimentsHistoryPage: React.FC = () => {
 
       {/* Experiments History Table */}
       <div className="p-5 rounded-xl bg-card border border-border space-y-4">
-        <h2 className="text-sm font-bold text-foreground">
-          Persisted Experiment Registry ({experiments.length})
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-sm font-bold text-foreground">
+            Persisted Experiment Registry ({totalExperiments})
+          </h2>
+
+          <div className="flex items-center gap-2">
+            <select
+              aria-label="Filter experiments by status"
+              value={statusFilter}
+              onChange={(e) => {
+                setStatusFilter(e.target.value);
+                setPage(0);
+              }}
+              className="px-2.5 py-1.5 rounded-lg bg-secondary border border-border text-xs font-medium text-foreground"
+            >
+              <option value="all">All Statuses</option>
+              <option value="completed">Completed</option>
+              <option value="running">Running</option>
+              <option value="queued">Queued</option>
+              <option value="failed">Failed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
 
         {loading ? (
           <div className="text-center py-12 text-muted-foreground text-xs font-mono">
@@ -415,6 +449,38 @@ export const ExperimentsHistoryPage: React.FC = () => {
                 ))}
               </tbody>
             </table>
+          </div>
+        )}
+
+        {/* Pagination Bar */}
+        {totalExperiments > pageSize && (
+          <div className="flex items-center justify-between pt-3 border-t border-border/50 text-xs font-mono">
+            <span className="text-muted-foreground">
+              Showing {page * pageSize + 1}–{Math.min((page + 1) * pageSize, totalExperiments)} of {totalExperiments}
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setPage((p) => Math.max(0, p - 1))}
+                disabled={page === 0}
+                className="px-3 py-1 rounded border border-border bg-secondary hover:bg-muted text-foreground disabled:opacity-40"
+              >
+                Previous
+              </button>
+              <span className="text-muted-foreground">
+                Page {page + 1} / {Math.ceil(totalExperiments / pageSize)}
+              </span>
+              <button
+                onClick={() =>
+                  setPage((p) =>
+                    (p + 1) * pageSize < totalExperiments ? p + 1 : p
+                  )
+                }
+                disabled={(page + 1) * pageSize >= totalExperiments}
+                className="px-3 py-1 rounded border border-border bg-secondary hover:bg-muted text-foreground disabled:opacity-40"
+              >
+                Next
+              </button>
+            </div>
           </div>
         )}
       </div>

@@ -66,6 +66,7 @@ class AlgorithmRunModel(Base):
     policy = Column(JSON, nullable=True)
     value_table = Column(JSON, nullable=True)
     q_table = Column(JSON, nullable=True)
+    seed_artifacts = Column(JSON, nullable=True)  # Per-seed {seed: {policy, value_table, q_table, diagnostic_summary, sample_trajectory, evaluation_metrics, training_history}}
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     completed_at = Column(DateTime, nullable=True)
 
@@ -79,6 +80,7 @@ class TrainingHistoryModel(Base):
 
     id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     run_id = Column(Integer, ForeignKey("algorithm_runs.id", ondelete="CASCADE"), nullable=False, index=True)
+    seed = Column(Integer, nullable=True, index=True)
     episode = Column(Integer, nullable=False)
     cumulative_reward = Column(Float, nullable=False)
     steps = Column(Integer, nullable=False)

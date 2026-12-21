@@ -1,0 +1,7 @@
+Algorithm,Discount Factor (gamma),Success Rate (%),Avg Path Length (steps),Avg Cumulative Return,Collision Rate (%),Duration (s)
+value_iteration,gamma=0.7,99.3,49.23 ± 2.87,41.58 ± 5.16,1.89%,0.0412
+value_iteration,gamma=0.85,100.0,17.54 ± 0.29,73.56 ± 0.59,6.27%,0.0487
+value_iteration,gamma=0.95,100.0,17.09 ± 0.10,74.43 ± 0.15,6.16%,0.0634
+value_iteration,gamma=0.99,100.0,17.07 ± 0.19,74.33 ± 0.86,6.26%,0.0623
+q_learning,gamma=0.7,98.0,56.29 ± 4.94,31.73 ± 11.68,1.58%,2.1086
+q_learning,gamma=0.95,100.0,18.83 ± 0.30,71.91 ± 0.22,6.05%,0.8452

@@ -35,18 +35,19 @@ SARSA, and Dyna-Q sample-efficient planning).
 --------------------------------------------------------------------------------
 - Backend Engine:
   * Python 3.10+ / FastAPI REST framework
-  * Pure NumPy mathematical vectorization
+  * Python + NumPy tabular MDP & RL computation engine
   * SQLAlchemy 2.0 ORM with Alembic schema migrations
   * Relational database persistence: MySQL 8.0 Server (utf8mb4)
-  * Asynchronous and background task execution model
+  * Concurrency-safe atomic job claiming for BackgroundTasks and worker processes
 
 - Frontend Laboratory:
   * React 18, TypeScript, Vite build tool
   * Tailwind CSS for modern responsive interface design
   * Zustand state stores for high-frequency simulation state
   * TanStack Query for server state caching and synchronization
-  * Recharts for reactive learning curves and performance plots
+  * Recharts for reactive learning curves and DP convergence plots
   * Lucide Icons for high-clarity user interface elements
+  * Interactive Q-Table Viewer & VI/PI Intermediate Iteration Snapshot Scrubber
 
 - Containerization & Deployment:
   * Docker Compose multi-service architecture
@@ -57,7 +58,7 @@ SARSA, and Dyna-Q sample-efficient planning).
 --------------------------------------------------------------------------------
 1. Value Iteration (Model-Based Dynamic Programming):
    Solves Bellman Optimality Equations via iterative contraction mapping
-   until uniform convergence (theta = 1e-6), followed by greedy argmax policy
+   until uniform convergence (theta = 1e-4), followed by greedy argmax policy
    extraction.
 
 2. Policy Iteration (Model-Based Dynamic Programming):

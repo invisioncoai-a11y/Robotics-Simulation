@@ -107,7 +107,7 @@ class BaseAlgorithm(ABC):
         success_rate = (success_count / episodes) * 100.0 if episodes > 0 else 0.0
         avg_path_length = float(np.mean(path_lengths)) if path_lengths else float(max_steps)
         avg_reward = float(np.mean(cumulative_rewards)) if cumulative_rewards else 0.0
-        # Scientifically rigorous metric: percentage of actual executed action steps resulting in collision
+        # Percentage in [0.0, 100.0]: (total_collisions / total_executed_steps) * 100
         collision_rate = (total_collisions / total_executed_steps * 100.0) if total_executed_steps > 0 else 0.0
         collisions_per_episode = total_collisions / episodes if episodes > 0 else 0.0
 

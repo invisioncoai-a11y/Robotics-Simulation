@@ -2,6 +2,7 @@ import {
   Maze,
   AlgorithmMetadata,
   Experiment,
+  ExperimentStats,
   ComparisonResponse,
   CellCoordinate,
 } from "../types";
@@ -93,7 +94,32 @@ export const api = {
     request<{ count: number; algorithms: AlgorithmMetadata[] }>("/algorithms"),
 
   // Experiments
-  getExperiments: () => request<Experiment[]>("/experiments"),
+  getExperimentStats: () => request<ExperimentStats>("/experiments/stats"),
+  getExperiments: (limit = 100, skip = 0) =>
+    request<Experiment[]>(`/experiments?skip=${skip}&limit=${limit}`),
+  getExperimentsPaginated: async (params?: {
+    skip?: number;
+    limit?: number;
+    status?: string;
+  }): Promise<{ items: Experiment[]; total: number }> => {
+    const query = new URLSearchParams();
+    query.set("skip", String(params?.skip ?? 0));
+    query.set("limit", String(params?.limit ?? 15));
+    if (params?.status && params.status !== "all") {
+      query.set("status", params.status);
+    }
+    const url = `${BASE_URL}/experiments?${query.toString()}`;
+    const response = await fetch(url, {
+      headers: { "Content-Type": "application/json" },
+    });
+    if (!response.ok) {
+      throw new Error(`Request failed: ${response.statusText}`);
+    }
+    const totalHeader = response.headers.get("X-Total-Count");
+    const items: Experiment[] = await response.json();
+    const total = totalHeader ? parseInt(totalHeader, 10) : items.length;
+    return { items, total };
+  },
   getExperiment: (id: number) => request<Experiment>(`/experiments/${id}`),
   createExperiment: (data: {
     name: string;

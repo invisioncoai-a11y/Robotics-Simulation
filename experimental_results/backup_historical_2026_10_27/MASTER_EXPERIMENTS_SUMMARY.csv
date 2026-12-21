@@ -1,0 +1,32 @@
+Experiment,Algorithm,Configuration,Success Rate (%),Path Length (mean),Path Length (std),Return (mean),Return (std),Collision Rate (%),Duration (s)
+EXP_A,value_iteration,Default (8x8),100.0,17.09,0.10,74.43,0.15,6.16,0.0752
+EXP_A,policy_iteration,Default (8x8),100.0,17.21,0.39,73.47,0.95,6.67,0.3005
+EXP_A,q_learning,Default (8x8),100.0,18.83,0.30,71.91,0.22,6.05,0.9925
+EXP_A,sarsa,Default (8x8),100.0,18.19,0.35,74.05,1.69,5.34,0.9747
+EXP_B,q_learning,eps=0.90 (High),100.0,17.57,0.21,74.91,1.14,5.38,3.3733
+EXP_B,q_learning,eps=0.30 (Balanced),100.0,18.35,0.02,73.29,1.85,5.67,1.0420
+EXP_B,q_learning,eps=0.05 (Low),100.0,18.31,0.29,73.45,0.79,5.61,1.2060
+EXP_B,q_learning,Decaying (1.0 -> 0.05),100.0,18.65,0.52,72.87,0.70,5.66,1.0557
+EXP_C,value_iteration,Simple Corridor (4 obst),100.0,17.55,0.19,80.33,0.26,1.98,0.0729
+EXP_C,policy_iteration,Simple Corridor (4 obst),100.0,17.55,0.19,80.33,0.26,1.98,0.1025
+EXP_C,q_learning,Simple Corridor (4 obst),100.0,19.33,0.64,75.49,1.50,3.54,1.2248
+EXP_C,sarsa,Simple Corridor (4 obst),100.0,18.11,0.11,77.13,0.72,3.53,1.1202
+EXP_C,value_iteration,Complex Serpentine (18 obst),100.0,30.57,0.34,32.63,2.60,13.73,0.1924
+EXP_C,policy_iteration,Complex Serpentine (18 obst),100.0,30.57,0.34,32.63,2.60,13.73,0.2053
+EXP_C,q_learning,Complex Serpentine (18 obst),100.0,30.63,0.40,32.39,3.46,13.77,3.5134
+EXP_C,sarsa,Complex Serpentine (18 obst),100.0,30.77,0.31,31.71,2.50,13.90,2.5865
+EXP_D,q_learning,Q-Learning (k=0),100.0,19.44,1.73,71.48,4.12,5.69,0.8538
+EXP_D,dyna_q,Dyna-Q (k=5 steps),100.0,17.97,0.30,72.89,1.11,6.27,2.1348
+EXP_D,dyna_q,Dyna-Q (k=10 steps),100.0,19.47,2.05,56.93,18.80,13.25,3.3917
+EXP_D,monte_carlo,Monte Carlo,74.0,58.66,36.43,-82.97,166.41,11.90,1.2473
+ALPHA_SENSITIVITY,q_learning,alpha=0.02,98.0,24.61,8.21,55.20,10.39,6.23,1.5860
+ALPHA_SENSITIVITY,q_learning,alpha=0.05,100.0,21.23,3.49,68.31,3.26,6.17,0.9679
+ALPHA_SENSITIVITY,q_learning,alpha=0.1,100.0,18.83,0.30,71.91,0.22,6.05,0.9622
+ALPHA_SENSITIVITY,q_learning,alpha=0.2,100.0,18.73,0.25,72.55,1.39,5.76,0.7641
+ALPHA_SENSITIVITY,q_learning,alpha=0.5,100.0,18.25,0.20,70.09,0.81,7.71,0.7251
+GAMMA_SENSITIVITY,value_iteration,gamma=0.7,99.3,49.23,2.87,41.58,5.16,1.89,0.0412
+GAMMA_SENSITIVITY,value_iteration,gamma=0.85,100.0,17.54,0.29,73.56,0.59,6.27,0.0487
+GAMMA_SENSITIVITY,value_iteration,gamma=0.95,100.0,17.09,0.10,74.43,0.15,6.16,0.0634
+GAMMA_SENSITIVITY,value_iteration,gamma=0.99,100.0,17.07,0.19,74.33,0.86,6.26,0.0623
+GAMMA_SENSITIVITY,q_learning,gamma=0.7,98.0,56.29,4.94,31.73,11.68,1.58,2.1086
+GAMMA_SENSITIVITY,q_learning,gamma=0.95,100.0,18.83,0.30,71.91,0.22,6.05,0.8452
