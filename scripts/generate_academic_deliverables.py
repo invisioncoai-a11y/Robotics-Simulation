@@ -295,6 +295,21 @@ def _replace_picture(slide, shape_idx: int, new_image_path: Path) -> None:
 def update_presentation(shot_dir: Path) -> None:
     prs = Presentation(str(PPTX_PATH))
 
+    # Load verified metrics directly from MASTER_EXPERIMENTS_SUMMARY.csv for exact parity
+    _, master_rows = read_csv_rows(EXP_DIR / "MASTER_EXPERIMENTS_SUMMARY.csv")
+    csv_map = {
+        (row[0], row[1], row[2]): {
+            "success": float(row[3]),
+            "path_mean": float(row[4]),
+            "path_std": float(row[5]),
+            "ret_mean": float(row[6]),
+            "ret_std": float(row[7]),
+            "coll": float(row[8]),
+            "dur": float(row[9]),
+        }
+        for row in master_rows
+    }
+
     # Slide 3: architecture text + clean dashboard screenshot
     s3 = prs.slides[2]
     _set_text_paragraphs(s3.shapes[2], [
@@ -326,8 +341,32 @@ def update_presentation(shot_dir: Path) -> None:
         6217920, 1554480, width=5303520, height=3400000,
     )
 
-    # Slide 8–13: update chart images to newly regenerated multi-seed plots
+    # Slide 8–13: synchronize verified bullets and charts from MASTER_EXPERIMENTS_SUMMARY.csv
+    ea_vi = csv_map[("EXP_A", "value_iteration", "Default (8x8)")]
+    ea_pi = csv_map[("EXP_A", "policy_iteration", "Default (8x8)")]
+    ea_ql = csv_map[("EXP_A", "q_learning", "Default (8x8)")]
+    ea_sa = csv_map[("EXP_A", "sarsa", "Default (8x8)")]
+    _set_text_paragraphs(prs.slides[7].shapes[2], [
+        "Setup: AI630 Benchmark 8×8 grid with 8 fixed obstacles, identical rewards (-1, +100, -10), γ=0.95, and 0.8 stochastic slip. Multi-seed [42, 123, 999].",
+        f"Value Iteration (DP): {ea_vi['success']:.1f}% Success, {ea_vi['path_mean']:.2f} ± {ea_vi['path_std']:.2f} steps, +{ea_vi['ret_mean']:.2f} ± {ea_vi['ret_std']:.2f} return, {ea_vi['coll']:.2f}% collision rate ({ea_vi['dur']:.4f}s runtime).",
+        f"Policy Iteration (DP): {ea_pi['success']:.1f}% Success, {ea_pi['path_mean']:.2f} ± {ea_pi['path_std']:.2f} steps, +{ea_pi['ret_mean']:.2f} ± {ea_pi['ret_std']:.2f} return, {ea_pi['coll']:.2f}% collision rate ({ea_pi['dur']:.4f}s runtime).",
+        f"Q-Learning (Model-Free): {ea_ql['success']:.1f}% Success, {ea_ql['path_mean']:.2f} ± {ea_ql['path_std']:.2f} steps, +{ea_ql['ret_mean']:.2f} ± {ea_ql['ret_std']:.2f} return, {ea_ql['coll']:.2f}% collision rate ({ea_ql['dur']:.4f}s training).",
+        f"SARSA (Model-Free): {ea_sa['success']:.1f}% Success, {ea_sa['path_mean']:.2f} ± {ea_sa['path_std']:.2f} steps, +{ea_sa['ret_mean']:.2f} ± {ea_sa['ret_std']:.2f} return, {ea_sa['coll']:.2f}% collision rate ({ea_sa['dur']:.4f}s training).",
+        "Takeaway: Exact DP computes optimal policies in < 0.11s without environment interaction; model-free TD converges reliably without transition models.",
+    ])
     _replace_picture(prs.slides[7], 3, EXP_DIR / "experiment_A" / "EXP_A_metrics_comparison.png")
+
+    eb_90 = csv_map[("EXP_B", "q_learning", "eps=0.90 (High)")]
+    eb_30 = csv_map[("EXP_B", "q_learning", "eps=0.30 (Balanced)")]
+    eb_05 = csv_map[("EXP_B", "q_learning", "eps=0.05 (Low)")]
+    eb_dc = csv_map[("EXP_B", "q_learning", "Decaying (1.0 -> 0.05)")]
+    _set_text_paragraphs(prs.slides[8].shapes[2], [
+        "Hypothesis: Exploration schedules critically govern learning speed, sample efficiency, and the risk of premature sub-optimal convergence.",
+        f"Constant ε = 0.90 (High): Broad state discovery taking {eb_90['dur']:.4f}s training time with +{eb_90['ret_mean']:.2f} ± {eb_90['ret_std']:.2f} return ({eb_90['path_mean']:.2f} ± {eb_90['path_std']:.2f} steps).",
+        f"Constant ε = 0.30 (Balanced): Balanced trade-off completing in {eb_30['dur']:.4f}s with +{eb_30['ret_mean']:.2f} ± {eb_30['ret_std']:.2f} return.",
+        f"Constant ε = 0.05 (Low): Fastest training ({eb_05['dur']:.4f}s, +{eb_05['ret_mean']:.2f} ± {eb_05['ret_std']:.2f} return), though low exploration risks premature convergence in deceptive topologies.",
+        f"Decaying Schedule (1.0 → 0.05): Combines initial discovery with greedy refinement in {eb_dc['dur']:.4f}s (+{eb_dc['ret_mean']:.2f} ± {eb_dc['ret_std']:.2f} return).",
+    ])
     _replace_picture(prs.slides[8], 3, EXP_DIR / "experiment_B" / "EXP_B_learning_curves.png")
 
     # Slide 10: Experiment C includes deterministic vs stochastic + updated chart
@@ -340,6 +379,17 @@ def update_presentation(shot_dir: Path) -> None:
     ])
     _replace_picture(s10, 3, EXP_DIR / "experiment_C" / "EXP_C_metrics_comparison.png")
 
+    ed_ql = csv_map[("EXP_D", "q_learning", "Q-Learning (k=0)")]
+    ed_k5 = csv_map[("EXP_D", "dyna_q", "Dyna-Q (k=5 steps)")]
+    ed_k10 = csv_map[("EXP_D", "dyna_q", "Dyna-Q (k=10 steps)")]
+    ed_mc = csv_map[("EXP_D", "monte_carlo", "Monte Carlo")]
+    _set_text_paragraphs(prs.slides[10].shapes[2], [
+        "Algorithm Synergy: Dyna-Q integrates direct model-free TD updates with k simulated planning sweeps from a learned transition/reward model.",
+        f"Standard Q-Learning (k=0): 100% real interaction; takes {ed_ql['dur']:.4f}s with {ed_ql['path_mean']:.2f} ± {ed_ql['path_std']:.2f} path length (+{ed_ql['ret_mean']:.2f} return).",
+        f"Dyna-Q (k=5 Planning Steps): Achieves shortest trajectory ({ed_k5['path_mean']:.2f} ± {ed_k5['path_std']:.2f} steps) and +{ed_k5['ret_mean']:.2f} ± {ed_k5['ret_std']:.2f} return in {ed_k5['dur']:.4f}s.",
+        f"Dyna-Q (k=10 Planning Steps): Higher CPU time ({ed_k10['dur']:.4f}s) and deterministic 1-sample model noise under slip increase variance ({ed_k10['path_mean']:.2f} ± {ed_k10['path_std']:.2f} steps, {ed_k10['coll']:.2f}% collisions).",
+        f"Monte Carlo Baseline: Higher variance without TD bootstrapping, reaching {ed_mc['success']:.1f}% success over 250 episodes ({ed_mc['dur']:.4f}s).",
+    ])
     _replace_picture(prs.slides[10], 3, EXP_DIR / "experiment_D" / "EXP_D_learning_curves.png")
     _replace_picture(prs.slides[11], 3, EXP_DIR / "sensitivity_analysis" / "ALPHA_SENSITIVITY_comparison.png")
     _replace_picture(prs.slides[12], 3, EXP_DIR / "sensitivity_analysis" / "GAMMA_SENSITIVITY_comparison.png")
