@@ -1,0 +1,119 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: robotics_mysql_prod
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD must be set}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-robotics_lab}
+      MYSQL_USER: ${MYSQL_USER:?MYSQL_USER must be set}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD must be set}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - robotics_internal
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: robotics_backend_prod
+    restart: unless-stopped
+    expose:
+      - "8000"
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL must be set}
+      ENVIRONMENT: production
+      ENABLE_DOCS: ${ENABLE_DOCS:-false}
+      CORS_ORIGINS: ${CORS_ORIGINS:-["https://localhost"]}
+      USE_EXTERNAL_WORKER: "true"
+      API_ACCESS_TOKEN: ${API_ACCESS_TOKEN:-}
+      RATE_LIMIT_RPM: ${RATE_LIMIT_RPM:-20}
+      MAX_ACTIVE_EXPERIMENTS: ${MAX_ACTIVE_EXPERIMENTS:-4}
+      MAX_REQUEST_BYTES: ${MAX_REQUEST_BYTES:-1048576}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - robotics_internal
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/v1/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    mem_limit: 768m
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: robotics_worker_prod
+    restart: unless-stopped
+    command: python -m app.workers.runner
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL must be set}
+      ENVIRONMENT: production
+      USE_EXTERNAL_WORKER: "true"
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-1}
+      WORKER_POLL_INTERVAL: ${WORKER_POLL_INTERVAL:-1.0}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - robotics_internal
+    mem_limit: 1024m
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: robotics_frontend_prod
+    restart: unless-stopped
+    expose:
+      - "80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - robotics_internal
+    mem_limit: 256m
+
+  caddy:
+    image: caddy:2.8-alpine
+    container_name: robotics_caddy_prod
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?APP_DOMAIN must be set}
+      ACME_EMAIL: ${ACME_EMAIL:-admin@example.com}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      frontend:
+        condition: service_started
+      backend:
+        condition: service_healthy
+    networks:
+      - robotics_internal
+    mem_limit: 256m
+
+networks:
+  robotics_internal:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  caddy_data:
+  caddy_config:

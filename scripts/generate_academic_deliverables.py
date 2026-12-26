@@ -212,9 +212,9 @@ def build_technical_report(shot_dir: Path) -> None:
     <div class="caption">Figure 12: Experiment Comparison Dashboard displaying episode-accurate RL curves, Dynamic Programming Bellman delta convergence chart, and Q-Table Viewer.</div>
   </div>
   <ul>
-    <li><strong>Backend Verification (Pytest):</strong> <code>15 / 15</code> tests PASSED (analytical 3×3 Bellman checks for VI/PI/QL/SARSA/MC/Dyna-Q, transition probability sums, collision-rate % regression, atomic concurrency claims, multi-seed artifact separation, and FastAPI CRUD).</li>
+    <li><strong>Backend Verification (Pytest):</strong> <code>19 / 19</code> tests PASSED (analytical 3×3 Bellman checks for VI/PI/QL/SARSA/MC/Dyna-Q, 5,000-sample stochastic slip tolerance, collision-rate % regression, malformed maze 422 validation, atomic concurrency claims &amp; stale-job recovery, rate/payload/token security guards, multi-seed artifact separation, and FastAPI CRUD).</li>
     <li><strong>Frontend Verification (Vitest + RTL):</strong> <code>9 / 9</code> tests PASSED; TypeScript &amp; Vite production build (<code>tsc &amp;&amp; vite build</code>) PASSED.</li>
-    <li><strong>End-to-End Verification (Playwright):</strong> <code>16 / 16</code>-step live browser user journey PASSED on Edge Chromium with <code>0</code> console errors, <code>0</code> failed HTTP requests, and verified desktop/mobile layouts and theme switching.</li>
+    <li><strong>End-to-End &amp; Docker Verification:</strong> <code>16 / 16</code>-step live Playwright E2E journey PASSED against Docker Compose stack (<code>mysql:8.0</code>, <code>backend</code>, <code>worker</code>, <code>frontend</code>) with <code>0</code> console errors and <code>0</code> failed HTTP requests.</li>
   </ul>
 
   <h2>6. Conclusions</h2>
@@ -300,7 +300,7 @@ def update_presentation(shot_dir: Path) -> None:
     _set_text_paragraphs(s3.shapes[2], [
         "Frontend Presentation Layer: React 18, TypeScript, Tailwind CSS, Vite. Interactive GridCanvas, Q-Table Viewer, VI/PI Iteration Scrubber, and Recharts analytics.",
         "FastAPI Backend Service Layer: Exposes validated REST endpoints (/api/v1) for environment generation, BFS reachability validation, and concurrency-safe execution.",
-        "Numerical Algorithm Engine: Python & NumPy core verified by 15/15 Pytest tests, plus 9/9 Vitest frontend tests and 16-step Playwright E2E.",
+        "Numerical Algorithm Engine: Python & NumPy core verified by 19/19 Pytest tests, plus 9/9 Vitest frontend tests and 16-step Playwright E2E.",
         "Relational Persistence Layer: MySQL 8.0 storing mazes, per-seed artifacts, trajectory traces, and training history via SQLAlchemy 2.0 and Alembic migrations.",
     ])
     _replace_picture(s3, 3, shot_dir / "clean_01_dashboard.png")
@@ -363,10 +363,10 @@ def update_presentation(shot_dir: Path) -> None:
     # Slide 15: Honest, verified test coverage!
     s15 = prs.slides[14]
     _set_text_paragraphs(s15.shapes[2], [
-        "Backend Pytest Suite (backend/tests/): 15/15 Pytest tests PASSED covering GridWorldEnv, MDP transitions, analytical Bellman VI/PI, Q-Learning, SARSA, Monte Carlo, Dyna-Q, collision-rate % regression, concurrency atomic claims, multi-seed consistency, and REST CRUD.",
+        "Backend Pytest Suite (backend/tests/): 19/19 Pytest tests PASSED covering GridWorldEnv (incl. 5,000-sample slip tolerance), analytical Bellman VI/PI, Q-Learning, SARSA, Monte Carlo, Dyna-Q, collision-rate % regression, invalid maze 422 validation, atomic concurrency & stale recovery, and security guards.",
         "Frontend Vitest Suite (frontend/src/test/): 9/9 Vitest + React Testing Library tests PASSED covering Q-Table Viewer, Snapshot Viewer, Playback Controls, Comparison Dashboard, Polling, Seed Validation, and Collision Rate display.",
-        "Automated Playwright E2E (frontend/tests_e2e/): 16/16-step live browser user journey PASSED on Edge Chromium with 0 console errors, 0 failed HTTP requests, desktop/mobile responsive checks, and theme toggle.",
-        "Build & Runtime Verification: TypeScript & Vite production build PASSED; docker compose config PASSED; native Uvicorn + Worker + Vite + MySQL 8.0 verified (Docker Engine daemon not active on host).",
+        "Automated Playwright E2E (frontend/tests_e2e/): 16/16-step live browser user journey PASSED against live Docker Compose services with 0 console errors, 0 failed HTTP requests, desktop/mobile responsive checks, and theme toggle.",
+        "Build & Docker Runtime Verification: TypeScript & Vite production build PASSED; live Docker Compose (mysql:8.0, backend, worker, frontend) healthy, restart persistence verified, and Hetzner HTTPS Compose deployment package ready.",
     ])
 
     prs.save(str(PPTX_PATH))

@@ -1,6 +1,6 @@
 import logging
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Dict, Any, List, Optional
 from sqlalchemy import update
 from sqlalchemy.orm import Session
@@ -13,6 +13,7 @@ from app.persistence.models import (
     MazeModel,
 )
 from app.core.environment import GridWorldEnv
+from app.core.maze_validator import MazeValidator
 from app.algorithms.registry import create_algorithm, ALGORITHM_METADATA
 from app.schemas.experiment import ExperimentCreate
 
@@ -53,6 +54,33 @@ class ExperimentService:
             if ExperimentService.claim_experiment(db, exp_id):
                 return exp_id
         return None
+
+    @staticmethod
+    def recover_stale_running_experiments(db: Session, stale_after_seconds: int = 300) -> int:
+        """Re-queue experiments orphaned in 'running' state after a worker crash or restart.
+
+        Never touches 'completed', 'failed', 'cancelled', or already-'queued' experiments.
+        """
+        query = db.query(ExperimentModel).filter(ExperimentModel.status == "running")
+        if stale_after_seconds > 0:
+            cutoff = datetime.utcnow() - timedelta(seconds=stale_after_seconds)
+            query = query.filter(
+                (ExperimentModel.started_at.is_(None)) | (ExperimentModel.started_at <= cutoff)
+            )
+        stale_experiments = query.all()
+        recovered = 0
+        for exp in stale_experiments:
+            exp.status = "queued"
+            exp.started_at = None
+            for run in exp.runs:
+                if run.status == "running":
+                    run.status = "queued"
+                    run.progress = 0.0
+            recovered += 1
+        if recovered > 0:
+            db.commit()
+        return recovered
+
     @staticmethod
     def create_experiment(db: Session, exp_data: ExperimentCreate) -> ExperimentModel:
         # Resolve maze snapshot
@@ -72,6 +100,15 @@ class ExperimentService:
             }
             maze_id = maze_record.id
         elif exp_data.maze_definition:
+            val = MazeValidator.validate_maze(
+                rows=exp_data.maze_definition.rows,
+                columns=exp_data.maze_definition.columns,
+                start_position=exp_data.maze_definition.start_position,
+                goal_position=exp_data.maze_definition.goal_position,
+                obstacles=exp_data.maze_definition.obstacles,
+            )
+            if not val["is_valid"]:
+                raise ValueError(f"Invalid inline maze definition: {'; '.join(val['errors'])}")
             maze_snapshot = exp_data.maze_definition.model_dump()
             maze_id = None
         else:

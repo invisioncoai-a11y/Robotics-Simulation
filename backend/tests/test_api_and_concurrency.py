@@ -255,3 +255,216 @@ def test_worker_claim_next_queued_experiment(isolated_db):
     assert claimed == e1_id
     assert ExperimentService.claim_next_queued_experiment(db) is None
     db.close()
+
+
+def test_invalid_maze_inputs_return_422_and_leave_no_partial_rows(isolated_db):
+    SessionLocal, _ = isolated_db
+    client = TestClient(app, raise_server_exceptions=False)
+
+    valid_payload = {
+        "name": "Valid 5x5",
+        "rows": 5,
+        "columns": 5,
+        "start_position": [0, 0],
+        "goal_position": [4, 4],
+        "obstacles": [[1, 1]],
+    }
+    ok_resp = client.post("/api/v1/mazes", json=valid_payload)
+    assert ok_resp.status_code == 201
+    created_id = ok_resp.json()["id"]
+
+    invalid_payloads = [
+        # Same start and goal + malformed obstacle coordinate (reproduces Swagger 500 regression)
+        {
+            "name": "Bad Same Start Goal & Short Obstacle",
+            "rows": 5,
+            "columns": 5,
+            "start_position": [0, 0],
+            "goal_position": [0, 0],
+            "obstacles": [[1]],
+        },
+        # Same start and goal with valid obstacle syntax
+        {
+            "name": "Same Start Goal",
+            "rows": 5,
+            "columns": 5,
+            "start_position": [2, 2],
+            "goal_position": [2, 2],
+            "obstacles": [],
+        },
+        # Malformed obstacle pair (too long)
+        {
+            "name": "Long Obstacle Coord",
+            "rows": 5,
+            "columns": 5,
+            "start_position": [0, 0],
+            "goal_position": [4, 4],
+            "obstacles": [[1, 2, 3]],
+        },
+        # Duplicate obstacle coordinate
+        {
+            "name": "Duplicate Obstacle",
+            "rows": 5,
+            "columns": 5,
+            "start_position": [0, 0],
+            "goal_position": [4, 4],
+            "obstacles": [[1, 1], [1, 1]],
+        },
+        # Invalid movement dynamics probability sum
+        {
+            "name": "Bad Probabilities",
+            "rows": 5,
+            "columns": 5,
+            "start_position": [0, 0],
+            "goal_position": [4, 4],
+            "obstacles": [],
+            "movement_dynamics": {"intended_prob": 0.9, "slip_left_prob": 0.5, "slip_right_prob": 0.5},
+        },
+        # Blank name
+        {
+            "name": "   ",
+            "rows": 5,
+            "columns": 5,
+            "start_position": [0, 0],
+            "goal_position": [4, 4],
+            "obstacles": [],
+        },
+        # Out-of-bounds obstacle
+        {
+            "name": "OOB Obstacle",
+            "rows": 5,
+            "columns": 5,
+            "start_position": [0, 0],
+            "goal_position": [4, 4],
+            "obstacles": [[9, 9]],
+        },
+    ]
+
+    for payload in invalid_payloads:
+        bad_resp = client.post("/api/v1/mazes", json=payload)
+        assert bad_resp.status_code == 422
+        assert "Traceback" not in bad_resp.text
+
+    # Malformed JSON body -> 422 without 500
+    malformed = client.post(
+        "/api/v1/mazes",
+        content="{not valid json",
+        headers={"Content-Type": "application/json"},
+    )
+    assert malformed.status_code == 422
+
+    # Partial invalid PUT update must return 422 without mutating saved maze
+    bad_put = client.put(f"/api/v1/mazes/{created_id}", json={"obstacles": [[2]]})
+    assert bad_put.status_code == 422
+
+    # Only the 1 valid maze should exist in DB
+    db = SessionLocal()
+    from app.persistence.models import MazeModel
+    assert db.query(MazeModel).count() == 1
+    db.close()
+
+
+def test_worker_ownership_and_stale_recovery(isolated_db, monkeypatch):
+    from datetime import datetime, timedelta
+    from app.configuration import settings
+    from app.persistence.models import ExperimentModel
+
+    SessionLocal, _ = isolated_db
+    monkeypatch.setattr(settings, "use_external_worker", True)
+    client = TestClient(app)
+
+    # With use_external_worker=True, POST /experiments leaves it queued (not auto-run in BackgroundTasks)
+    resp = client.post("/api/v1/experiments", json={
+        "name": "External Worker Owned",
+        "maze_definition": {
+            "name": "Mini 3x3",
+            "rows": 3,
+            "columns": 3,
+            "start_position": [0, 0],
+            "goal_position": [2, 2],
+            "obstacles": [],
+        },
+        "algorithms": [{"algorithm_id": "value_iteration", "parameters": {}}],
+        "random_seeds": [42],
+        "evaluation_episodes": 5,
+    })
+    assert resp.status_code == 201
+    exp_id = resp.json()["id"]
+
+    db = SessionLocal()
+    exp = db.query(ExperimentModel).filter(ExperimentModel.id == exp_id).first()
+    assert exp.status == "queued"
+
+    # Simulate stale running experiment left behind after crash
+    exp.status = "running"
+    exp.started_at = datetime.utcnow() - timedelta(minutes=10)
+    exp.runs[0].status = "running"
+    exp.runs[0].progress = 25.0
+    db.commit()
+
+    recovered = ExperimentService.recover_stale_running_experiments(db, stale_after_seconds=60)
+    assert recovered == 1
+    db.refresh(exp)
+    assert exp.status == "queued"
+    assert exp.runs[0].status == "queued"
+    assert exp.runs[0].progress == 0.0
+    db.close()
+
+
+def test_security_token_rate_limit_active_cap_and_payload_limit(isolated_db, monkeypatch):
+    from app.configuration import Settings, settings
+    from app.core.security import write_rate_limiter
+
+    assert Settings(environment="production").docs_enabled is False
+    assert Settings(environment="production", enable_docs=True).docs_enabled is True
+
+    monkeypatch.setattr(settings, "api_access_token", "super-secret-demo-token")
+    monkeypatch.setattr(settings, "rate_limit_requests_per_minute", 2)
+    monkeypatch.setattr(settings, "max_active_experiments", 1)
+    monkeypatch.setattr(settings, "use_external_worker", True)
+    write_rate_limiter.reset()
+
+    client = TestClient(app)
+
+    # Read-only endpoints stay open even when API_ACCESS_TOKEN is active
+    assert client.get("/api/v1/health").status_code == 200
+    assert client.get("/api/v1/mazes").status_code == 200
+
+    valid_maze = {
+        "name": "Secured Maze",
+        "rows": 4,
+        "columns": 4,
+        "start_position": [0, 0],
+        "goal_position": [3, 3],
+        "obstacles": [],
+    }
+    # Write without token -> 401
+    assert client.post("/api/v1/mazes", json=valid_maze).status_code == 401
+
+    # Write with token -> 201 (slot 1 of 2 RPM)
+    headers = {"X-API-Key": "super-secret-demo-token"}
+    r1 = client.post("/api/v1/mazes", json=valid_maze, headers=headers)
+    assert r1.status_code == 201
+    maze_id = r1.json()["id"]
+
+    # Launch 1st experiment (slot 2 of 2 RPM, active count reaches 1)
+    exp_payload = {
+        "name": "Queued Cap Check",
+        "maze_id": maze_id,
+        "algorithms": [{"algorithm_id": "value_iteration", "parameters": {}}],
+    }
+    assert client.post("/api/v1/experiments", json=exp_payload, headers=headers).status_code == 201
+
+    # 3rd write hits rate limit -> 429
+    assert client.post("/api/v1/mazes", json=valid_maze, headers=headers).status_code == 429
+
+    # Reset rate limiter to verify max_active_experiments cap -> 429
+    write_rate_limiter.reset()
+    assert client.post("/api/v1/experiments", json=exp_payload, headers=headers).status_code == 429
+
+    # Oversized Content-Length -> 413
+    assert client.post(
+        "/api/v1/mazes",
+        content=b"{}",
+        headers={**headers, "Content-Type": "application/json", "Content-Length": str(2_000_000)},
+    ).status_code == 413

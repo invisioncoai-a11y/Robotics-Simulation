@@ -11,19 +11,37 @@ const BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api/v1";
 
 async function request<T>(endpoint: string, options?: RequestInit): Promise<T> {
   const url = `${BASE_URL}${endpoint}`;
+  const storedApiKey =
+    typeof window !== "undefined" ? window.localStorage?.getItem("robotics_api_key") : null;
+  const authHeaders: Record<string, string> = storedApiKey
+    ? { "X-API-Key": storedApiKey }
+    : {};
   const response = await fetch(url, {
+    ...options,
     headers: {
       "Content-Type": "application/json",
+      ...authHeaders,
       ...options?.headers,
     },
-    ...options,
   });
 
   if (!response.ok) {
-    let errorDetail = `Request failed: ${response.statusText}`;
+    let errorDetail = `Request failed (${response.status}): ${response.statusText}`;
     try {
       const errorJson = await response.json();
-      errorDetail = errorJson.detail?.message || errorJson.detail || errorDetail;
+      if (Array.isArray(errorJson.detail)) {
+        errorDetail = errorJson.detail
+          .map((item: { msg?: string; loc?: Array<string | number> }) =>
+            item?.msg ? `${item.loc?.slice(1).join(".") || "input"}: ${item.msg}` : JSON.stringify(item)
+          )
+          .join("; ");
+      } else if (Array.isArray(errorJson.detail?.errors)) {
+        errorDetail = `${errorJson.detail.message || "Validation failed"}: ${errorJson.detail.errors.join("; ")}`;
+      } else if (typeof errorJson.detail === "string") {
+        errorDetail = errorJson.detail;
+      } else if (errorJson.detail?.message) {
+        errorDetail = errorJson.detail.message;
+      }
     } catch {
       // Keep default error text
     }

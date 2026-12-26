@@ -149,9 +149,21 @@ python frontend/tests_e2e/test_e2e_robotics.py
 
 ---
 
+## Production Deployment (Hetzner VPS + Namecheap HTTPS)
+
+Production container orchestration and automatic Let's Encrypt TLS reverse proxying via Caddy are pre-configured without altering local development (`docker-compose.yml`):
+
+- `docker-compose.prod.yml` — Internal-only `mysql`, `backend`, `worker`, `frontend` plus public Caddy HTTPS proxy (`80`/`443`)
+- `deploy/Caddyfile` — Automatic TLS + reverse proxy (`/api/*` -> `backend:8000`, `/*` -> `frontend:80`)
+- `.env.prod.example` — Production environment template (MySQL credentials, `API_ACCESS_TOKEN`, `ENABLE_DOCS=false`, rate & concurrency limits)
+- [Documentation/HETZNER_DEPLOYMENT_GUIDE.md](Documentation/HETZNER_DEPLOYMENT_GUIDE.md) — Step-by-step VPS provisioning, firewall, DNS `A` record, backup/restore, and secret rotation guide
+
+---
+
 ## Documentation
 
 - [Documentation/PROJECT_TECHNICAL_ANALYSIS.md](Documentation/PROJECT_TECHNICAL_ANALYSIS.md)
 - [Documentation/LOCAL_VALIDATION_REPORT.md](Documentation/LOCAL_VALIDATION_REPORT.md)
 - [Documentation/HOSTINGER_COMPATIBILITY_REPORT.md](Documentation/HOSTINGER_COMPATIBILITY_REPORT.md)
+- [Documentation/HETZNER_DEPLOYMENT_GUIDE.md](Documentation/HETZNER_DEPLOYMENT_GUIDE.md)
 - [Documentation/FINAL_REPORT.md](Documentation/FINAL_REPORT.md)

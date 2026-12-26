@@ -21,6 +21,32 @@ class MazeValidator:
         if columns < 3 or columns > 50:
             errors.append(f"Columns must be between 3 and 50 (got {columns})")
 
+        def _valid_pair(coord: Any) -> bool:
+            return (
+                isinstance(coord, (list, tuple))
+                and len(coord) == 2
+                and not isinstance(coord[0], bool)
+                and not isinstance(coord[1], bool)
+                and isinstance(coord[0], int)
+                and isinstance(coord[1], int)
+            )
+
+        if not _valid_pair(start_position):
+            errors.append("Start position must be a 2-element [row, col] integer coordinate")
+        if not _valid_pair(goal_position):
+            errors.append("Goal position must be a 2-element [row, col] integer coordinate")
+
+        if errors:
+            return {
+                "is_valid": False,
+                "errors": errors,
+                "is_reachable": False,
+                "shortest_path_length": None,
+                "reachable_cells_count": 0,
+                "total_cells": max(0, rows * columns) if isinstance(rows, int) and isinstance(columns, int) else 0,
+                "obstacle_count": 0,
+            }
+
         start = (start_position[0], start_position[1])
         goal = (goal_position[0], goal_position[1])
 
@@ -34,16 +60,24 @@ class MazeValidator:
             errors.append("Start position and Goal position cannot be identical")
 
         obstacle_set = set()
-        for idx, obs in enumerate(obstacles):
-            r, c = obs[0], obs[1]
-            if not (0 <= r < rows and 0 <= c < columns):
-                errors.append(f"Obstacle #{idx} at [{r}, {c}] is out of bounds")
-            elif (r, c) == start:
-                errors.append(f"Obstacle #{idx} cannot overlap Start position")
-            elif (r, c) == goal:
-                errors.append(f"Obstacle #{idx} cannot overlap Goal position")
-            else:
-                obstacle_set.add((r, c))
+        if not isinstance(obstacles, list):
+            errors.append("Obstacles must be a list of [row, col] coordinates")
+        else:
+            for idx, obs in enumerate(obstacles):
+                if not _valid_pair(obs):
+                    errors.append(f"Obstacle #{idx} must be a 2-element [row, col] integer coordinate")
+                    continue
+                r, c = obs[0], obs[1]
+                if not (0 <= r < rows and 0 <= c < columns):
+                    errors.append(f"Obstacle #{idx} at [{r}, {c}] is out of bounds")
+                elif (r, c) == start:
+                    errors.append(f"Obstacle #{idx} cannot overlap Start position")
+                elif (r, c) == goal:
+                    errors.append(f"Obstacle #{idx} cannot overlap Goal position")
+                elif (r, c) in obstacle_set:
+                    errors.append(f"Obstacle #{idx} at [{r}, {c}] duplicates an earlier obstacle")
+                else:
+                    obstacle_set.add((r, c))
 
         is_reachable, path_length, reachable_cells = MazeValidator.check_reachability(
             rows, columns, start, goal, obstacle_set

@@ -1,5 +1,7 @@
-from typing import List, Optional
+import logging
+from typing import List
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.persistence.database import get_db
@@ -13,7 +15,9 @@ from app.schemas.maze import (
     MazeGenerateRequest,
 )
 from app.core.maze_validator import MazeValidator, MazeGenerator
+from app.core.security import require_write_access
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/mazes", tags=["Mazes"])
 
 
@@ -27,7 +31,12 @@ def get_all_mazes(
     return mazes
 
 
-@router.post("", response_model=MazeResponse, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "",
+    response_model=MazeResponse,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_write_access)],
+)
 def create_maze(maze_in: MazeCreate, db: Session = Depends(get_db)):
     val = MazeValidator.validate_maze(
         rows=maze_in.rows,
@@ -53,10 +62,18 @@ def create_maze(maze_in: MazeCreate, db: Session = Depends(get_db)):
         movement_dynamics=maze_in.movement_dynamics.model_dump(),
         rewards=maze_in.rewards.model_dump(),
     )
-    db.add(db_maze)
-    db.commit()
-    db.refresh(db_maze)
-    return db_maze
+    try:
+        db.add(db_maze)
+        db.commit()
+        db.refresh(db_maze)
+        return db_maze
+    except SQLAlchemyError:
+        db.rollback()
+        logger.exception("Failed to create maze")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Database persistence error while creating maze.",
+        )
 
 
 @router.get("/{maze_id}", response_model=MazeResponse)
@@ -67,7 +84,11 @@ def get_maze(maze_id: int, db: Session = Depends(get_db)):
     return maze
 
 
-@router.put("/{maze_id}", response_model=MazeResponse)
+@router.put(
+    "/{maze_id}",
+    response_model=MazeResponse,
+    dependencies=[Depends(require_write_access)],
+)
 def update_maze(maze_id: int, maze_update: MazeUpdate, db: Session = Depends(get_db)):
     db_maze = db.query(MazeModel).filter(MazeModel.id == maze_id).first()
     if not db_maze:
@@ -89,25 +110,45 @@ def update_maze(maze_id: int, maze_update: MazeUpdate, db: Session = Depends(get
             detail={"message": "Invalid maze updates", "errors": val["errors"]},
         )
 
-    for field, val in update_dict.items():
-        if field in ["movement_dynamics", "rewards"] and isinstance(val, dict):
-            setattr(db_maze, field, val)
+    for field, field_val in update_dict.items():
+        if field in ["movement_dynamics", "rewards"] and isinstance(field_val, dict):
+            setattr(db_maze, field, field_val)
         else:
-            setattr(db_maze, field, val)
+            setattr(db_maze, field, field_val)
 
-    db.commit()
-    db.refresh(db_maze)
-    return db_maze
+    try:
+        db.commit()
+        db.refresh(db_maze)
+        return db_maze
+    except SQLAlchemyError:
+        db.rollback()
+        logger.exception("Failed to update maze #%s", maze_id)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Database persistence error while updating maze.",
+        )
 
 
-@router.delete("/{maze_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete(
+    "/{maze_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(require_write_access)],
+)
 def delete_maze(maze_id: int, db: Session = Depends(get_db)):
     db_maze = db.query(MazeModel).filter(MazeModel.id == maze_id).first()
     if not db_maze:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Maze #{maze_id} not found")
-    db.delete(db_maze)
-    db.commit()
-    return None
+    try:
+        db.delete(db_maze)
+        db.commit()
+        return None
+    except SQLAlchemyError:
+        db.rollback()
+        logger.exception("Failed to delete maze #%s", maze_id)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Database persistence error while deleting maze.",
+        )
 
 
 @router.post("/validate", response_model=MazeValidateResponse)

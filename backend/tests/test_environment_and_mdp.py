@@ -101,3 +101,29 @@ def test_maze_validator_and_generator():
         gen["rows"], gen["columns"], gen["start_position"], gen["goal_position"], gen["obstacles"]
     )
     assert check["is_valid"] is True
+
+
+def test_stochastic_sampling_matches_transition_model():
+    """Verify empirical stochastic transitions statistically match (0.8, 0.1, 0.1)."""
+    env = GridWorldEnv(
+        rows=3,
+        columns=3,
+        start_position=(1, 1),
+        goal_position=(2, 2),
+        obstacles=[],
+        intended_prob=0.8,
+        slip_left_prob=0.1,
+        slip_right_prob=0.1,
+        seed=12345,
+    )
+    counts = {(1, 2): 0, (0, 1): 0, (2, 1): 0}
+    n_samples = 5000
+    for _ in range(n_samples):
+        env.current_state = (1, 1)
+        next_state, _, _, _ = env.step(Action.RIGHT)
+        assert next_state in counts
+        counts[next_state] += 1
+
+    assert abs(counts[(1, 2)] / n_samples - 0.8) < 0.025  # Intended RIGHT
+    assert abs(counts[(0, 1)] / n_samples - 0.1) < 0.025  # Slip LEFT -> UP
+    assert abs(counts[(2, 1)] / n_samples - 0.1) < 0.025  # Slip RIGHT -> DOWN

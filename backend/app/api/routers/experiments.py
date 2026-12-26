@@ -12,6 +12,8 @@ from app.schemas.experiment import (
     ComparisonResponse,
 )
 from app.services.experiment_service import ExperimentService
+from app.configuration import settings
+from app.core.security import require_write_access
 
 router = APIRouter(prefix="/experiments", tags=["Experiments"])
 
@@ -67,16 +69,36 @@ def get_all_experiments(
     return experiments
 
 
-@router.post("", response_model=ExperimentResponse, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "",
+    response_model=ExperimentResponse,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_write_access)],
+)
 def create_experiment(
     exp_in: ExperimentCreate,
     background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
 ):
+    active_count = (
+        db.query(ExperimentModel)
+        .filter(ExperimentModel.status.in_(["queued", "running"]))
+        .count()
+    )
+    if active_count >= settings.max_active_experiments:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=(
+                f"Maximum active experiment capacity ({settings.max_active_experiments}) reached. "
+                "Wait for queued or running experiments to finish."
+            ),
+        )
     try:
         experiment = ExperimentService.create_experiment(db, exp_in)
-        # Enqueue execution via FastAPI background tasks so it runs immediately even without external worker
-        background_tasks.add_task(_run_experiment_in_background, experiment.id)
+        # Single-ownership control: let the dedicated worker execute when enabled,
+        # otherwise fall back to FastAPI background tasks in single-process dev mode.
+        if not settings.use_external_worker:
+            background_tasks.add_task(_run_experiment_in_background, experiment.id)
         return experiment
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
@@ -97,7 +119,7 @@ def get_experiment(experiment_id: int, db: Session = Depends(get_db)):
     return experiment
 
 
-@router.post("/{experiment_id}/cancel")
+@router.post("/{experiment_id}/cancel", dependencies=[Depends(require_write_access)])
 def cancel_experiment(experiment_id: int, db: Session = Depends(get_db)):
     exp = db.query(ExperimentModel).filter(ExperimentModel.id == experiment_id).first()
     if not exp:

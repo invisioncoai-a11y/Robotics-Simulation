@@ -31,7 +31,9 @@ def isolated_db(monkeypatch):
 
         import app.persistence.database as db_mod
         import app.api.routers.experiments as exp_router
+        from app.core.security import write_rate_limiter
 
+        write_rate_limiter.reset()
         monkeypatch.setattr(db_mod, "engine", engine)
         monkeypatch.setattr(db_mod, "SessionLocal", TestingSessionLocal)
         monkeypatch.setattr(exp_router, "SessionLocal", TestingSessionLocal)
@@ -45,5 +47,6 @@ def isolated_db(monkeypatch):
 
         app.dependency_overrides[get_db] = override_get_db
         yield TestingSessionLocal, engine
+        write_rate_limiter.reset()
         app.dependency_overrides.clear()
         engine.dispose()
